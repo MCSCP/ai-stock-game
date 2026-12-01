@@ -1966,19 +1966,43 @@
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+    // 若要升級為「跨裝置雲端同步版」，請將您從 Firebase 取得的設定物件貼在下方取代 null
+    const CUSTOM_FIREBASE_CONFIG = null;
+
+    const LOCAL_STORAGE_PREFIX = "ai_stock_monopoly_v2_";
     const memoryFallbackStore = {};
     let db = null;
     let auth = null;
     let fbUser = null;
     let isCloudReady = false;
-    const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+    const appId = typeof __app_id !== "undefined" ? __app_id : "github-pages-app";
+
+    function readLocalStorageAccount(docId) {
+      try {
+        const raw = window.localStorage.getItem(LOCAL_STORAGE_PREFIX + docId);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return memoryFallbackStore[docId] || null;
+      }
+    }
+
+    function writeLocalStorageAccount(docId, data) {
+      try {
+        window.localStorage.setItem(LOCAL_STORAGE_PREFIX + docId, JSON.stringify(data));
+      } catch (e) {
+        memoryFallbackStore[docId] = JSON.parse(JSON.stringify(data));
+      }
+    }
 
     async function initCloudBackend() {
       const pill = document.getElementById("cloudStatusPill");
       try {
-        if (typeof __firebase_config !== "undefined" && __firebase_config) {
-          const firebaseConfig = JSON.parse(__firebase_config);
-          const app = initializeApp(firebaseConfig);
+        const rawConfig = (typeof __firebase_config !== "undefined" && __firebase_config)
+          ? JSON.parse(__firebase_config)
+          : CUSTOM_FIREBASE_CONFIG;
+
+        if (rawConfig && rawConfig.apiKey) {
+          const app = initializeApp(rawConfig);
           auth = getAuth(app);
           db = getFirestore(app);
 
@@ -1994,20 +2018,20 @@
           fbUser = auth.currentUser;
           isCloudReady = true;
           if (pill) {
-            pill.textContent = "☁️ 雲端存檔已連線";
+            pill.textContent = "☁️ 跨裝置雲端已連線";
             pill.style.color = "#6ee7b7";
           }
         } else {
           if (pill) {
-            pill.textContent = "🧠 單機記憶模式";
-            pill.style.color = "#fcd34d";
+            pill.textContent = "💾 本機永久存檔已就緒";
+            pill.style.color = "#6ee7b7";
           }
         }
       } catch (err) {
-        console.warn("Cloud init fallback:", err);
+        console.warn("Cloud init fallback to localStorage:", err);
         if (pill) {
-          pill.textContent = "🧠 單機記憶模式";
-          pill.style.color = "#fcd34d";
+          pill.textContent = "💾 本機永久存檔已就緒";
+          pill.style.color = "#6ee7b7";
         }
       }
     }
@@ -2022,13 +2046,13 @@
           const snap = await getDoc(getAccountDocRef(docId));
           return snap.exists() ? snap.data() : null;
         }
-        return memoryFallbackStore[docId] || null;
+        return readLocalStorageAccount(docId);
       },
       async saveAccount(docId, data) {
+        // 同步寫入本機永久存檔作為備份
+        writeLocalStorageAccount(docId, data);
         if (isCloudReady && db && fbUser) {
           await setDoc(getAccountDocRef(docId), data);
-        } else {
-          memoryFallbackStore[docId] = JSON.parse(JSON.stringify(data));
         }
       }
     };
