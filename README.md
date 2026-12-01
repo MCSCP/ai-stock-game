@@ -1,1 +1,1 @@
-# ai-stock-game
+# the-stock-game
