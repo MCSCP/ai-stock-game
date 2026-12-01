@@ -1966,8 +1966,16 @@
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // 若要升級為「跨裝置雲端同步版」，請將您從 Firebase 取得的設定物件貼在下方取代 null
-    const CUSTOM_FIREBASE_CONFIG = null;
+    // 已成功串接您的專案：ai-stockgame
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBRyDczq-QNid8H20FcORyaG7eHMbAfVt8",
+      authDomain: "ai-stockgame.firebaseapp.com",
+      projectId: "ai-stockgame",
+      storageBucket: "ai-stockgame.firebasestorage.app",
+      messagingSenderId: "547380315767",
+      appId: "1:547380315767:web:e1fe586bdf869b2febe872",
+      measurementId: "G-MDSM159041"
+    };
 
     const LOCAL_STORAGE_PREFIX = "ai_stock_monopoly_v2_";
     const memoryFallbackStore = {};
