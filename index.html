@@ -2206,204 +2206,215 @@
 
         <!-- 1.5 Online Multiplayer Matchmaking Lobby -->
         <div id="onlineLobbySection" class="setup-section" style="display:none;">
+          <div class="setup-sec-title">
+            <span>🌐 多人線上匹配大廳（即時雲端同步）</span>
+            <span id="onlineLobbyCloudBadge" class="tag-pill">⏳ 檢查連線中...</span>
+          </div>
+
+          <!-- Warning Banner when Guest or Cloud Disconnected -->
+          <div id="onlineAccessWarning" class="online-warning-banner" style="display:none;">
+            <div id="onlineWarningTitle" class="online-warning-title">
+              ⚠️ 目前尚未登入帳號或未連接雲端伺服器
+            </div>
+            <div id="onlineWarningDesc" class="online-warning-desc">
+              多人線上匹配需要登入已註冊的會員帳號並連接雲端伺服器。
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button id="onlineWarningActionBtn" type="button" class="util-btn primary" onclick="switchAccount()">
+                🔑 前往註冊／登入帳號
+              </button>
+              <button type="button" class="util-btn" onclick="retryCloudAndRefreshLobby()">
+                🔄 重新檢查雲端連線
+              </button>
+            </div>
+          </div>
+
+          <!-- Logged-in & Cloud Connected Lobby -->
+          <div id="onlineLobbyPanel" style="display:none; flex-direction:column; gap:0.75rem;">
+            <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:11px; padding:0.55rem 0.75rem; font-size:0.74rem; color:var(--text-secondary); display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.4rem;">
+              <span>👤 匹配帳號：<strong id="onlineMyAccountName" style="color:var(--text-primary);">-</strong></span>
+              <span class="tabular">連線識別碼：<code id="onlineMyUserId" style="font-size:0.7rem;">-</code></span>
+            </div>
+
+            <!-- Matchmaking Browser View -->
+            <div id="onlineMatchBrowserView" style="display:flex; flex-direction:column; gap:0.7rem;">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:0.45rem;">
+                <div>
+                  <label class="field-label" style="margin-bottom:0.2rem;">線上賽制規則</label>
+                  <select id="onlineSubDiffSelect" class="text-input" style="padding:0.42rem 0.6rem; font-size:0.8rem;">
+                    <option value="normal">🟢 標準賽制</option>
+                    <option value="hard">🔥 困難崩盤挑戰</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" style="margin-bottom:0.2rem;">初始投資資金</label>
+                  <select id="onlineCapitalSelect" class="text-input" style="padding:0.42rem 0.6rem; font-size:0.8rem;">
+                    <option value="100000">$100,000</option>
+                    <option value="150000" selected>$150,000</option>
+                    <option value="200000">$200,000</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" style="margin-bottom:0.2rem;">對戰時長</label>
+                  <select id="onlineDurationSelect" class="text-input" style="padding:0.42rem 0.6rem; font-size:0.8rem;">
+                    <option value="12">12 小時（6分鐘快節奏）</option>
+                    <option value="24" selected>24 小時（12分鐘標準局）</option>
+                    <option value="48">48 小時（24分鐘持久戰）</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" style="margin-bottom:0.2rem;">房間人數上限</label>
+                  <select id="onlineMaxPlayersSelect" class="text-input" style="padding:0.42rem 0.6rem; font-size:0.8rem;">
+                    <option value="2">2 人對決</option>
+                    <option value="3">3 人混戰</option>
+                    <option value="4" selected>4 人大富翁</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+                <button type="button" class="btn-block-primary" style="padding:0.68rem; font-size:0.88rem;" onclick="quickAutoMatch()">
+                  ⚡ 一鍵快速線上匹配
+                </button>
+                <button type="button" class="btn-block-secondary" style="margin-top:0; padding:0.68rem; font-size:0.88rem;" onclick="createOnlineRoom()">
+                  🏠 建立新對戰房間
+                </button>
+              </div>
+
+              <div style="display:flex; gap:0.45rem; align-items:center;">
+                <input id="joinRoomCodeInput" type="text" maxlength="6" placeholder="輸入 4 碼房號加入好友..." class="text-input" style="padding:0.48rem 0.72rem; font-size:0.84rem; text-transform:uppercase;" />
+                <button type="button" class="util-btn primary" style="white-space:nowrap; min-height:40px;" onclick="joinRoomByCodeInput()">
+                  🚪 房號加入
+                </button>
+              </div>
+
+              <div>
+                <div style="font-size:0.76rem; font-weight:800; color:var(--text-secondary); margin-bottom:0.35rem; display:flex; justify-content:space-between;">
+                  <span>📡 目前線上等待中房間（點擊直接加入）</span>
+                  <span id="openRoomsCount" class="tabular">0 間開放中</span>
+                </div>
+                <div id="openRoomsList" class="room-list">
+                  <div style="text-align:center; padding:1rem; font-size:0.78rem; color:var(--text-muted); font-weight:600;">
+                    目前尚無等待中的房間，點擊上方「一鍵快速線上匹配」或「建立新對戰房間」！
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Waiting Room View -->
+            <div id="onlineWaitingRoomView" style="display:none; background:var(--bg-surface); border:1.5px solid #0284c7; border-radius:14px; padding:0.85rem;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.45rem;">
+                <div style="display:flex; align-items:center; gap:0.45rem;">
+                  <span class="pulse-dot"></span>
+                  <span style="font-weight:900; font-size:0.92rem; color:#0284c7;">線上匹配等待室</span>
+                  <span id="waitingRoomMetaBadge" class="tag-pill">標準賽制 • 24h</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <span style="font-size:0.76rem; font-weight:800; background:var(--brand-soft); color:var(--brand-primary); padding:0.22rem 0.55rem; border-radius:7px;">
+                    房號：<strong id="waitingRoomCodeText" class="tabular">----</strong>
+                  </span>
+                  <button type="button" class="util-btn" style="padding:0.25rem 0.5rem; min-height:28px; font-size:0.72rem;" onclick="copyRoomCode()">📋 複製</button>
+                </div>
+              </div>
+
+              <div id="waitingPlayersGrid" class="waiting-player-grid"></div>
+
+              <div id="waitingStatusHint" style="font-size:0.76rem; font-weight:700; color:var(--text-secondary); margin-bottom:0.65rem;">
+                等待其他線上玩家加入中...
+              </div>
+
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button id="hostStartOnlineBtn" type="button" class="btn-block-primary" style="flex:2; padding:0.65rem; font-size:0.86rem; display:none;" onclick="hostStartOnlineMatch(false)">
+                  🚀 立即開始線上對戰！
+                </button>
+                <button id="hostStartWithAiBtn" type="button" class="util-btn" style="flex:1; justify-content:center; min-height:42px; display:none;" onclick="hostStartOnlineMatch(true)">
+                  🤖 補齊電腦AI開戰
+                </button>
+                <button type="button" class="util-btn" style="min-height:42px; color:#dc2626;" onclick="leaveOnlineRoom()">
+                  ❌ 離開房間
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div id="localSetupSectionsWrap">
           <!-- 2. Initial Capital ($100,000 ~ $200,000) -->
           <div class="setup-section">
-          <div id="onlineWarningDesc" class="online-warning-desc">
-            多人線上匹配需要登入已註冊的會員帳號並連接雲端伺服器。
-          </div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <button id="onlineWarningActionBtn" type="button" class="util-btn primary" onclick="switchAccount()">
-              🔑 前往註冊／登入帳號
-            </button>
-            <button type="button" class="util-btn" onclick="retryCloudAndRefreshLobby()">
-              🔄 重新檢查雲端連線
-            </button>
-          </div>
-        </div>
-
-        <!-- Logged-in & Cloud Connected Lobby -->
-        <div id="onlineLobbyPanel" style="display:none; flex-direction:column; gap:0.75rem;">
-          <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:11px; padding:0.55rem 0.75rem; font-size:0.74rem; color:var(--text-secondary); display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.4rem;">
-            <span>👤 匹配帳號：<strong id="onlineMyAccountName" style="color:var(--text-primary);">-</strong></span>
-            <span class="tabular">連線識別碼：<code id="onlineMyUserId" style="font-size:0.7rem;">-</code></span>
-          </div>
-
-          <!-- Matchmaking Browser View -->
-          <div id="onlineMatchBrowserView" style="display:flex; flex-direction:column; gap:0.7rem;">
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:0.45rem;">
-              <div>
-                <label class="field-label" style="margin-bottom:0.2rem;">線上賽制規則</label>
-                <select id="onlineSubDiffSelect" class="text-input" style="padding:0.42rem 0.6rem; font-size:0.8rem;">
-                  <option value="normal">🟢 標準賽制</option>
-                  <option value="hard">🔥 困難崩盤挑戰</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-label" style="margin-bottom:0.2rem;">初始投資資金</label>
-                <select id="onlineCapitalSelect" class="text-input" style="padding:0.42rem 0.6rem; font-size:0.8rem;">
-                  <option value="100000">$100,000</option>
-                  <option value="150000" selected>$150,000</option>
-                  <option value="200000">$200,000</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-label" style="margin-bottom:0.2rem;">對戰時長</label>
-                <select id="onlineDurationSelect" class="text-input" style="padding:0.42rem 0.6rem; font-size:0.8rem;">
-                  <option value="12">12 小時（6分鐘快節奏）</option>
-                  <option value="24" selected>24 小時（12分鐘標準局）</option>
-                  <option value="48">48 小時（24分鐘持久戰）</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-label" style="margin-bottom:0.2rem;">房間人數上限</label>
-                <select id="onlineMaxPlayersSelect" class="text-input" style="padding:0.42rem 0.6rem; font-size:0.8rem;">
-                  <option value="2">2 人對決</option>
-                  <option value="3">3 人混戰</option>
-                  <option value="4" selected>4 人大富翁</option>
-                </select>
+            <div class="setup-sec-title">
+              <span>2. 每位玩家初始投資資金 ($100,000 ~ $200,000)</span>
+              <span id="setupCapitalDisplay" class="tabular" style="color: var(--brand-primary); font-size: 0.95rem;">$150,000</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+              <input id="setupCapitalSlider" type="range" min="100000" max="200000" step="5000" value="150000" style="flex: 1; min-width: 180px; accent-color: var(--brand-primary);" oninput="syncCapitalInput(this.value)" />
+              <input id="setupCapitalInput" type="number" min="100000" max="200000" step="1000" value="150000" class="text-input tabular" style="width: 135px; padding: 0.45rem 0.65rem;" onchange="syncCapitalInput(this.value)" />
+              <div style="display: flex; gap: 0.3rem;">
+                <button type="button" class="quick-chip" style="padding:0.35rem 0.6rem;" onclick="syncCapitalInput(100000)">10萬</button>
+                <button type="button" class="quick-chip" style="padding:0.35rem 0.6rem;" onclick="syncCapitalInput(150000)">15萬</button>
+                <button type="button" class="quick-chip" style="padding:0.35rem 0.6rem;" onclick="syncCapitalInput(200000)">20萬</button>
               </div>
             </div>
+          </div>
 
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
-              <button type="button" class="btn-block-primary" style="padding:0.68rem; font-size:0.88rem;" onclick="quickAutoMatch()">
-                ⚡ 一鍵快速線上匹配
+          <!-- 3. Victory Condition -->
+          <div class="setup-section">
+            <div class="setup-sec-title">3. 勝利目標與賽制時間</div>
+            <div class="option-row" style="margin-bottom: 0.55rem;">
+              <button type="button" id="winTimedBtn" class="option-card selected" onclick="selectWinMode('timed')">
+                ⏱️ 無限制財產｜限時最高者勝（預設）
+                <span class="option-sub">資產無上限，倒數結束時總資產最高者奪冠</span>
               </button>
-              <button type="button" class="btn-block-secondary" style="margin-top:0; padding:0.68rem; font-size:0.88rem;" onclick="createOnlineRoom()">
-                🏠 建立新對戰房間
+              <button type="button" id="winTargetBtn" class="option-card" onclick="selectWinMode('target')">
+                🏆 目標資產達成制
+                <span class="option-sub">率先突破指定總資產門檻者立即獲勝</span>
               </button>
             </div>
 
-            <div style="display:flex; gap:0.45rem; align-items:center;">
-              <input id="joinRoomCodeInput" type="text" maxlength="6" placeholder="輸入 4 碼房號加入好友..." class="text-input" style="padding:0.48rem 0.72rem; font-size:0.84rem; text-transform:uppercase;" />
-              <button type="button" class="util-btn primary" style="white-space:nowrap; min-height:40px;" onclick="joinRoomByCodeInput()">
-                🚪 房號加入
-              </button>
+            <div id="timedOptionsRow" style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);">賽局時長：</span>
+              <select id="setupDurationSelect" class="text-input" style="width: auto; padding: 0.42rem 0.75rem; font-size: 0.82rem;">
+                <option value="24">24 小時（遊戲內 1 天）</option>
+                <option value="48" selected>48 小時（遊戲內 2 天 • 推薦）</option>
+                <option value="72">72 小時（遊戲內 3 天）</option>
+                <option value="120">120 小時（遊戲內 5 天）</option>
+                <option value="168">168 小時（遊戲內 7 天）</option>
+              </select>
             </div>
 
-            <div>
-              <div style="font-size:0.76rem; font-weight:800; color:var(--text-secondary); margin-bottom:0.35rem; display:flex; justify-content:space-between;">
-                <span>📡 目前線上等待中房間（點擊直接加入）</span>
-                <span id="openRoomsCount" class="tabular">0 間開放中</span>
-              </div>
-              <div id="openRoomsList" class="room-list">
-                <div style="text-align:center; padding:1rem; font-size:0.78rem; color:var(--text-muted); font-weight:600;">
-                  目前尚無等待中的房間，點擊上方「一鍵快速線上匹配」或「建立新對戰房間」！
-                </div>
-              </div>
+            <div id="targetOptionsRow" style="display: none; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);">奪冠目標資產：</span>
+              <select id="setupTargetSelect" class="text-input" style="width: auto; padding: 0.42rem 0.75rem; font-size: 0.82rem;">
+                <option value="250000">$250,000（快速局）</option>
+                <option value="300000" selected>$300,000（標準局）</option>
+                <option value="500000">$500,000（大戶局）</option>
+                <option value="1000000">$1,000,000（百萬股神局）</option>
+              </select>
             </div>
           </div>
 
-          <!-- Waiting Room View -->
-          <div id="onlineWaitingRoomView" style="display:none; background:var(--bg-surface); border:1.5px solid #0284c7; border-radius:14px; padding:0.85rem;">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.45rem;">
-              <div style="display:flex; align-items:center; gap:0.45rem;">
-                <span class="pulse-dot"></span>
-                <span style="font-weight:900; font-size:0.92rem; color:#0284c7;">線上匹配等待室</span>
-                <span id="waitingRoomMetaBadge" class="tag-pill">標準賽制 • 24h</span>
-              </div>
-              <div style="display:flex; align-items:center; gap:0.35rem;">
-                <span style="font-size:0.76rem; font-weight:800; background:var(--brand-soft); color:var(--brand-primary); padding:0.22rem 0.55rem; border-radius:7px;">
-                  房號：<strong id="waitingRoomCodeText" class="tabular">----</strong>
-                </span>
-                <button type="button" class="util-btn" style="padding:0.25rem 0.5rem; min-height:28px; font-size:0.72rem;" onclick="copyRoomCode()">📋 複製</button>
+          <!-- 4. Multiplayer Count & Custom Player Names -->
+          <div class="setup-section">
+            <div class="setup-sec-title">
+              <span>4. 參與人數與玩家名稱（留空預設 玩家1~4）</span>
+              <div style="display: flex; gap: 0.28rem;">
+                <button type="button" class="quick-chip" id="pCount1" onclick="setPlayerCount(1)">1人</button>
+                <button type="button" class="quick-chip" id="pCount2" onclick="setPlayerCount(2)">2人</button>
+                <button type="button" class="quick-chip" id="pCount3" onclick="setPlayerCount(3)">3人</button>
+                <button type="button" class="quick-chip active" id="pCount4" style="background:var(--brand-primary);color:#fff;" onclick="setPlayerCount(4)">4人</button>
               </div>
             </div>
 
-            <div id="waitingPlayersGrid" class="waiting-player-grid"></div>
-
-            <div id="waitingStatusHint" style="font-size:0.76rem; font-weight:700; color:var(--text-secondary); margin-bottom:0.65rem;">
-              等待其他線上玩家加入中...
+            <div id="playerSetupList" class="player-setup-grid" style="margin-bottom: 0.65rem;">
+              <!-- Rendered dynamically by renderSetupPlayers() -->
             </div>
 
-            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <button id="hostStartOnlineBtn" type="button" class="btn-block-primary" style="flex:2; padding:0.65rem; font-size:0.86rem; display:none;" onclick="hostStartOnlineMatch(false)">
-                🚀 立即開始線上對戰！
-              </button>
-              <button id="hostStartWithAiBtn" type="button" class="util-btn" style="flex:1; justify-content:center; min-height:42px; display:none;" onclick="hostStartOnlineMatch(true)">
-                🤖 補齊電腦AI開戰
-              </button>
-              <button type="button" class="util-btn" style="min-height:42px; color:#dc2626;" onclick="leaveOnlineRoom()">
-                ❌ 離開房間
-              </button>
+            <!-- Tutorial Auto-start Toggle -->
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem; padding: 0 0.25rem;">
+              <label style="display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); cursor: pointer;">
+                <input id="autoTutorialCheck" type="checkbox" checked style="width: 16px; height: 16px; accent-color: var(--brand-primary);" />
+                <span>開局顯示新手引導教學（老手可取消勾選或隨時略過）</span>
+              </label>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="localSetupSectionsWrap">
-        <!-- 2. Initial Capital ($100,000 ~ $200,000) -->
-        <div class="setup-section">
-          <div class="setup-sec-title">
-            <span>2. 每位玩家初始投資資金 ($100,000 ~ $200,000)</span>
-            <span id="setupCapitalDisplay" class="tabular" style="color: var(--brand-primary); font-size: 0.95rem;">$150,000</span>
-          </div>
-          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-            <input id="setupCapitalSlider" type="range" min="100000" max="200000" step="5000" value="150000" style="flex: 1; min-width: 180px; accent-color: var(--brand-primary);" oninput="syncCapitalInput(this.value)" />
-            <input id="setupCapitalInput" type="number" min="100000" max="200000" step="1000" value="150000" class="text-input tabular" style="width: 135px; padding: 0.45rem 0.65rem;" onchange="syncCapitalInput(this.value)" />
-            <div style="display: flex; gap: 0.3rem;">
-              <button type="button" class="quick-chip" style="padding:0.35rem 0.6rem;" onclick="syncCapitalInput(100000)">10萬</button>
-              <button type="button" class="quick-chip" style="padding:0.35rem 0.6rem;" onclick="syncCapitalInput(150000)">15萬</button>
-              <button type="button" class="quick-chip" style="padding:0.35rem 0.6rem;" onclick="syncCapitalInput(200000)">20萬</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Victory Condition -->
-        <div class="setup-section">
-          <div class="setup-sec-title">3. 勝利目標與賽制時間</div>
-          <div class="option-row" style="margin-bottom: 0.55rem;">
-            <button type="button" id="winTimedBtn" class="option-card selected" onclick="selectWinMode('timed')">
-              ⏱️ 無限制財產｜限時最高者勝（預設）
-              <span class="option-sub">資產無上限，倒數結束時總資產最高者奪冠</span>
-            </button>
-            <button type="button" id="winTargetBtn" class="option-card" onclick="selectWinMode('target')">
-              🏆 目標資產達成制
-              <span class="option-sub">率先突破指定總資產門檻者立即獲勝</span>
-            </button>
-          </div>
-
-          <div id="timedOptionsRow" style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-            <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);">賽局時長：</span>
-            <select id="setupDurationSelect" class="text-input" style="width: auto; padding: 0.42rem 0.75rem; font-size: 0.82rem;">
-              <option value="24">24 小時（遊戲內 1 天）</option>
-              <option value="48" selected>48 小時（遊戲內 2 天 • 推薦）</option>
-              <option value="72">72 小時（遊戲內 3 天）</option>
-              <option value="120">120 小時（遊戲內 5 天）</option>
-              <option value="168">168 小時（遊戲內 7 天）</option>
-            </select>
-          </div>
-
-          <div id="targetOptionsRow" style="display: none; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-            <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);">奪冠目標資產：</span>
-            <select id="setupTargetSelect" class="text-input" style="width: auto; padding: 0.42rem 0.75rem; font-size: 0.82rem;">
-              <option value="250000">$250,000（快速局）</option>
-              <option value="300000" selected>$300,000（標準局）</option>
-              <option value="500000">$500,000（大戶局）</option>
-              <option value="1000000">$1,000,000（百萬股神局）</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- 4. Multiplayer Count & Custom Player Names -->
-        <div class="setup-section">
-          <div class="setup-sec-title">
-            <span>4. 參與人數與玩家名稱（留空預設 玩家1~4）</span>
-            <div style="display: flex; gap: 0.28rem;">
-              <button type="button" class="quick-chip" id="pCount1" onclick="setPlayerCount(1)">1人</button>
-              <button type="button" class="quick-chip" id="pCount2" onclick="setPlayerCount(2)">2人</button>
-              <button type="button" class="quick-chip" id="pCount3" onclick="setPlayerCount(3)">3人</button>
-              <button type="button" class="quick-chip active" id="pCount4" style="background:var(--brand-primary);color:#fff;" onclick="setPlayerCount(4)">4人</button>
-            </div>
-          </div>
-          <!-- Tutorial Auto-start Toggle -->
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem; padding: 0 0.25rem;">
-            <label style="display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); cursor: pointer;">
-              <input id="autoTutorialCheck" type="checkbox" checked style="width: 16px; height: 16px; accent-color: var(--brand-primary);" />
-              <span>開局顯示新手引導教學（老手可取消勾選或隨時略過）</span>
-            </label>
           </div>
         </div>
       </div>
@@ -3220,6 +3231,10 @@
     function switchAccount() {
       stopGameLoop();
       stopOnlineSubscriptions();
+      onlineMatchState.roomId = null;
+      onlineMatchState.isHost = false;
+      onlineMatchState.isOnlineMatch = false;
+      onlineMatchState.latestRoomData = null;
       document.getElementById("setupModal").classList.add("hidden");
       document.getElementById("authModal").classList.remove("hidden");
     }
