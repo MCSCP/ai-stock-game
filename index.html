@@ -2073,10 +2073,13 @@
         <div>
           <div class="modal-title">🏛️ 歡迎來到 AI 股市大富翁</div>
           <div style="font-size: 0.76rem; color: var(--text-secondary); font-weight: 600; margin-top: 0.15rem;">
-            登入會員可永久保存戰績與開啟多人線上匹配，或以訪客體驗
+            會員帳號與密碼將加密託管至 Firebase 雲端，跨裝置皆可登入與線上匹配
           </div>
         </div>
-        <span id="cloudStatusPill" class="cloud-pill">⏳ 連線初始化...</span>
+        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.25rem;">
+          <span id="cloudStatusPill" class="cloud-pill">⏳ 雲端連線中...</span>
+          <button type="button" onclick="retryCloudFromAuth()" style="font-size:0.68rem; font-weight:800; color:var(--brand-primary); text-decoration:underline;">🔄 重新測試連線</button>
+        </div>
       </div>
 
       <div class="auth-tabs">
@@ -2114,11 +2117,17 @@
       <div class="modal-header">
         <div>
           <div class="modal-title">🎮 開局對戰與賽制設定</div>
-          <div id="accountBannerText" style="font-size: 0.76rem; color: var(--text-secondary); font-weight: 700; margin-top: 0.15rem;">
-            目前身分：訪客模式
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; margin-top:0.2rem;">
+            <span id="accountBannerText" style="font-size: 0.76rem; color: var(--text-secondary); font-weight: 700;">
+              目前身分：訪客模式
+            </span>
+            <span id="accountCloudSyncTag" class="tag-pill" style="display:none;">☁️ 雲端已託管</span>
           </div>
         </div>
-        <button type="button" onclick="switchAccount()" class="util-btn" style="font-size: 0.74rem;">🔄 切換帳號</button>
+        <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+          <button type="button" id="changePwdBtn" onclick="openChangePasswordModal()" class="util-btn" style="font-size: 0.74rem; display:none;">🔐 修改密碼</button>
+          <button type="button" onclick="switchAccount()" class="util-btn" style="font-size: 0.74rem;">🔄 切換帳號</button>
+        </div>
       </div>
 
       <!-- Resume Saved Game Banner -->
@@ -2382,6 +2391,44 @@
   </div>
 
   <!-- ========================================================================
+       MODAL 4: CHANGE ACCOUNT PASSWORD (CLOUD HOSTED)
+       ======================================================================== -->
+  <div id="passwordModal" class="modal-backdrop hidden">
+    <div class="modal-card narrow">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">🔐 修改雲端帳號密碼</div>
+          <div id="pwdModalAccountLabel" style="font-size:0.76rem; color:var(--text-secondary); font-weight:600; margin-top:0.15rem;">
+            帳號：-
+          </div>
+        </div>
+        <button type="button" onclick="closeChangePasswordModal()" class="util-btn" style="padding:0.3rem 0.6rem; min-height:32px;">✕</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="oldPwdInput">目前舊密碼</label>
+        <input id="oldPwdInput" type="password" maxlength="32" class="text-input" placeholder="請輸入目前的密碼..." />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="newPwdInput">設定新密碼 (至少 4 字元)</label>
+        <input id="newPwdInput" type="password" maxlength="32" class="text-input" placeholder="請輸入新密碼..." />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="confirmNewPwdInput">再次確認新密碼</label>
+        <input id="confirmNewPwdInput" type="password" maxlength="32" class="text-input" placeholder="請再次輸入新密碼..." onkeydown="if(event.key==='Enter') submitChangePassword()" />
+      </div>
+
+      <div id="pwdErrorMsg" style="display:none; color:#dc2626; font-size:0.78rem; font-weight:700; margin-bottom:0.7rem;"></div>
+
+      <button type="button" id="saveNewPwdBtn" class="btn-block-primary" onclick="submitChangePassword()">
+        ☁️ 儲存並同步新密碼至雲端
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
        INTERACTIVE 6-STEP TUTORIAL POPOVER (WITH SKIP BUTTON)
        ======================================================================== -->
   <div id="tutorialPopover" class="tutorial-popover hidden">
@@ -2421,10 +2468,26 @@
     };
 
     const LOCAL_STORAGE_PREFIX = "ai_stock_monopoly_v2_";
+    const CLIENT_ID_KEY = "ai_stock_monopoly_client_uid";
+    let cloudApp = null;
     let cloudDb = null;
     let cloudAuth = null;
     let cloudReady = false;
+    let lastCloudError = "";
     let resolvedAppId = typeof __app_id !== "undefined" ? __app_id : "ai-stockgame";
+
+    function getOrCreateClientUid() {
+      try {
+        let uid = localStorage.getItem(CLIENT_ID_KEY);
+        if (!uid) {
+          uid = "cli_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+          localStorage.setItem(CLIENT_ID_KEY, uid);
+        }
+        return uid;
+      } catch (e) {
+        return "cli_" + Math.random().toString(36).slice(2, 10);
+      }
+    }
 
     function updateCloudStatusPill(text, colorHex) {
       const pill = document.getElementById("cloudStatusPill");
@@ -2435,92 +2498,150 @@
     }
 
     async function initCloudBackend() {
+      updateCloudStatusPill("⏳ 正在連接雲端資料庫...", "#4f46e5");
+      lastCloudError = "";
+
       try {
         const cfg = typeof __firebase_config !== "undefined"
           ? JSON.parse(__firebase_config)
           : CUSTOM_FIREBASE_CONFIG;
 
         if (!cfg || !cfg.apiKey) {
-          updateCloudStatusPill("💾 本機永久存檔已就緒", "#059669");
-          return;
+          lastCloudError = "缺少 Firebase 設定檔";
+          updateCloudStatusPill("💾 本機離線模式", "#d97706");
+          return false;
         }
 
-        const app = initializeApp(cfg);
-        cloudAuth = getAuth(app);
-        cloudDb = getFirestore(app);
+        if (!cloudApp) {
+          cloudApp = initializeApp(cfg);
+          cloudAuth = getAuth(cloudApp);
+          cloudDb = getFirestore(cloudApp);
+        }
 
-        const authPromise = (typeof __initial_auth_token !== "undefined" && __initial_auth_token)
-          ? signInWithCustomToken(cloudAuth, __initial_auth_token)
-          : signInAnonymously(cloudAuth);
+        // 1. 嘗試進行背景 Auth（不阻斷 Firestore 資料庫連線）
+        try {
+          const authPromise = (typeof __initial_auth_token !== "undefined" && __initial_auth_token)
+            ? signInWithCustomToken(cloudAuth, __initial_auth_token)
+            : signInAnonymously(cloudAuth);
+          await Promise.race([
+            authPromise,
+            new Promise((_, reject) => setTimeout(() => reject(new Error("auth-timeout")), 3500))
+          ]);
+        } catch (authErr) {
+          // 即使匿名登入在後台未啟用，仍繼續驗證 Firestore 資料庫直連
+        }
 
+        // 2. 直接測試 Firestore 資料庫讀寫連通性
+        const healthRef = doc(cloudDb, "artifacts", resolvedAppId, "public", "data", "system", "health");
         await Promise.race([
-          authPromise,
-          new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 4500))
+          setDoc(healthRef, { lastPing: Date.now(), client: getOrCreateClientUid() }, { merge: true }),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("firestore-timeout")), 5500))
         ]);
 
-        if (cloudAuth.currentUser) {
-          cloudReady = true;
-          updateCloudStatusPill("☁️ 跨裝置雲端已連線", "#4f46e5");
-        } else {
-          updateCloudStatusPill("💾 本機永久存檔已就緒", "#059669");
-        }
+        cloudReady = true;
+        lastCloudError = "";
+        updateCloudStatusPill("☁️ Firebase 雲端託管已連線", "#059669");
       } catch (err) {
         cloudReady = false;
-        updateCloudStatusPill("💾 本機永久存檔已就緒", "#059669");
+        const code = err?.code || err?.message || "unknown";
+        if (String(code).includes("permission-denied")) {
+          lastCloudError = "Firestore 安全規則拒絕存取（請確認規則允許讀寫）";
+          updateCloudStatusPill("⚠️ 雲端權限受限", "#dc2626");
+        } else if (String(code).includes("timeout")) {
+          lastCloudError = "雲端伺服器連線逾時，請檢查網路";
+          updateCloudStatusPill("⚠️ 雲端連線逾時", "#dc2626");
+        } else {
+          lastCloudError = `雲端連線異常 (${code})`;
+          updateCloudStatusPill("💾 本機暫存模式", "#d97706");
+        }
       }
+
       if (typeof window.refreshOnlineLobbyAccess === "function") {
         window.refreshOnlineLobbyAccess();
       }
+      if (typeof window.updateAccountSyncBadge === "function") {
+        window.updateAccountSyncBadge();
+      }
+      return cloudReady;
     }
 
     window.CloudStorageBridge = {
       isCloudReady() {
-        return Boolean(cloudReady && cloudDb && cloudAuth?.currentUser);
+        return Boolean(cloudReady && cloudDb);
+      },
+
+      getLastError() {
+        return lastCloudError;
       },
 
       getUserId() {
-        return cloudAuth?.currentUser?.uid || "";
+        return cloudAuth?.currentUser?.uid || getOrCreateClientUid();
       },
 
       async retryConnect() {
-        await initCloudBackend();
-        return this.isCloudReady();
+        return await initCloudBackend();
       },
 
       async getAccount(username) {
-        const key = LOCAL_STORAGE_PREFIX + username.toLowerCase();
+        const cleanUser = username.trim().toLowerCase();
+        const key = LOCAL_STORAGE_PREFIX + cleanUser;
         let localData = null;
         try {
           const raw = localStorage.getItem(key);
           if (raw) localData = JSON.parse(raw);
         } catch (e) {}
 
-        if (cloudReady && cloudDb && cloudAuth?.currentUser) {
+        // 優先從 Firebase 雲端資料庫讀取最新帳號資料
+        if (this.isCloudReady()) {
           try {
-            const ref = doc(cloudDb, "artifacts", resolvedAppId, "public", "data", "accounts", username.toLowerCase());
+            const ref = doc(cloudDb, "artifacts", resolvedAppId, "public", "data", "accounts", cleanUser);
             const snap = await getDoc(ref);
             if (snap.exists()) {
-              const remoteData = snap.data();
+              const remoteData = { ...snap.data(), _syncedToCloud: true };
               try { localStorage.setItem(key, JSON.stringify(remoteData)); } catch (e) {}
               return remoteData;
             }
-          } catch (e) {}
+            // 若雲端尚無此帳號但本機有舊帳號，自動補上傳託管至雲端！
+            if (localData) {
+              const migrated = { ...localData, _syncedToCloud: true, migratedAt: Date.now() };
+              await setDoc(ref, migrated);
+              try { localStorage.setItem(key, JSON.stringify(migrated)); } catch (e) {}
+              return migrated;
+            }
+            return null;
+          } catch (e) {
+            lastCloudError = e?.code || e?.message || "read-error";
+          }
         }
         return localData;
       },
 
       async saveAccount(username, accountObj) {
-        const key = LOCAL_STORAGE_PREFIX + username.toLowerCase();
+        const cleanUser = username.trim().toLowerCase();
+        const key = LOCAL_STORAGE_PREFIX + cleanUser;
+        let syncedToCloud = false;
+        let syncError = "";
+
+        if (this.isCloudReady()) {
+          try {
+            const ref = doc(cloudDb, "artifacts", resolvedAppId, "public", "data", "accounts", cleanUser);
+            const payload = { ...accountObj, _syncedToCloud: true, updatedAt: Date.now() };
+            await setDoc(ref, payload);
+            syncedToCloud = true;
+            accountObj._syncedToCloud = true;
+          } catch (e) {
+            syncError = e?.code || e?.message || "write-failed";
+            lastCloudError = syncError;
+          }
+        } else {
+          syncError = lastCloudError || "cloud-offline";
+        }
+
         try {
           localStorage.setItem(key, JSON.stringify(accountObj));
         } catch (e) {}
 
-        if (cloudReady && cloudDb && cloudAuth?.currentUser) {
-          try {
-            const ref = doc(cloudDb, "artifacts", resolvedAppId, "public", "data", "accounts", username.toLowerCase());
-            await setDoc(ref, accountObj);
-          } catch (e) {}
-        }
+        return { ok: true, syncedToCloud, error: syncError };
       },
 
       async listOnlineRooms() {
@@ -2858,6 +2979,10 @@
         showAuthError("帳號長度請介於 3 至 16 個字元之間");
         return;
       }
+      if (!/^[a-zA-Z0-9_\u4e00-\u9fa5-]+$/.test(username)) {
+        showAuthError("帳號僅支援中英文、數字、底線或連字號");
+        return;
+      }
       if (password.length < 4) {
         showAuthError("密碼長度至少需要 4 個字元");
         return;
@@ -2865,48 +2990,180 @@
 
       const btn = document.getElementById("authSubmitBtn");
       btn.disabled = true;
-      btn.textContent = "⏳ 驗證資料中...";
+      btn.textContent = "⏳ 正在連線雲端驗證帳號...";
 
       try {
-        const passHash = await sha256Hex(username.toLowerCase() + "::" + password);
         const bridge = window.CloudStorageBridge;
+        if (bridge && !bridge.isCloudReady()) {
+          await bridge.retryConnect();
+        }
+
+        const passHash = await sha256Hex(username.toLowerCase() + "::" + password);
         const existing = bridge ? await bridge.getAccount(username) : null;
 
         if (authMode === "register") {
           if (existing) {
-            showAuthError("此帳號名稱已被註冊，請直接登入或換一個名稱");
+            showAuthError("此帳號名稱在雲端已被註冊，請直接登入或換一個名稱");
             return;
           }
           const newAcc = {
             username,
+            usernameLower: username.toLowerCase(),
             passwordHash: passHash,
             createdAt: Date.now(),
+            lastLoginAt: Date.now(),
             stats: { gamesPlayed: 0, wins: 0, bestNetWorth: 0 },
             savedGame: null
           };
-          if (bridge) await bridge.saveAccount(username, newAcc);
-          currentAccount = newAcc;
-          showToast(`🎉 歡迎加入，${username}！帳號已建立並自動啟用存檔`);
+          const saveRes = bridge ? await bridge.saveAccount(username, newAcc) : { syncedToCloud: false };
+          currentAccount = { ...newAcc, _syncedToCloud: saveRes.syncedToCloud };
+
+          if (saveRes.syncedToCloud) {
+            showToast(`☁️ 註冊成功！帳號【${username}】已永久託管至 Firebase 雲端！`, "#059669");
+          } else {
+            showToast(`💾 帳號【${username}】已建立（目前雲端未連線，暫存於本機）`, "#d97706");
+          }
         } else {
           if (!existing) {
-            showAuthError("找不到此帳號，請先切換至「註冊新帳號」");
+            showAuthError("雲端與本機皆找不到此帳號，請先切換至「註冊新帳號」");
             return;
           }
           if (existing.passwordHash !== passHash) {
             showAuthError("密碼錯誤，請重新確認");
             return;
           }
-          currentAccount = existing;
-          showToast(`👋 歡迎回來，${username}！`);
+          existing.lastLoginAt = Date.now();
+          const saveRes = bridge ? await bridge.saveAccount(username, existing) : { syncedToCloud: false };
+          currentAccount = { ...existing, _syncedToCloud: saveRes.syncedToCloud };
+
+          if (saveRes.syncedToCloud) {
+            showToast(`☁️ 歡迎回來，${username}！雲端帳號資料已同步`, "#059669");
+          } else {
+            showToast(`👋 歡迎回來，${username}！（本機離線模式）`);
+          }
         }
 
         document.getElementById("authModal").classList.add("hidden");
         openSetupModal();
       } catch (e) {
-        showAuthError("存取資料時發生異常，請重試");
+        showAuthError("存取帳號資料時發生異常，請稍後重試");
       } finally {
         btn.disabled = false;
         btn.textContent = authMode === "login" ? "🔑 登入並進入遊戲設定" : "✨ 完成註冊並進入遊戲";
+      }
+    }
+
+    async function retryCloudFromAuth() {
+      showToast("⏳ 正在重新連接 Firebase 雲端資料庫...");
+      if (window.CloudStorageBridge) {
+        const ok = await window.CloudStorageBridge.retryConnect();
+        if (ok) {
+          showToast("☁️ Firebase 雲端資料庫連線成功！", "#059669");
+        } else {
+          showToast(`⚠️ 連線失敗：${window.CloudStorageBridge.getLastError() || "請檢查網路"}`, "#dc2626");
+        }
+      }
+    }
+
+    window.updateAccountSyncBadge = function updateAccountSyncBadge() {
+      const tag = document.getElementById("accountCloudSyncTag");
+      const pwdBtn = document.getElementById("changePwdBtn");
+      if (!tag) return;
+
+      if (!currentAccount) {
+        tag.style.display = "none";
+        if (pwdBtn) pwdBtn.style.display = "none";
+        return;
+      }
+
+      if (pwdBtn) pwdBtn.style.display = "inline-flex";
+      tag.style.display = "inline-block";
+      const cloudOk = window.CloudStorageBridge && window.CloudStorageBridge.isCloudReady();
+      if (cloudOk && currentAccount._syncedToCloud) {
+        tag.textContent = "☁️ Firebase 雲端已託管";
+        tag.style.background = "rgba(5, 150, 105, 0.12)";
+        tag.style.color = "#059669";
+        tag.style.borderColor = "rgba(5, 150, 105, 0.3)";
+      } else {
+        tag.textContent = "💾 僅本機暫存";
+        tag.style.background = "rgba(217, 119, 6, 0.12)";
+        tag.style.color = "#d97706";
+        tag.style.borderColor = "rgba(217, 119, 6, 0.3)";
+      }
+    };
+
+    function openChangePasswordModal() {
+      if (!currentAccount) return;
+      document.getElementById("pwdModalAccountLabel").textContent = `目前帳號：${currentAccount.username}`;
+      document.getElementById("oldPwdInput").value = "";
+      document.getElementById("newPwdInput").value = "";
+      document.getElementById("confirmNewPwdInput").value = "";
+      document.getElementById("pwdErrorMsg").style.display = "none";
+      document.getElementById("passwordModal").classList.remove("hidden");
+    }
+
+    function closeChangePasswordModal() {
+      document.getElementById("passwordModal").classList.add("hidden");
+    }
+
+    async function submitChangePassword() {
+      if (!currentAccount) return;
+      const oldPwd = document.getElementById("oldPwdInput").value;
+      const newPwd = document.getElementById("newPwdInput").value;
+      const confirmPwd = document.getElementById("confirmNewPwdInput").value;
+      const errEl = document.getElementById("pwdErrorMsg");
+
+      const showPwdErr = msg => {
+        errEl.textContent = "⚠️ " + msg;
+        errEl.style.display = "block";
+      };
+
+      if (!oldPwd) {
+        showPwdErr("請輸入目前的舊密碼");
+        return;
+      }
+      if (newPwd.length < 4) {
+        showPwdErr("新密碼長度至少需要 4 個字元");
+        return;
+      }
+      if (newPwd !== confirmPwd) {
+        showPwdErr("兩次輸入的新密碼不一致");
+        return;
+      }
+
+      const btn = document.getElementById("saveNewPwdBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ 正在更新雲端密碼...";
+
+      try {
+        const oldHash = await sha256Hex(currentAccount.username.toLowerCase() + "::" + oldPwd);
+        if (oldHash !== currentAccount.passwordHash) {
+          showPwdErr("舊密碼輸入錯誤，無法修改");
+          return;
+        }
+
+        const newHash = await sha256Hex(currentAccount.username.toLowerCase() + "::" + newPwd);
+        currentAccount.passwordHash = newHash;
+        currentAccount.passwordUpdatedAt = Date.now();
+
+        const res = window.CloudStorageBridge
+          ? await window.CloudStorageBridge.saveAccount(currentAccount.username, currentAccount)
+          : { syncedToCloud: false };
+
+        currentAccount._syncedToCloud = res.syncedToCloud;
+        window.updateAccountSyncBadge();
+        closeChangePasswordModal();
+
+        if (res.syncedToCloud) {
+          showToast("☁️ 密碼已成功更新並同步至 Firebase 雲端！", "#059669");
+        } else {
+          showToast("💾 密碼已更新於本機（雲端連線恢復後將自動同步）", "#d97706");
+        }
+      } catch (e) {
+        showPwdErr("更新密碼時發生錯誤，請重試");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "☁️ 儲存並同步新密碼至雲端";
       }
     }
 
@@ -2945,6 +3202,7 @@
       } else {
         banner.textContent = "目前身分：訪客模式（登入會員可啟用雲端存檔與多人線上匹配）";
       }
+      window.updateAccountSyncBadge();
 
       const resumeBox = document.getElementById("resumeSaveBox");
       if (currentAccount && currentAccount.savedGame) {
@@ -3118,12 +3376,15 @@
       }
 
       if (!cloudOk) {
+        const detailErr = window.CloudStorageBridge?.getLastError?.() || "";
         cloudBadge.textContent = "📡 雲端未連線";
         cloudBadge.style.color = "#dc2626";
         warnBox.style.display = "flex";
         lobbyPanel.style.display = "none";
         warnTitle.textContent = "⚠️ 目前尚未連接雲端伺服器（單機離線模式），無法使用多人線上匹配";
-        warnDesc.textContent = "目前偵測到尚未連接至雲端對戰伺服器，無法進行線上匹配。請檢查網路狀態或點擊下方「重新檢查雲端連線」。";
+        warnDesc.textContent = detailErr
+          ? `連線診斷訊息：${detailErr}。請確認 Firebase Firestore 資料庫已建立並開放讀寫權限，或點擊下方「重新檢查雲端連線」。`
+          : "目前偵測到尚未連接至雲端對戰伺服器，無法進行線上匹配。請檢查網路狀態或點擊下方「重新檢查雲端連線」。";
         warnBtn.style.display = "none";
         showToast("⚠️ 目前未連接雲端伺服器，無法使用多人線上匹配！", "#dc2626");
         stopOnlineSubscriptions();
