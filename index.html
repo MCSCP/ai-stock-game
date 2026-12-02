@@ -1266,15 +1266,20 @@
     @media (max-width: 1024px) {
       .mobile-trade-backdrop {
         position: fixed;
-        inset: 0;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
         z-index: 80;
-        background: rgba(15, 23, 42, 0.82);
+        background-color: rgba(15, 23, 42, 0.78);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
         display: flex;
         align-items: flex-end;
         justify-content: center;
-        padding: 0;
-        isolation: isolate;
-        transform: translateZ(0);
+        padding: 0.65rem;
       }
 
       @media (min-width: 641px) {
@@ -1294,32 +1299,24 @@
         background-color: var(--bg-surface) !important;
         opacity: 1 !important;
         border: 1.5px solid var(--border-strong);
-        border-radius: 24px 24px 0 0;
-        box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.32);
+        border-radius: 22px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
         width: 100%;
-        max-width: 520px;
-        max-height: 92dvh;
-        overflow-y: visible;
-        padding: 1.15rem 1.2rem calc(1.65rem + env(safe-area-inset-bottom, 16px));
-        transform: translateZ(0);
+        max-width: 480px;
+        max-height: 90dvh;
+        overflow-y: auto;
+        padding: 1.05rem 1.1rem calc(1.15rem + env(safe-area-inset-bottom, 10px));
         animation: sheetSlideUp 0.18s ease-out;
-      }
-
-      @media (max-height: 580px) {
-        .mobile-trade-sheet {
-          overflow-y: auto;
-        }
       }
 
       @media (min-width: 641px) {
         .mobile-trade-sheet {
-          border-radius: 22px;
           padding: 1.35rem;
         }
       }
 
       @keyframes sheetSlideUp {
-        from { opacity: 0; transform: translateY(28px); }
+        from { opacity: 0; transform: translateY(24px); }
         to { opacity: 1; transform: translateY(0); }
       }
     }
@@ -2041,43 +2038,51 @@
        ======================================================================== -->
   <div id="mobileTradeModal" class="mobile-trade-backdrop hidden">
     <div class="mobile-trade-sheet">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.75rem;">
-        <div style="display:flex; align-items:center; gap:0.55rem; min-width:0;">
-          <span id="mTradeIcon" style="font-size:1.5rem;">🏭</span>
-          <div style="min-width:0;">
-            <div id="mTradeName" style="font-weight:900; font-size:1rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">台積晶圓 (2330)</div>
-            <div style="display:flex; align-items:center; gap:0.45rem; margin-top:0.15rem; flex-wrap:wrap;">
-              <span id="mTradePrice" class="tabular" style="font-weight:900; font-size:0.95rem;">$680.00</span>
-              <span id="mTradeChange" class="stock-change tabular bg-up">▲ 0.00%</span>
-              <span id="mTradeHeldBadge" class="tag-pill hold tabular">目前無持股</span>
-            </div>
-          </div>
+      <!-- Top Header with Explicit Close & Chart Buttons -->
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.65rem;">
+        <div style="display:flex; align-items:center; gap:0.5rem; min-width:0; flex:1;">
+          <span id="mTradeIcon" style="font-size:1.45rem; flex-shrink:0;">🏭</span>
+          <div id="mTradeName" style="font-weight:900; font-size:1.02rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">台積晶圓 (2330)</div>
         </div>
-        <button type="button" aria-label="關閉交易視窗" onclick="closeMobileTradeModal(event)" style="width:42px; height:42px; border-radius:50%; background:var(--bg-subtle); border:1px solid var(--border-color); font-size:1.05rem; font-weight:900; color:var(--text-primary); flex-shrink:0;">
-          ✕
-        </button>
+        <div style="display:flex; align-items:center; gap:0.38rem; flex-shrink:0;">
+          <button type="button" onclick="viewSelectedStockChartOnMobile(event)" style="height:36px; padding:0 0.65rem; border-radius:999px; background:var(--brand-soft); border:1px solid rgba(79,70,229,0.28); font-size:0.76rem; font-weight:800; color:var(--brand-primary);">
+            📈 走勢
+          </button>
+          <button type="button" aria-label="關閉交易視窗" onclick="closeMobileTradeModal(event)" style="height:36px; padding:0 0.75rem; border-radius:999px; background:var(--bg-subtle); border:1.5px solid var(--border-strong); font-size:0.82rem; font-weight:900; color:var(--text-primary); display:inline-flex; align-items:center; gap:0.2rem;">
+            ✕ 關閉
+          </button>
+        </div>
+      </div>
+
+      <!-- Price & Holding Summary Strip -->
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:12px; padding:0.48rem 0.72rem; margin-bottom:0.68rem; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:0.45rem;">
+          <span id="mTradePrice" class="tabular" style="font-weight:900; font-size:0.98rem;">$680.00</span>
+          <span id="mTradeChange" class="stock-change tabular bg-up" style="margin-top:0;">▲ 0.00%</span>
+        </div>
+        <span id="mTradeHeldBadge" class="tag-pill hold tabular">目前無持股</span>
       </div>
 
       <div id="mSelectedSpecialAlert" style="display:none; padding: 0.5rem 0.7rem; border-radius: 10px; font-size: 0.75rem; font-weight: 800; margin-bottom:0.65rem;"></div>
 
-      <div class="side-switch" style="margin-bottom:0.7rem;">
+      <div class="side-switch" style="margin-bottom:0.68rem;">
         <button type="button" id="mBtnSideBuy" class="side-btn active-buy" onclick="setOrderSide('buy')">買進作多</button>
         <button type="button" id="mBtnSideSell" class="side-btn" onclick="setOrderSide('sell')">賣出平倉</button>
       </div>
 
-      <div style="margin-bottom:0.65rem;">
+      <div style="margin-bottom:0.62rem;">
         <div style="display:flex; justify-content:space-between; font-size:0.74rem; font-weight:700; color:var(--text-secondary); margin-bottom:0.28rem;">
           <span>委託股數</span>
           <span id="mMaxOrderHint" class="tabular">最多可買: 0 股</span>
         </div>
-        <div class="qty-input-wrap">
+        <div class="qty-input-wrap" style="padding:0.35rem 0.45rem;">
           <button type="button" class="qty-step-btn" onclick="adjustOrderQty(-10)">−</button>
           <input id="mOrderQtyInput" type="number" min="1" step="1" value="10" class="qty-input tabular" oninput="syncMobileOrderQty(this.value)" />
           <button type="button" class="qty-step-btn" onclick="adjustOrderQty(10)">+</button>
         </div>
       </div>
 
-      <div class="quick-qty-grid" style="margin-bottom:0.7rem;">
+      <div class="quick-qty-grid" style="margin-bottom:0.68rem;">
         <button type="button" class="quick-chip" onclick="addOrderQty(1)">+1</button>
         <button type="button" class="quick-chip" onclick="addOrderQty(10)">+10</button>
         <button type="button" class="quick-chip" onclick="addOrderQty(50)">+50</button>
@@ -2086,7 +2091,7 @@
         <button type="button" class="quick-chip" onclick="setOrderRatio(1)">ALL</button>
       </div>
 
-      <div class="receipt-box" style="margin-bottom:0.75rem;">
+      <div class="receipt-box" style="margin-bottom:0.72rem;">
         <div class="receipt-row">
           <span>成交單價</span>
           <span id="mRecUnitPrice" class="tabular">$680.00</span>
@@ -2238,28 +2243,19 @@
 
             <!-- Matchmaking Browser View -->
             <div id="onlineMatchBrowserView" style="display:flex; flex-direction:column; gap:0.7rem;">
-              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:0.45rem;">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:0.45rem;">
                 <div>
-                  <label class="field-label" style="margin-bottom:0.2rem;">線上賽制規則</label>
+                  <label class="field-label" style="margin-bottom:0.2rem;">線上大盤難度</label>
                   <select id="onlineSubDiffSelect" class="text-input" style="padding:0.42rem 0.6rem; font-size:0.8rem;">
                     <option value="normal">🟢 標準賽制</option>
                     <option value="hard">🔥 困難崩盤挑戰</option>
                   </select>
                 </div>
                 <div>
-                  <label class="field-label" style="margin-bottom:0.2rem;">初始投資資金</label>
-                  <select id="onlineCapitalSelect" class="text-input" style="padding:0.42rem 0.6rem; font-size:0.8rem;">
-                    <option value="100000">$100,000</option>
-                    <option value="150000" selected>$150,000</option>
-                    <option value="200000">$200,000</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="field-label" style="margin-bottom:0.2rem;">對戰時長</label>
-                  <select id="onlineDurationSelect" class="text-input" style="padding:0.42rem 0.6rem; font-size:0.8rem;">
-                    <option value="12">12 小時（6分鐘快節奏）</option>
-                    <option value="24" selected>24 小時（12分鐘標準局）</option>
-                    <option value="48">48 小時（24分鐘持久戰）</option>
+                  <label class="field-label" style="margin-bottom:0.2rem;">勝利賽制</label>
+                  <select id="onlineWinModeSelect" class="text-input" style="padding:0.42rem 0.6rem; font-size:0.8rem;" onchange="onOnlineWinModeChange(this.value)">
+                    <option value="timed" selected>⏱️ 限時最高者勝</option>
+                    <option value="target">🏆 目標資產金額戰</option>
                   </select>
                 </div>
                 <div>
@@ -2269,6 +2265,43 @@
                     <option value="3">3 人混戰</option>
                     <option value="4" selected>4 人大富翁</option>
                   </select>
+                </div>
+                <div>
+                  <label class="field-label" style="margin-bottom:0.2rem;">初始投資資金</label>
+                  <select id="onlineCapitalSelect" class="text-input" style="padding:0.42rem 0.6rem; font-size:0.8rem;" onchange="toggleCustomSelectField('onlineCapitalSelect', 'onlineCustomCapitalWrap')">
+                    <option value="100000">$100,000</option>
+                    <option value="150000" selected>$150,000（預設）</option>
+                    <option value="200000">$200,000</option>
+                    <option value="custom">✏️ 自訂金額...</option>
+                  </select>
+                  <div id="onlineCustomCapitalWrap" style="display:none; margin-top:0.32rem;">
+                    <input id="onlineCustomCapitalInput" type="number" min="10000" max="100000000" step="5000" value="250000" placeholder="輸入初始金額" class="text-input tabular" style="padding:0.36rem 0.55rem; font-size:0.78rem;" />
+                  </div>
+                </div>
+                <div id="onlineDurationFieldWrap">
+                  <label class="field-label" style="margin-bottom:0.2rem;">對戰時長 (1秒=30分)</label>
+                  <select id="onlineDurationSelect" class="text-input" style="padding:0.42rem 0.6rem; font-size:0.8rem;" onchange="toggleCustomSelectField('onlineDurationSelect', 'onlineCustomDurationWrap')">
+                    <option value="12">12 小時（實際 24 秒）</option>
+                    <option value="24" selected>24 小時（實際 48 秒）</option>
+                    <option value="48">48 小時（實際 1 分 36 秒）</option>
+                    <option value="custom">✏️ 自訂時長...</option>
+                  </select>
+                  <div id="onlineCustomDurationWrap" style="display:none; margin-top:0.32rem;">
+                    <input id="onlineCustomDurationInput" type="number" min="1" max="720" step="1" value="36" placeholder="輸入遊戲小時數" class="text-input tabular" style="padding:0.36rem 0.55rem; font-size:0.78rem;" />
+                  </div>
+                </div>
+                <div id="onlineTargetFieldWrap" style="display:none;">
+                  <label class="field-label" style="margin-bottom:0.2rem;">奪冠目標資產</label>
+                  <select id="onlineTargetSelect" class="text-input" style="padding:0.42rem 0.6rem; font-size:0.8rem;" onchange="toggleCustomSelectField('onlineTargetSelect', 'onlineCustomTargetWrap')">
+                    <option value="250000">$250,000（快速局）</option>
+                    <option value="300000" selected>$300,000（標準局）</option>
+                    <option value="500000">$500,000（大戶局）</option>
+                    <option value="1000000">$1,000,000（股神局）</option>
+                    <option value="custom">✏️ 自訂目標金額...</option>
+                  </select>
+                  <div id="onlineCustomTargetWrap" style="display:none; margin-top:0.32rem;">
+                    <input id="onlineCustomTargetInput" type="number" min="50000" max="1000000000" step="10000" value="400000" placeholder="輸入目標總資產" class="text-input tabular" style="padding:0.36rem 0.55rem; font-size:0.78rem;" />
+                  </div>
                 </div>
               </div>
 
@@ -2339,56 +2372,67 @@
         </div>
 
         <div id="localSetupSectionsWrap">
-          <!-- 2. Initial Capital ($100,000 ~ $200,000) -->
+          <!-- 2. Initial Capital (Presets + Custom Amount) -->
           <div class="setup-section">
             <div class="setup-sec-title">
-              <span>2. 每位玩家初始投資資金 ($100,000 ~ $200,000)</span>
+              <span>2. 每位玩家初始投資資金（預設或自訂金額）</span>
               <span id="setupCapitalDisplay" class="tabular" style="color: var(--brand-primary); font-size: 0.95rem;">$150,000</span>
             </div>
-            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-              <input id="setupCapitalSlider" type="range" min="100000" max="200000" step="5000" value="150000" style="flex: 1; min-width: 180px; accent-color: var(--brand-primary);" oninput="syncCapitalInput(this.value)" />
-              <input id="setupCapitalInput" type="number" min="100000" max="200000" step="1000" value="150000" class="text-input tabular" style="width: 135px; padding: 0.45rem 0.65rem;" onchange="syncCapitalInput(this.value)" />
-              <div style="display: flex; gap: 0.3rem;">
+            <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+              <input id="setupCapitalSlider" type="range" min="100000" max="200000" step="5000" value="150000" style="flex: 1; min-width: 150px; accent-color: var(--brand-primary);" oninput="syncCapitalInput(this.value)" />
+              <div style="display: flex; gap: 0.3rem; flex-wrap: wrap;">
                 <button type="button" class="quick-chip" style="padding:0.35rem 0.6rem;" onclick="syncCapitalInput(100000)">10萬</button>
                 <button type="button" class="quick-chip" style="padding:0.35rem 0.6rem;" onclick="syncCapitalInput(150000)">15萬</button>
                 <button type="button" class="quick-chip" style="padding:0.35rem 0.6rem;" onclick="syncCapitalInput(200000)">20萬</button>
+                <button type="button" class="quick-chip" style="padding:0.35rem 0.6rem; border-color:var(--brand-primary); color:var(--brand-primary);" onclick="focusCustomCapitalInput()">✏️ 自訂金額</button>
               </div>
+              <input id="setupCapitalInput" type="number" min="10000" max="100000000" step="1000" value="150000" placeholder="自訂資金" class="text-input tabular" style="width: 145px; padding: 0.45rem 0.65rem;" oninput="syncCapitalInput(this.value)" onchange="syncCapitalInput(this.value)" />
             </div>
           </div>
 
           <!-- 3. Victory Condition -->
           <div class="setup-section">
-            <div class="setup-sec-title">3. 勝利目標與賽制時間</div>
+            <div class="setup-sec-title">3. 勝利目標與賽制時間（含時間流速標註與自訂）</div>
             <div class="option-row" style="margin-bottom: 0.55rem;">
               <button type="button" id="winTimedBtn" class="option-card selected" onclick="selectWinMode('timed')">
                 ⏱️ 無限制財產｜限時最高者勝（預設）
-                <span class="option-sub">資產無上限，倒數結束時總資產最高者奪冠</span>
+                <span class="option-sub">流速 1秒 = 30分（每小時僅需 2 秒），倒數結束總資產最高者奪冠</span>
               </button>
               <button type="button" id="winTargetBtn" class="option-card" onclick="selectWinMode('target')">
-                🏆 目標資產達成制
-                <span class="option-sub">率先突破指定總資產門檻者立即獲勝</span>
+                🏆 目標資產金額戰
+                <span class="option-sub">流速 1秒 = 30分，率先突破指定總資產門檻者立即獲勝</span>
               </button>
             </div>
 
             <div id="timedOptionsRow" style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-              <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);">賽局時長：</span>
-              <select id="setupDurationSelect" class="text-input" style="width: auto; padding: 0.42rem 0.75rem; font-size: 0.82rem;">
-                <option value="24">24 小時（遊戲內 1 天）</option>
-                <option value="48" selected>48 小時（遊戲內 2 天 • 推薦）</option>
-                <option value="72">72 小時（遊戲內 3 天）</option>
-                <option value="120">120 小時（遊戲內 5 天）</option>
-                <option value="168">168 小時（遊戲內 7 天）</option>
+              <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);">賽局時長（1秒 = 30分）：</span>
+              <select id="setupDurationSelect" class="text-input" style="width: auto; padding: 0.42rem 0.75rem; font-size: 0.82rem;" onchange="toggleCustomSelectField('setupDurationSelect', 'localCustomDurationWrap')">
+                <option value="24">24 小時（遊戲 1 天 • 實際 48 秒）</option>
+                <option value="48" selected>48 小時（遊戲 2 天 • 實際 1 分 36 秒 • 推薦）</option>
+                <option value="72">72 小時（遊戲 3 天 • 實際 2 分 24 秒）</option>
+                <option value="120">120 小時（遊戲 5 天 • 實際 4 分鐘）</option>
+                <option value="168">168 小時（遊戲 7 天 • 實際 5 分 36 秒）</option>
+                <option value="custom">✏️ 自訂時間（小時）...</option>
               </select>
+              <div id="localCustomDurationWrap" style="display:none; align-items:center; gap:0.35rem;">
+                <input id="localCustomDurationInput" type="number" min="1" max="720" step="1" value="36" class="text-input tabular" style="width:95px; padding:0.4rem 0.6rem; font-size:0.82rem;" oninput="updateLocalCustomDurationHint()" />
+                <span id="localCustomDurationHint" style="font-size:0.74rem; font-weight:700; color:var(--brand-primary);">小時（1x 實際 1 分 12 秒）</span>
+              </div>
             </div>
 
             <div id="targetOptionsRow" style="display: none; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
               <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);">奪冠目標資產：</span>
-              <select id="setupTargetSelect" class="text-input" style="width: auto; padding: 0.42rem 0.75rem; font-size: 0.82rem;">
+              <select id="setupTargetSelect" class="text-input" style="width: auto; padding: 0.42rem 0.75rem; font-size: 0.82rem;" onchange="toggleCustomSelectField('setupTargetSelect', 'localCustomTargetWrap')">
                 <option value="250000">$250,000（快速局）</option>
                 <option value="300000" selected>$300,000（標準局）</option>
                 <option value="500000">$500,000（大戶局）</option>
                 <option value="1000000">$1,000,000（百萬股神局）</option>
+                <option value="custom">✏️ 自訂目標金額...</option>
               </select>
+              <div id="localCustomTargetWrap" style="display:none; align-items:center; gap:0.35rem;">
+                <input id="localCustomTargetInput" type="number" min="50000" max="1000000000" step="10000" value="400000" placeholder="輸入目標金額" class="text-input tabular" style="width:145px; padding:0.4rem 0.6rem; font-size:0.82rem;" />
+                <span style="font-size:0.74rem; font-weight:700; color:var(--text-secondary);">元</span>
+              </div>
             </div>
           </div>
 
@@ -3303,12 +3347,73 @@
 
     function syncCapitalInput(val) {
       let num = parseInt(val, 10);
-      if (isNaN(num)) num = 150000;
-      num = Math.max(100000, Math.min(200000, num));
+      if (isNaN(num) || num < 10000) num = 10000;
+      num = Math.min(100000000, num);
       setupState.initialCapital = num;
-      document.getElementById("setupCapitalSlider").value = num;
-      document.getElementById("setupCapitalInput").value = num;
+      const slider = document.getElementById("setupCapitalSlider");
+      if (slider) {
+        slider.value = Math.max(100000, Math.min(200000, num));
+      }
+      const inp = document.getElementById("setupCapitalInput");
+      if (inp && document.activeElement !== inp) {
+        inp.value = num;
+      }
       document.getElementById("setupCapitalDisplay").textContent = fmtMoney(num);
+    }
+
+    function focusCustomCapitalInput() {
+      const inp = document.getElementById("setupCapitalInput");
+      if (inp) {
+        inp.focus();
+        inp.select();
+      }
+    }
+
+    function toggleCustomSelectField(selectId, wrapId) {
+      const sel = document.getElementById(selectId);
+      const wrap = document.getElementById(wrapId);
+      if (!sel || !wrap) return;
+      const isCustom = sel.value === "custom";
+      wrap.style.display = isCustom ? "flex" : "none";
+      if (isCustom && selectId === "setupDurationSelect") {
+        updateLocalCustomDurationHint();
+      }
+    }
+
+    function formatRealDurationText(gameHours) {
+      const realSecs = Math.max(2, Math.round(gameHours * 2));
+      if (realSecs < 60) return `實際 ${realSecs} 秒`;
+      const mins = Math.floor(realSecs / 60);
+      const secs = realSecs % 60;
+      return secs > 0 ? `實際 ${mins} 分 ${secs} 秒` : `實際 ${mins} 分鐘`;
+    }
+
+    function updateLocalCustomDurationHint() {
+      const inp = document.getElementById("localCustomDurationInput");
+      const hint = document.getElementById("localCustomDurationHint");
+      if (!inp || !hint) return;
+      const hrs = Math.max(1, parseInt(inp.value, 10) || 1);
+      hint.textContent = `小時（1x 流速 ${formatRealDurationText(hrs)}）`;
+    }
+
+    function resolveSelectOrCustomNumber(selectId, customInputId, fallbackVal, minVal, maxVal) {
+      const sel = document.getElementById(selectId);
+      if (!sel) return fallbackVal;
+      if (sel.value !== "custom") {
+        const parsed = parseInt(sel.value, 10);
+        return isNaN(parsed) ? fallbackVal : parsed;
+      }
+      const customInp = document.getElementById(customInputId);
+      let num = parseInt(customInp?.value, 10);
+      if (isNaN(num)) num = fallbackVal;
+      return Math.max(minVal, Math.min(maxVal, num));
+    }
+
+    function onOnlineWinModeChange(mode) {
+      const durWrap = document.getElementById("onlineDurationFieldWrap");
+      const tarWrap = document.getElementById("onlineTargetFieldWrap");
+      if (durWrap) durWrap.style.display = mode === "timed" ? "block" : "none";
+      if (tarWrap) tarWrap.style.display = mode === "target" ? "block" : "none";
     }
 
     function selectWinMode(mode) {
@@ -3515,14 +3620,18 @@
 
       listEl.innerHTML = validRooms.map(r => {
         const diffTag = r.subDifficulty === "hard" ? "🔥 困難崩盤" : "🟢 標準賽制";
+        const winModeTag = r.winMode === "target"
+          ? `🏆 目標 ${fmtMoney(r.targetWealth || 300000)}`
+          : `⏱️ ${r.durationHours || 24}h (${formatRealDurationText(r.durationHours || 24)})`;
         const memberNames = r.members.map(m => m.username).join("、");
         return `
           <div class="room-card">
             <div style="min-width:0;">
-              <div style="font-weight:900; font-size:0.84rem; display:flex; align-items:center; gap:0.4rem;">
+              <div style="font-weight:900; font-size:0.84rem; display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
                 <span>房號 ${r.id}</span>
                 <span class="tag-pill">${diffTag}</span>
-                <span class="tag-pill tabular">${r.durationHours || 24}h</span>
+                <span class="tag-pill tabular">${winModeTag}</span>
+                <span class="tag-pill tabular">本金 ${fmtMoney(r.initialCapital || 150000)}</span>
               </div>
               <div style="font-size:0.72rem; color:var(--text-secondary); margin-top:0.2rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                 玩家 (${r.members.length}/${r.maxPlayers || 4})：${memberNames}
@@ -3580,8 +3689,10 @@
 
       const roomId = generateRoomCode();
       const subDifficulty = document.getElementById("onlineSubDiffSelect").value;
-      const initialCapital = parseInt(document.getElementById("onlineCapitalSelect").value, 10) || 150000;
-      const durationHours = parseInt(document.getElementById("onlineDurationSelect").value, 10) || 24;
+      const winMode = document.getElementById("onlineWinModeSelect")?.value || "timed";
+      const initialCapital = resolveSelectOrCustomNumber("onlineCapitalSelect", "onlineCustomCapitalInput", 150000, 10000, 100000000);
+      const durationHours = resolveSelectOrCustomNumber("onlineDurationSelect", "onlineCustomDurationInput", 24, 1, 720);
+      const targetWealth = resolveSelectOrCustomNumber("onlineTargetSelect", "onlineCustomTargetInput", 300000, Math.max(initialCapital + 10000, 50000), 1000000000);
       const maxPlayers = parseInt(document.getElementById("onlineMaxPlayersSelect").value, 10) || 4;
 
       const roomDoc = {
@@ -3589,8 +3700,10 @@
         status: "waiting",
         hostUsername: currentAccount.username,
         subDifficulty,
+        winMode,
         initialCapital,
         durationHours,
+        targetWealth,
         maxPlayers,
         createdAt: Date.now(),
         updatedAt: Date.now(),
@@ -3736,8 +3849,11 @@
 
     function renderWaitingRoomUI(room) {
       const diffLabel = room.subDifficulty === "hard" ? "🔥 困難崩盤" : "🟢 標準賽制";
+      const modeDetail = room.winMode === "target"
+        ? `🏆 目標資產 ${fmtMoney(room.targetWealth || 300000)}`
+        : `⏱️ ${room.durationHours || 24}h (${formatRealDurationText(room.durationHours || 24)})`;
       document.getElementById("waitingRoomMetaBadge").textContent =
-        `${diffLabel} • ${room.durationHours}h • 本金 ${fmtMoney(room.initialCapital)}`;
+        `${diffLabel} • ${modeDetail} • 本金 ${fmtMoney(room.initialCapital)}`;
 
       const maxP = room.maxPlayers || 4;
       const members = Array.isArray(room.members) ? room.members : [];
@@ -3852,6 +3968,8 @@
         startedAt: Date.now(),
         updatedAt: Date.now(),
         hostLastHeartbeat: Date.now(),
+        winMode: room.winMode || "timed",
+        targetWealth: room.targetWealth || 300000,
         totalTicks: 0,
         durationTicks: (room.durationHours || 24) * 2,
         stocks,
@@ -3860,7 +3978,9 @@
         playerStates,
         latestNews: {
           badge: "🌐 線上匹配開盤",
-          text: `多人線上賽局正式開戰！共 ${totalSlots} 位參賽者同場競技，初始資金 ${fmtMoney(room.initialCapital)}。`,
+          text: room.winMode === "target"
+            ? `多人線上金額戰正式開戰！共 ${totalSlots} 位參賽者，初始資金 ${fmtMoney(room.initialCapital)}，率先突破 ${fmtMoney(room.targetWealth || 300000)} 獲勝！`
+            : `多人線上限時賽正式開戰！共 ${totalSlots} 位參賽者，初始資金 ${fmtMoney(room.initialCapital)}，限時 ${room.durationHours || 24} 小時（1秒=30分）。`,
           type: "ipo"
         },
         lastCardAction: null
@@ -3978,9 +4098,9 @@
 
       gameState = {
         difficulty: room.subDifficulty || "normal",
-        winMode: "timed",
+        winMode: room.winMode || "timed",
         durationTicks: room.durationTicks || 48,
-        targetWealth: 300000,
+        targetWealth: room.targetWealth || 300000,
         totalTicks: room.totalTicks || 0,
         speed: 1,
         isGameOver: false,
@@ -4109,8 +4229,13 @@
       onlineMatchState.isOnlineMatch = false;
       onlineMatchState.roomId = null;
 
-      const durationHours = parseInt(document.getElementById("setupDurationSelect").value, 10) || 48;
-      const targetWealth = parseInt(document.getElementById("setupTargetSelect").value, 10) || 300000;
+      const customCapVal = parseInt(document.getElementById("setupCapitalInput")?.value, 10);
+      if (!isNaN(customCapVal) && customCapVal >= 10000) {
+        setupState.initialCapital = Math.min(100000000, customCapVal);
+      }
+
+      const durationHours = resolveSelectOrCustomNumber("setupDurationSelect", "localCustomDurationInput", 48, 1, 720);
+      const targetWealth = resolveSelectOrCustomNumber("setupTargetSelect", "localCustomTargetInput", 300000, Math.max(setupState.initialCapital + 10000, 50000), 1000000000);
       const regimeKeys = ["strong_bull", "mild_bull", "sideways", "pullback"];
 
       const stocks = INITIAL_COMPANIES.map(c => {
@@ -4716,17 +4841,26 @@
     }
 
     function closeMobileTradeModal(e) {
-      if (e && typeof e.stopPropagation === "function") {
-        e.stopPropagation();
+      if (e) {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        if (typeof e.stopPropagation === "function") e.stopPropagation();
       }
       blockClickThroughUntil = Date.now() + 480;
       const modal = document.getElementById("mobileTradeModal");
       if (modal) modal.classList.add("hidden");
     }
 
+    function viewSelectedStockChartOnMobile(e) {
+      closeMobileTradeModal(e);
+      setTimeout(() => {
+        scrollToSection("secPriceChart");
+      }, 60);
+    }
+
     function updateMobileTradeModal() {
+      if (!gameState) return;
       const modal = document.getElementById("mobileTradeModal");
-      if (!modal || modal.classList.contains("hidden") || !gameState) return;
+      if (!modal || modal.classList.contains("hidden")) return;
 
       const player = gameState.players[gameState.activePlayerId];
       const stock = gameState.stocks.find(s => s.id === selectedStockId) || gameState.stocks[0];
@@ -4736,19 +4870,16 @@
       document.getElementById("mTradeName").textContent = `${stock.name} (${stock.id})`;
       document.getElementById("mTradePrice").textContent = fmtPrice(stock.price);
 
-      const delta = stock.price - stock.prevPrice;
-      const pct = stock.prevPrice > 0 ? (delta / stock.prevPrice) * 100 : 0;
-      const isUp = delta >= 0;
-      const changeEl = document.getElementById("mTradeChange");
-      changeEl.className = `stock-change tabular ${isUp ? "bg-up" : "bg-down"}`;
-      changeEl.textContent = `${isUp ? "▲" : "▼"} ${Math.abs(pct).toFixed(2)}%`;
+      const pct = stock.prevPrice > 0 ? ((stock.price - stock.prevPrice) / stock.prevPrice) * 100 : 0;
+      const chgEl = document.getElementById("mTradeChange");
+      chgEl.textContent = `${pct >= 0 ? "▲" : "▼"} ${Math.abs(pct).toFixed(2)}%`;
+      chgEl.className = "stock-change tabular " + (pct >= 0 ? "bg-up" : "bg-down");
 
       const held = player.holdings[stock.id];
-      const heldShares = held?.shares || 0;
       const heldBadge = document.getElementById("mTradeHeldBadge");
-      if (heldShares > 0) {
-        const uPnL = (stock.price - held.avgCost) * heldShares;
-        heldBadge.textContent = `持有 ${heldShares} 股 (${fmtMoney(uPnL, true)})`;
+      if (held && held.shares > 0) {
+        const uPnL = (stock.price - held.avgCost) * held.shares;
+        heldBadge.textContent = `持有 ${held.shares} 股 (${fmtMoney(uPnL, true)})`;
       } else {
         heldBadge.textContent = "目前無持股";
       }
@@ -4758,7 +4889,7 @@
         mAlert.style.display = "block";
         mAlert.style.background = "rgba(220, 38, 38, 0.12)";
         mAlert.style.color = "#dc2626";
-        mAlert.textContent = `⚠️ 財務危機倒數 ${(stock.crisisTicksLeft * 0.5).toFixed(1)} 小時！請盡速賣出避險！`;
+        mAlert.textContent = `⚠️ 財務危機倒數 ${(stock.crisisTicksLeft * 0.5).toFixed(1)} 小時！未賣出或注資將下市歸零！`;
       } else if (stock.ipoTicksLeft > 0) {
         mAlert.style.display = "block";
         mAlert.style.background = "rgba(5, 150, 105, 0.12)";
@@ -4772,13 +4903,14 @@
       document.getElementById("mBtnSideSell").className = "side-btn" + (orderSide === "sell" ? " active-sell" : "");
 
       const maxBuy = Math.floor(player.cash / (stock.price * 1.001));
+      const heldShares = held?.shares || 0;
       document.getElementById("mMaxOrderHint").textContent =
         orderSide === "buy" ? `最多可買: ${maxBuy.toLocaleString()} 股` : `目前持有: ${heldShares.toLocaleString()} 股`;
 
       const qty = Math.max(1, parseInt(document.getElementById("orderQtyInput").value, 10) || 1);
-      const mInput = document.getElementById("mOrderQtyInput");
-      if (document.activeElement !== mInput) {
-        mInput.value = qty;
+      const mQtyInp = document.getElementById("mOrderQtyInput");
+      if (document.activeElement !== mQtyInp) {
+        mQtyInp.value = qty;
       }
 
       const rawTotal = stock.price * qty;
@@ -4802,22 +4934,13 @@
     }
 
     function executeOrder() {
-      if (!gameState) return;
-      if (onlineMatchState.isOnlineMatch && gameState.activePlayerId !== onlineMatchState.myPlayerIdx) {
-        gameState.activePlayerId = onlineMatchState.myPlayerIdx;
-        showToast("🌐 線上匹配模式已自動切回您的操作席位進行下單");
-      }
+      if (!gameState || gameState.isGameOver) return;
       const player = gameState.players[gameState.activePlayerId];
       const stock = gameState.stocks.find(s => s.id === selectedStockId);
       const qty = Math.max(1, parseInt(document.getElementById("orderQtyInput").value, 10) || 1);
       const ok = executeTradeForPlayer(player, stock, orderSide, qty, false);
-      if (ok) {
-        if (onlineMatchState.isOnlineMatch) {
-          pushMyOnlinePlayerState();
-        }
-        if (isMobileOrTabletViewport()) {
-          closeMobileTradeModal();
-        }
+      if (ok && isMobileOrTabletViewport()) {
+        closeMobileTradeModal();
       }
     }
 
@@ -4829,7 +4952,7 @@
       if (side === "buy") {
         const totalCost = rawAmount + fee;
         if (player.cash < totalCost) {
-          if (!silent) showToast("⚠️ 現金餘額不足，請減少股數！");
+          if (!silent) showToast("⚠️ 現金餘額不足，請減少股數！", "#dc2626");
           return false;
         }
         player.cash -= totalCost;
@@ -4845,7 +4968,7 @@
       } else {
         const existing = player.holdings[stock.id];
         if (!existing || existing.shares < qty) {
-          if (!silent) showToast("⚠️ 持有股數不足！");
+          if (!silent) showToast("⚠️ 持有股數不足！", "#dc2626");
           return false;
         }
         const netProceeds = rawAmount - fee;
@@ -4859,166 +4982,227 @@
         if (!silent) showToast(`💰 ${player.name} 賣出 ${stock.name} ${qty} 股`, "var(--down-color)");
       }
 
-      if (!silent) renderAll();
+      if (!silent) {
+        if (onlineMatchState.isOnlineMatch) {
+          pushMyOnlinePlayerState();
+        }
+        renderAll();
+        checkVictoryCondition();
+      }
       return true;
     }
 
     function sellAllHoldings() {
-      if (!gameState) return;
-      if (onlineMatchState.isOnlineMatch && gameState.activePlayerId !== onlineMatchState.myPlayerIdx) {
-        gameState.activePlayerId = onlineMatchState.myPlayerIdx;
-      }
+      if (!gameState || gameState.isGameOver) return;
       const player = gameState.players[gameState.activePlayerId];
       const keys = Object.keys(player.holdings);
       if (keys.length === 0) {
         showToast("目前沒有任何持股可清倉");
         return;
       }
+      let soldCount = 0;
       keys.forEach(stId => {
         const st = gameState.stocks.find(s => s.id === stId);
         const h = player.holdings[stId];
         if (st && h && h.shares > 0) {
-          executeTradeForPlayer(player, st, "sell", h.shares, true);
+          if (executeTradeForPlayer(player, st, "sell", h.shares, true)) {
+            soldCount++;
+          }
         }
       });
-      showToast(`🧹 ${player.name} 已全數清倉所有持股，資金全數落袋！`);
-      if (onlineMatchState.isOnlineMatch) {
-        pushMyOnlinePlayerState();
+      if (soldCount > 0) {
+        if (onlineMatchState.isOnlineMatch) {
+          pushMyOnlinePlayerState();
+        }
+        showToast(`🧹 ${player.name} 已將全部 ${soldCount} 檔持股全數清倉變現！`, "var(--down-color)");
+        renderAll();
       }
-      renderAll();
     }
 
-    function useItemCard(cardIdx) {
-      if (!gameState) return;
-      if (onlineMatchState.isOnlineMatch && gameState.activePlayerId !== onlineMatchState.myPlayerIdx) {
-        gameState.activePlayerId = onlineMatchState.myPlayerIdx;
-      }
+    async function useItemCard(cardIdx) {
+      if (!gameState || gameState.isGameOver) return;
       const player = gameState.players[gameState.activePlayerId];
       const cardType = player.cards[cardIdx];
       if (!cardType) return;
 
       const stock = gameState.stocks.find(s => s.id === selectedStockId) || gameState.stocks[0];
+      player.cards.splice(cardIdx, 1);
 
       if (cardType === "bull") {
-        const factor = 1 + (0.08 + Math.random() * 0.06);
-        stock.prevPrice = stock.price;
-        stock.price = Number((stock.price * factor).toFixed(2));
-        stock.history.push(stock.price);
-        stock.regime = "strong_bull";
-        if (stock.crisisTicksLeft > 0) {
-          stock.crisisTicksLeft = 0;
-          broadcastNews("🦸 奇蹟注資紓困", `${player.name} 對【${stock.name}】發動漲停紅卡，成功解除財務下市危機！`, "ipo");
-          showToast(`🦸 成功解除 ${stock.name} 財務危機並大漲！`);
-        } else {
-          broadcastNews("📈 漲停紅卡發動", `${player.name} 對【${stock.name}】發動漲停紅卡，股價暴衝至 ${fmtPrice(stock.price)}！`, "normal");
-          showToast(`📈 ${stock.name} 暴漲至 ${fmtPrice(stock.price)}！`);
-        }
+        const factor = Number((1.08 + Math.random() * 0.06).toFixed(4));
         if (onlineMatchState.isOnlineMatch && !onlineMatchState.isHost) {
-          window.CloudStorageBridge?.updateOnlineRoom(onlineMatchState.roomId, {
+          await window.CloudStorageBridge?.updateOnlineRoom(onlineMatchState.roomId, {
             lastCardAction: {
-              actionId: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+              actionId: "act_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
               actorName: player.name,
               cardType: "bull",
               stockId: stock.id,
               factor
             }
           });
+          showToast(`📈 已對【${stock.name}】發動漲停紅卡，同步大盤中！`, "var(--up-color)");
+        } else {
+          stock.prevPrice = stock.price;
+          stock.price = Number((stock.price * factor).toFixed(2));
+          stock.history.push(stock.price);
+          if (stock.history.length > 60) stock.history.shift();
+          stock.regime = "strong_bull";
+          if (stock.crisisTicksLeft > 0) {
+            stock.crisisTicksLeft = 0;
+            broadcastNews("🛡️ 奇蹟紓困注資", `${player.name} 使用漲停紅卡拯救了【${stock.name}】，財務危機正式解除！`, "ipo");
+            showToast(`🛡️ 奇蹟注資成功！【${stock.name}】解除下市危機並大漲！`, "#059669");
+          } else {
+            broadcastNews("📈 漲停紅卡發動", `${player.name} 對【${stock.name}】發動利多拉抬，股價急漲！`, "ipo");
+            showToast(`📈 【${stock.name}】受漲停紅卡激勵大漲！`, "var(--up-color)");
+          }
+          if (onlineMatchState.isOnlineMatch && onlineMatchState.isHost) {
+            syncHostMarketTickToCloud();
+          }
         }
       } else if (cardType === "bear") {
-        const factor = 1 - (0.08 + Math.random() * 0.06);
-        stock.prevPrice = stock.price;
-        stock.price = Math.max(5, Number((stock.price * factor).toFixed(2)));
-        stock.history.push(stock.price);
-        stock.regime = "bear_crash";
-        broadcastNews("📉 跌停黑卡突襲", `${player.name} 對【${stock.name}】發動跌停黑卡，股價重挫至 ${fmtPrice(stock.price)}！`, "crisis");
-        showToast(`📉 ${stock.name} 重挫至 ${fmtPrice(stock.price)}！`);
+        const factor = Number((0.86 + Math.random() * 0.06).toFixed(4));
         if (onlineMatchState.isOnlineMatch && !onlineMatchState.isHost) {
-          window.CloudStorageBridge?.updateOnlineRoom(onlineMatchState.roomId, {
+          await window.CloudStorageBridge?.updateOnlineRoom(onlineMatchState.roomId, {
             lastCardAction: {
-              actionId: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+              actionId: "act_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
               actorName: player.name,
               cardType: "bear",
               stockId: stock.id,
               factor
             }
           });
+          showToast(`📉 已對【${stock.name}】發動跌停黑卡，同步大盤中！`, "var(--down-color)");
+        } else {
+          stock.prevPrice = stock.price;
+          stock.price = Math.max(5, Number((stock.price * factor).toFixed(2)));
+          stock.history.push(stock.price);
+          if (stock.history.length > 60) stock.history.shift();
+          stock.regime = "bear_crash";
+          broadcastNews("📉 跌停黑卡發動", `${player.name} 釋出重磅利空狙擊【${stock.name}】，股價跳水重挫！`, "crisis");
+          showToast(`📉 【${stock.name}】遭到跌停黑卡重擊！`, "var(--down-color)");
+          if (onlineMatchState.isOnlineMatch && onlineMatchState.isHost) {
+            syncHostMarketTickToCloud();
+          }
         }
       } else if (cardType === "insider") {
-        const topBull = [...gameState.stocks].filter(s => s.crisisTicksLeft === 0).sort((a, b) => b.price / b.prevPrice - a.price / a.prevPrice)[0];
-        const crisisList = gameState.stocks.filter(s => s.crisisTicksLeft > 0);
-        let tip = `🎲 內線情報：目前最強勢股為【${topBull.name} (${topBull.id})】`;
-        if (crisisList.length > 0) {
-          tip += `；⚠️ 警報：【${crisisList.map(c => c.name).join("、")}】正面臨下市危機！`;
-        } else if (gameState.difficulty === "hard") {
-          tip += "；目前尚無公司進入下市倒數。";
-        }
-        broadcastNews("🎲 內線透視情報", tip, "normal");
-        showToast(tip);
+        const bulls = gameState.stocks.filter(s => s.regime === "strong_bull" || s.ipoTicksLeft > 0);
+        const crises = gameState.stocks.filter(s => s.crisisTicksLeft > 0);
+        const bullNames = bulls.slice(0, 3).map(s => `${s.name}(${s.id})`).join("、") || "目前大盤類股輪動均衡";
+        const crisisInfo = crises.length > 0
+          ? `；⚠️ 危機警報：${crises.map(s => s.name).join("、")} 即將下市！`
+          : "；目前無企業爆發下市危機。";
+        broadcastNews("🎲 內線透視情報", `強勢多頭標的：${bullNames}${crisisInfo}`, "normal");
+        showToast(`🎲 內線情報已顯示於上方快訊欄！`);
       } else if (cardType === "dividend") {
-        const sv = calcPlayerStockValue(player);
-        const bonus = Math.round(sv * 0.06 + 4000);
+        const stockVal = calcPlayerStockValue(player);
+        const bonus = Math.round(stockVal * 0.06 + 4000);
         player.cash += bonus;
-        showToast(`💰 股息紅利卡發動！獲得現金股利 ${fmtMoney(bonus)}！`);
+        player.realizedPnL += bonus;
+        showToast(`💰 股息紅利卡發放 ${fmtMoney(bonus)} 現金入袋！`, "#d97706");
       }
 
-      player.cards.splice(cardIdx, 1);
       if (onlineMatchState.isOnlineMatch) {
         pushMyOnlinePlayerState();
       }
       renderAll();
+      checkVictoryCondition();
+    }
+
+    function setWatchlistFilter(filter) {
+      watchlistFilter = filter;
+      document.querySelectorAll("#watchlistFilters .filter-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === filter);
+      });
+      renderStockList();
+    }
+
+    function selectStock(stockId, openMobilePopup = false) {
+      selectedStockId = stockId;
+      renderStockList();
+      renderChart();
+      updateOrderReceipt();
+      if (openMobilePopup && isMobileOrTabletViewport()) {
+        openMobileTradeModal();
+      }
+    }
+
+    function selectActivePlayer(playerIdx) {
+      if (!gameState || !gameState.players[playerIdx]) return;
+      if (onlineMatchState.isOnlineMatch && playerIdx !== onlineMatchState.myPlayerIdx) {
+        showToast(`🌐 線上對戰中僅能操作您的帳號【${gameState.players[onlineMatchState.myPlayerIdx].name}】`);
+        return;
+      }
+      if (!gameState.players[playerIdx].isHuman) {
+        showToast(`🤖 ${gameState.players[playerIdx].name} 由電腦 AI 自動操盤`);
+        return;
+      }
+      gameState.activePlayerId = playerIdx;
+      renderAll();
     }
 
     /* ==========================================================================
-       10. UI RENDERING PIPELINE
+       10. UI RENDERING ENGINE (LEADERBOARD, WATCHLIST, P&L HERO, SVG CHART, CARDS)
        ========================================================================== */
-    function renderAll(flashPnL = false) {
+    function formatGameClock(totalTicks) {
+      const totalMinutes = totalTicks * 30;
+      const day = Math.floor(totalMinutes / (24 * 60)) + 1;
+      const remMins = totalMinutes % (24 * 60);
+      const hour = Math.floor((9 * 60 + remMins) / 60) % 24;
+      const minute = remMins % 60;
+      return `第 ${day} 天 ${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+    }
+
+    function renderAll(flashTick = false) {
       if (!gameState) return;
       document.getElementById("gameClockText").textContent = formatGameClock(gameState.totalTicks);
       renderLeaderboard();
-      renderPnLDashboard(flashPnL);
-      renderWatchlist();
+      renderStockList();
+      renderHeroPnL(flashTick);
       renderChart();
       renderItemCards();
-      renderHoldingsList();
       updateOrderReceipt();
+      renderHoldings();
     }
 
     function renderLeaderboard() {
       const container = document.getElementById("playersLeaderboard");
       if (!container || !gameState) return;
 
-      const rankedIds = [...gameState.players]
-        .sort((a, b) => calcPlayerNetWorth(b) - calcPlayerNetWorth(a))
-        .map(p => p.id);
+      const ranked = [...gameState.players]
+        .map(p => ({ ...p, netWorth: calcPlayerNetWorth(p) }))
+        .sort((a, b) => b.netWorth - a.netWorth);
+      const rankMap = {};
+      ranked.forEach((p, idx) => { rankMap[p.id] = idx + 1; });
 
       container.innerHTML = gameState.players.map(p => {
         const nw = calcPlayerNetWorth(p);
         const pnl = nw - p.initialCapital;
-        const pct = p.initialCapital > 0 ? (pnl / p.initialCapital) * 100 : 0;
-        const rank = rankedIds.indexOf(p.id) + 1;
+        const pnlPct = p.initialCapital > 0 ? (pnl / p.initialCapital) * 100 : 0;
+        const rank = rankMap[p.id];
         const isActive = p.id === gameState.activePlayerId;
-        const holdCount = Object.values(p.holdings).filter(h => h.shares > 0).length;
 
         return `
-          <div class="player-deed ${isActive ? "active" : ""}" onclick="switchActivePlayer(${p.id})">
+          <div class="player-deed ${isActive ? "active" : ""}" onclick="selectActivePlayer(${p.id})">
             <div class="deed-stripe" style="background:${p.color};"></div>
             <div class="deed-body">
               <div class="deed-top">
                 <div class="deed-name-wrap">
-                  <span class="rank-medal ${rank === 1 ? "r1" : ""}">${rank}</span>
+                  <span class="rank-medal ${rank === 1 ? "r1" : ""}">#${rank}</span>
                   <span class="deed-name">${p.name}</span>
                 </div>
-                <span class="deed-role ${p.isHuman ? "human" : ""}">${p.isHuman ? "👤 真人" : "🤖 AI"}</span>
+                <span class="deed-role ${p.isHuman ? "human" : ""}">
+                  ${p.isHuman ? (isActive ? "🎮 操作中" : "👤 真人") : "🤖 AI"}
+                </span>
               </div>
               <div class="deed-worth-row">
                 <span class="deed-worth tabular">${fmtMoney(nw)}</span>
                 <span class="deed-pnl tabular ${pnl >= 0 ? "bg-up" : "bg-down"}">
-                  ${fmtMoney(pnl, true)} (${pnl >= 0 ? "+" : ""}${pct.toFixed(1)}%)
+                  ${pnl >= 0 ? "▲" : "▼"} ${Math.abs(pnlPct).toFixed(1)}%
                 </span>
               </div>
               <div class="deed-meta tabular">
                 <span>現金 ${fmtMoney(p.cash)}</span>
-                <span>持股 ${holdCount} 檔 • 卡片 ${p.cards.length}張</span>
+                <span>持股 ${Object.keys(p.holdings).length} 檔</span>
               </div>
             </div>
           </div>
@@ -5026,109 +5210,35 @@
       }).join("");
     }
 
-    function renderPnLDashboard(flashPnL) {
-      const player = gameState.players[gameState.activePlayerId];
-      if (!player) return;
-
-      const stockVal = calcPlayerStockValue(player);
-      const unrealized = calcPlayerUnrealizedPnL(player);
-      const netWorth = player.cash + stockVal;
-      const totalPnL = netWorth - player.initialCapital;
-      const totalPct = player.initialCapital > 0 ? (totalPnL / player.initialCapital) * 100 : 0;
-      const heldCount = Object.values(player.holdings).filter(h => h.shares > 0).length;
-
-      document.getElementById("activePlayerDot").style.background = player.color;
-      document.getElementById("activePlayerTitle").textContent = `${player.name} 的實時資產與損益戰情室`;
-      document.getElementById("heroTotalWorth").textContent = fmtMoney(netWorth);
-
-      const pnlBadge = document.getElementById("heroTotalPnlBadge");
-      pnlBadge.className = `pnl-pill tabular ${totalPnL >= 0 ? "bg-up" : "bg-down"}`;
-      pnlBadge.textContent = `累計總損益 ${fmtMoney(totalPnL, true)} (${totalPnL >= 0 ? "+" : ""}${totalPct.toFixed(2)}%)`;
-
-      document.getElementById("heroWinRateTag").textContent =
-        `初始本金 ${fmtMoney(player.initialCapital)}｜持有 ${heldCount} 檔股票`;
-
-      const deltaEl = document.getElementById("heroTickDelta");
-      deltaEl.className = `tick-delta-val tabular ${player.tickDelta >= 0 ? "txt-up" : "txt-down"}`;
-      deltaEl.textContent = fmtMoney(player.tickDelta, true);
-
-      if (flashPnL && player.tickDelta !== 0) {
-        const heroCard = document.getElementById("pnlHeroCard");
-        const flashCls = player.tickDelta > 0 ? "flash-up" : "flash-down";
-        heroCard.classList.add(flashCls);
-        setTimeout(() => heroCard.classList.remove(flashCls), 380);
-      }
-
-      const unEl = document.getElementById("kpiUnrealized");
-      unEl.className = `kpi-val tabular ${unrealized >= 0 ? "txt-up" : "txt-down"}`;
-      unEl.textContent = fmtMoney(unrealized, true);
-
-      const reEl = document.getElementById("kpiRealized");
-      reEl.className = `kpi-val tabular ${player.realizedPnL >= 0 ? "txt-up" : "txt-down"}`;
-      reEl.textContent = fmtMoney(player.realizedPnL, true);
-
-      document.getElementById("kpiCash").textContent = fmtMoney(player.cash);
-      document.getElementById("kpiStockValue").textContent = fmtMoney(stockVal);
-
-      if (gameState.winMode === "timed") {
-        const remainTicks = Math.max(0, gameState.durationTicks - gameState.totalTicks);
-        const remHrs = Math.floor(remainTicks / 2);
-        const remMins = (remainTicks % 2) * 30;
-        const progressPct = Math.min(100, (gameState.totalTicks / Math.max(1, gameState.durationTicks)) * 100);
-        document.getElementById("goalDescText").textContent = "⏱️ 限時賽局模式：時間結束時總資產最高者奪冠";
-        document.getElementById("goalRightText").textContent = `剩餘 ${remHrs} 小時 ${String(remMins).padStart(2, "0")} 分`;
-        document.getElementById("goalProgressFill").style.width = `${progressPct}%`;
-      } else {
-        const pctGoal = Math.min(100, Math.max(0, (netWorth / Math.max(1, gameState.targetWealth)) * 100));
-        document.getElementById("goalDescText").textContent = `🏆 目標資產達成制：率先突破 ${fmtMoney(gameState.targetWealth)} 奪冠`;
-        document.getElementById("goalRightText").textContent = `達成進度 ${pctGoal.toFixed(1)}%`;
-        document.getElementById("goalProgressFill").style.width = `${pctGoal}%`;
-      }
-    }
-
-    function renderWatchlist() {
+    function renderStockList() {
       const container = document.getElementById("stockListContainer");
-      const player = gameState.players[gameState.activePlayerId];
-      if (!container || !player) return;
+      if (!container || !gameState) return;
+      const activePlayer = gameState.players[gameState.activePlayerId];
 
-      const filtered = gameState.stocks.filter(st => {
-        if (watchlistFilter === "holdings") return (player.holdings[st.id]?.shares || 0) > 0;
-        if (watchlistFilter === "bull") return st.regime === "strong_bull" || st.regime === "mild_bull" || st.ipoTicksLeft > 0;
-        if (watchlistFilter === "special") return st.crisisTicksLeft > 0 || st.ipoTicksLeft > 0;
-        return true;
-      });
+      let list = [...gameState.stocks];
+      if (watchlistFilter === "holdings") {
+        list = list.filter(s => activePlayer.holdings[s.id]?.shares > 0);
+      } else if (watchlistFilter === "bull") {
+        list = list.filter(s => s.regime === "strong_bull" || s.regime === "mild_bull" || s.ipoTicksLeft > 0);
+      } else if (watchlistFilter === "special") {
+        list = list.filter(s => s.crisisTicksLeft > 0 || s.ipoTicksLeft > 0);
+      }
 
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div style="text-align:center; padding:1.6rem 0.8rem; color:var(--text-muted); font-size:0.8rem; font-weight:700;">
-            此篩選分類目前沒有符合的企業
-          </div>
-        `;
+      document.getElementById("watchlistCountLabel").textContent = `顯示 ${list.length} / ${gameState.stocks.length} 家`;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div style="padding:1.5rem; text-align:center; font-size:0.8rem; color:var(--text-muted); font-weight:700;">目前此篩選分類下尚無企業</div>`;
         return;
       }
 
-      container.innerHTML = filtered.map(st => {
-        const delta = st.price - st.prevPrice;
-        const pct = st.prevPrice > 0 ? (delta / st.prevPrice) * 100 : 0;
-        const isUp = delta >= 0;
-        const held = player.holdings[st.id];
-        const regInfo = REGIME_LABELS[st.regime] || REGIME_LABELS.sideways;
-
-        let holdBadgeHtml = "";
-        if (held && held.shares > 0) {
-          const uPnL = (st.price - held.avgCost) * held.shares;
-          holdBadgeHtml = `<span class="tag-pill hold tabular">持${held.shares}股 (${fmtMoney(uPnL, true)})</span>`;
-        }
-
-        let specialBadgeHtml = "";
-        if (st.crisisTicksLeft > 0) {
-          specialBadgeHtml = `<span class="tag-pill crisis tabular">⚠️ 危機 ${(st.crisisTicksLeft * 0.5).toFixed(1)}h</span>`;
-        } else if (st.ipoTicksLeft > 0) {
-          specialBadgeHtml = `<span class="tag-pill ipo tabular">🆕 IPO ${(st.ipoTicksLeft * 0.5).toFixed(1)}h</span>`;
-        }
+      container.innerHTML = list.map(st => {
+        const pct = st.prevPrice > 0 ? ((st.price - st.prevPrice) / st.prevPrice) * 100 : 0;
+        const isUp = pct >= 0;
+        const held = activePlayer.holdings[st.id];
+        const regText = (REGIME_LABELS[st.regime] || REGIME_LABELS.sideways).text;
 
         return `
-          <div class="stock-row ${st.id === selectedStockId ? "selected" : ""} ${st.crisisTicksLeft > 0 ? "crisis-row" : ""}" onclick="selectStock('${st.id}')">
+          <div class="stock-row ${st.id === selectedStockId ? "selected" : ""} ${st.crisisTicksLeft > 0 ? "crisis-row" : ""}" onclick="selectStock('${st.id}', true)">
             <div class="stock-left">
               <div class="stock-avatar">${st.icon}</div>
               <div class="stock-info">
@@ -5138,9 +5248,14 @@
                 </div>
                 <div class="stock-tags">
                   <span class="tag-pill">${st.sector}</span>
-                  <span class="tag-pill">${regInfo.text}</span>
-                  ${specialBadgeHtml}
-                  ${holdBadgeHtml}
+                  ${
+                    st.crisisTicksLeft > 0
+                      ? `<span class="tag-pill crisis">⚠️ 危機 ${(st.crisisTicksLeft * 0.5).toFixed(1)}h</span>`
+                      : st.ipoTicksLeft > 0
+                        ? `<span class="tag-pill ipo">🆕 IPO蜜月</span>`
+                        : `<span class="tag-pill">${regText}</span>`
+                  }
+                  ${held && held.shares > 0 ? `<span class="tag-pill hold tabular">持${held.shares}股</span>` : ""}
                 </div>
               </div>
             </div>
@@ -5155,170 +5270,224 @@
       }).join("");
     }
 
-    function formatGameClock(totalTicks) {
-      const day = Math.floor(totalTicks / 48) + 1;
-      const totalMins = (totalTicks % 48) * 30 + 9 * 60;
-      const hh = String(Math.floor(totalMins / 60) % 24).padStart(2, "0");
-      const mm = String(totalMins % 60).padStart(2, "0");
-      return `第 ${day} 天 ${hh}:${mm}`;
-    }
+    function renderHeroPnL(flashTick = false) {
+      if (!gameState) return;
+      const p = gameState.players[gameState.activePlayerId];
+      const stockVal = calcPlayerStockValue(p);
+      const unrealized = calcPlayerUnrealizedPnL(p);
+      const netWorth = p.cash + stockVal;
+      const totalPnL = netWorth - p.initialCapital;
+      const totalPct = p.initialCapital > 0 ? (totalPnL / p.initialCapital) * 100 : 0;
 
-    function switchActivePlayer(idx) {
-      if (!gameState || !gameState.players[idx]) return;
-      if (onlineMatchState.isOnlineMatch && idx !== onlineMatchState.myPlayerIdx) {
-        showToast(`👀 正在檢視【${gameState.players[idx].name}】的資產排行（下單時將自動使用您的帳號）`);
+      document.getElementById("activePlayerDot").style.background = p.color;
+      document.getElementById("activePlayerTitle").textContent = `${p.name} 的實時資產與損益戰情室`;
+      document.getElementById("heroTotalWorth").textContent = fmtMoney(netWorth);
+
+      const pnlBadge = document.getElementById("heroTotalPnlBadge");
+      pnlBadge.className = "pnl-pill tabular " + (totalPnL >= 0 ? "bg-up" : "bg-down");
+      pnlBadge.textContent = `累計總損益 ${fmtMoney(totalPnL, true)} (${totalPnL >= 0 ? "+" : ""}${totalPct.toFixed(2)}%)`;
+      document.getElementById("heroWinRateTag").textContent = `初始本金 ${fmtMoney(p.initialCapital)}`;
+
+      const tickEl = document.getElementById("heroTickDelta");
+      tickEl.textContent = fmtMoney(p.tickDelta, true);
+      tickEl.className = "tick-delta-val tabular " + (p.tickDelta > 0 ? "txt-up" : p.tickDelta < 0 ? "txt-down" : "");
+
+      const unEl = document.getElementById("kpiUnrealized");
+      unEl.textContent = fmtMoney(unrealized, true);
+      unEl.className = "kpi-val tabular " + (unrealized > 0 ? "txt-up" : unrealized < 0 ? "txt-down" : "");
+
+      const reEl = document.getElementById("kpiRealized");
+      reEl.textContent = fmtMoney(p.realizedPnL, true);
+      reEl.className = "kpi-val tabular " + (p.realizedPnL > 0 ? "txt-up" : p.realizedPnL < 0 ? "txt-down" : "");
+
+      document.getElementById("kpiCash").textContent = fmtMoney(p.cash);
+      document.getElementById("kpiStockValue").textContent = fmtMoney(stockVal);
+
+      if (gameState.winMode === "timed") {
+        const remTicks = Math.max(0, gameState.durationTicks - gameState.totalTicks);
+        const remHrs = Math.floor(remTicks / 2);
+        const remMins = (remTicks % 2) * 30;
+        const pct = Math.min(100, (gameState.totalTicks / Math.max(1, gameState.durationTicks)) * 100);
+        document.getElementById("goalDescText").textContent = "⏱️ 限時賽局（流速 1秒 = 30分）：時間結束時總資產最高者奪冠";
+        document.getElementById("goalRightText").textContent = `剩餘 ${remHrs} 小時 ${String(remMins).padStart(2, "0")} 分`;
+        document.getElementById("goalProgressFill").style.width = `${pct.toFixed(1)}%`;
+      } else {
+        const pct = Math.min(100, Math.max(0, (netWorth / gameState.targetWealth) * 100));
+        document.getElementById("goalDescText").textContent = `🏆 目標資產金額戰（流速 1秒 = 30分）：率先突破 ${fmtMoney(gameState.targetWealth)} 獲勝`;
+        document.getElementById("goalRightText").textContent = `目前達成 ${pct.toFixed(1)}%`;
+        document.getElementById("goalProgressFill").style.width = `${pct.toFixed(1)}%`;
       }
-      gameState.activePlayerId = idx;
-      renderAll();
-    }
 
-    function setWatchlistFilter(filter) {
-      watchlistFilter = filter;
-      document.querySelectorAll("#watchlistFilters .filter-chip").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.filter === filter);
-      });
-      renderWatchlist();
-    }
-
-    function selectStock(stockId) {
-      if (Date.now() < blockClickThroughUntil) return;
-      selectedStockId = stockId;
-      renderWatchlist();
-      renderChart();
-      updateOrderReceipt();
-      if (isMobileOrTabletViewport()) {
-        openMobileTradeModal();
+      if (flashTick && p.tickDelta !== 0) {
+        const heroCard = document.getElementById("pnlHeroCard");
+        const cls = p.tickDelta > 0 ? "flash-up" : "flash-down";
+        heroCard.classList.remove("flash-up", "flash-down");
+        void heroCard.offsetWidth;
+        heroCard.classList.add(cls);
+        setTimeout(() => heroCard.classList.remove(cls), 420);
       }
     }
 
     function renderChart() {
       const svg = document.getElementById("stockChartSvg");
-      const stock = gameState.stocks.find(s => s.id === selectedStockId) || gameState.stocks[0];
+      if (!svg || !gameState) return;
+      const st = gameState.stocks.find(s => s.id === selectedStockId) || gameState.stocks[0];
       const player = gameState.players[gameState.activePlayerId];
-      if (!svg || !stock) return;
+      if (!st) return;
 
-      const regInfo = REGIME_LABELS[stock.regime] || REGIME_LABELS.sideways;
-      document.getElementById("chartStockIcon").textContent = stock.icon;
-      document.getElementById("chartStockName").textContent = `${stock.name} (${stock.id})`;
-      document.getElementById("chartRegimeBadge").textContent = regInfo.text;
-      document.getElementById("chartCurrentPrice").textContent = `現價: ${fmtPrice(stock.price)}`;
-      document.getElementById("chartVolatility").textContent = `AI波動率: ${(stock.volatility * 100).toFixed(1)}%`;
+      document.getElementById("chartStockIcon").textContent = st.icon;
+      document.getElementById("chartStockName").textContent = `${st.name} (${st.id})`;
+      const regBadge = document.getElementById("chartRegimeBadge");
+      if (st.crisisTicksLeft > 0) {
+        regBadge.textContent = `⚠️ 財務危機 (${(st.crisisTicksLeft * 0.5).toFixed(1)}h後下市)`;
+        regBadge.className = "tag-pill crisis";
+      } else {
+        regBadge.textContent = (REGIME_LABELS[st.regime] || REGIME_LABELS.sideways).text;
+        regBadge.className = "tag-pill" + (st.ipoTicksLeft > 0 ? " ipo" : "");
+      }
 
-      const held = player.holdings[stock.id];
+      document.getElementById("chartCurrentPrice").textContent = `現價: ${fmtPrice(st.price)}`;
+      document.getElementById("chartVolatility").textContent = `AI波動率: ${(st.volatility * 100).toFixed(1)}%`;
+      const held = player.holdings[st.id];
       document.getElementById("chartAvgCost").textContent =
         held && held.shares > 0 ? `持股均價: ${fmtPrice(held.avgCost)}` : "持股均價: 無持股";
 
-      const pts = stock.history;
-      const w = 640, h = 220, padX = 18, padY = 22;
-      let minVal = Math.min(...pts);
-      let maxVal = Math.max(...pts);
+      const hist = st.history.length >= 2 ? st.history : [st.price, st.price];
+      const W = 640;
+      const H = 220;
+      const padL = 14;
+      const padR = 58;
+      const padT = 18;
+      const padB = 20;
+
+      let minP = Math.min(...hist);
+      let maxP = Math.max(...hist);
       if (held && held.shares > 0) {
-        minVal = Math.min(minVal, held.avgCost);
-        maxVal = Math.max(maxVal, held.avgCost);
+        minP = Math.min(minP, held.avgCost);
+        maxP = Math.max(maxP, held.avgCost);
       }
-      const span = Math.max(1, maxVal - minVal);
-      minVal -= span * 0.12;
-      maxVal += span * 0.12;
-      const totalRange = maxVal - minVal;
+      const span = Math.max(1, maxP - minP);
+      minP -= span * 0.12;
+      maxP += span * 0.12;
 
-      const getX = idx => padX + (idx / Math.max(1, pts.length - 1)) * (w - padX * 2);
-      const getY = val => h - padY - ((val - minVal) / totalRange) * (h - padY * 2);
+      const xFor = idx => padL + (idx / (hist.length - 1)) * (W - padL - padR);
+      const yFor = val => padT + (1 - (val - minP) / (maxP - minP)) * (H - padT - padB);
 
-      const isUp = pts[pts.length - 1] >= pts[0];
-      const strokeColor = getComputedStyle(document.body).getPropertyValue(isUp ? "--up-color" : "--down-color").trim() || "#4f46e5";
+      const isPositive = hist[hist.length - 1] >= hist[0];
+      const strokeColor = isPositive ? "var(--up-color)" : "var(--down-color)";
 
-      const lineCoords = pts.map((v, i) => `${getX(i).toFixed(1)},${getY(v).toFixed(1)}`).join(" ");
-      const areaCoords = `${padX},${h - padY} ${lineCoords} ${getX(pts.length - 1).toFixed(1)},${h - padY}`;
+      const points = hist.map((val, idx) => `${xFor(idx).toFixed(1)},${yFor(val).toFixed(1)}`);
+      const polyPoints = points.join(" ");
+      const areaPoints = `${xFor(0).toFixed(1)},${H - padB} ${polyPoints} ${xFor(hist.length - 1).toFixed(1)},${H - padB}`;
 
-      let avgLineSvg = "";
-      if (held && held.shares > 0) {
-        const ay = getY(held.avgCost).toFixed(1);
-        avgLineSvg = `
-          <line x1="${padX}" y1="${ay}" x2="${w - padX}" y2="${ay}" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6,4" />
-          <text x="${padX + 4}" y="${Math.max(14, ay - 5)}" fill="#d97706" font-size="11" font-weight="800">成本均價 ${fmtPrice(held.avgCost)}</text>
+      let gridLines = "";
+      for (let g = 0; g <= 3; g++) {
+        const val = minP + ((maxP - minP) * g) / 3;
+        const y = yFor(val).toFixed(1);
+        gridLines += `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-dasharray="3,3" stroke-width="1" />
+          <text x="${W - padR + 6}" y="${Number(y) + 4}" fill="var(--text-muted)" font-size="10" font-weight="700">$${val.toFixed(0)}</text>
         `;
       }
 
-      const lastX = getX(pts.length - 1).toFixed(1);
-      const lastY = getY(pts[pts.length - 1]).toFixed(1);
+      let avgLineHtml = "";
+      if (held && held.shares > 0) {
+        const ay = yFor(held.avgCost).toFixed(1);
+        avgLineHtml = `
+          <line x1="${padL}" y1="${ay}" x2="${W - padR}" y2="${ay}" stroke="#d97706" stroke-dasharray="5,4" stroke-width="1.5" />
+          <text x="${padL + 4}" y="${Number(ay) - 4}" fill="#d97706" font-size="10" font-weight="800">成本線 ${fmtPrice(held.avgCost)}</text>
+        `;
+      }
+
+      const lastX = xFor(hist.length - 1).toFixed(1);
+      const lastY = yFor(hist[hist.length - 1]).toFixed(1);
 
       svg.innerHTML = `
         <defs>
           <linearGradient id="priceAreaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.28" />
-            <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.01" />
+            <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.0" />
           </linearGradient>
         </defs>
-        <line x1="${padX}" y1="${padY}" x2="${w - padX}" y2="${padY}" stroke="var(--chart-grid)" stroke-dasharray="3,3" />
-        <line x1="${padX}" y1="${h / 2}" x2="${w - padX}" y2="${h / 2}" stroke="var(--chart-grid)" stroke-dasharray="3,3" />
-        <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="var(--chart-grid)" />
-        <polygon points="${areaCoords}" fill="url(#priceAreaGrad)" />
-        <polyline fill="none" stroke="${strokeColor}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${lineCoords}" />
-        ${avgLineSvg}
-        <circle cx="${lastX}" cy="${lastY}" r="5" fill="${strokeColor}" stroke="#ffffff" stroke-width="2" />
+        ${gridLines}
+        <polygon points="${areaPoints}" fill="url(#priceAreaGrad)" />
+        <polyline fill="none" stroke="${strokeColor}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}" />
+        ${avgLineHtml}
+        <circle cx="${lastX}" cy="${lastY}" r="4.5" fill="${strokeColor}" stroke="#fff" stroke-width="1.5" />
       `;
     }
 
     function renderItemCards() {
+      const container = document.getElementById("itemCardsGrid");
+      const badge = document.getElementById("cardsCountBadge");
+      if (!container || !gameState) return;
+
       const player = gameState.players[gameState.activePlayerId];
-      const grid = document.getElementById("itemCardsGrid");
-      document.getElementById("cardsCountBadge").textContent = `持有 ${player.cards.length} / 5 張`;
+      badge.textContent = `持有 ${player.cards.length} / 5 張`;
 
       if (player.cards.length === 0) {
-        grid.innerHTML = `
-          <div style="grid-column: 1/-1; text-align:center; padding:1rem; color:var(--text-secondary); font-size:0.8rem; font-weight:600;">
-            目前道具卡已用罄（每 12 小時系統將自動補給 1 張新卡片）
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align:center; padding:1rem; font-size:0.78rem; color:var(--text-muted); font-weight:700;">
+            目前手牌已全數發動完畢，每 12 小時系統將自動補給 1 張新卡片！
           </div>
         `;
         return;
       }
 
-      grid.innerHTML = player.cards.map((type, idx) => {
-        const info = ITEM_CARD_TYPES[type];
+      container.innerHTML = player.cards.map((cType, idx) => {
+        const meta = ITEM_CARD_TYPES[cType] || ITEM_CARD_TYPES.bull;
         return `
           <div class="item-card">
             <div>
               <div class="item-card-head">
-                <span class="item-icon">${info.icon}</span>
-                <span class="item-title">${info.name}</span>
+                <span class="item-icon">${meta.icon}</span>
+                <span class="item-title">${meta.name}</span>
               </div>
-              <div class="item-desc" style="margin-top:0.35rem;">${info.desc}</div>
+              <div class="item-desc" style="margin-top:0.35rem;">${meta.desc}</div>
             </div>
-            <button type="button" class="item-use-btn" onclick="useItemCard(${idx})">發動此卡</button>
+            <button type="button" class="item-use-btn" onclick="useItemCard(${idx})">
+              ✨ 發動卡片
+            </button>
           </div>
         `;
       }).join("");
     }
 
-    function renderHoldingsList() {
-      const player = gameState.players[gameState.activePlayerId];
+    function renderHoldings() {
       const container = document.getElementById("holdingsListContainer");
-      const entries = Object.entries(player.holdings).filter(([, h]) => h.shares > 0);
+      if (!container || !gameState) return;
+      const player = gameState.players[gameState.activePlayerId];
+      const totalStockVal = Math.max(1, calcPlayerStockValue(player));
+
+      const entries = Object.entries(player.holdings)
+        .map(([stId, h]) => {
+          const st = gameState.stocks.find(s => s.id === stId);
+          return st && h.shares > 0 ? { st, h } : null;
+        })
+        .filter(Boolean);
 
       if (entries.length === 0) {
         container.innerHTML = `
-          <div style="text-align:center; padding:1.4rem 0.6rem; color:var(--text-muted); font-size:0.8rem; font-weight:700;">
+          <div style="text-align:center; padding:1.4rem 0.8rem; font-size:0.8rem; color:var(--text-muted); font-weight:700;">
             尚無持有任何股票，請從左側選擇企業買進投資！
           </div>
         `;
         return;
       }
 
-      container.innerHTML = entries.map(([stId, h]) => {
-        const st = gameState.stocks.find(s => s.id === stId);
-        if (!st) return "";
+      container.innerHTML = entries.map(({ st, h }) => {
         const mktVal = st.price * h.shares;
         const costVal = h.avgCost * h.shares;
-        const pnl = mktVal - costVal;
-        const pct = costVal > 0 ? (pnl / costVal) * 100 : 0;
-        const barWidth = Math.min(100, Math.max(8, 50 + pct * 2.5));
+        const uPnL = mktVal - costVal;
+        const uPct = costVal > 0 ? (uPnL / costVal) * 100 : 0;
+        const weightPct = Math.min(100, (mktVal / totalStockVal) * 100);
 
         return `
-          <div class="holding-item ${st.crisisTicksLeft > 0 ? "crisis-hold" : ""}" onclick="selectStock('${st.id}')">
+          <div class="holding-item ${st.crisisTicksLeft > 0 ? "crisis-hold" : ""}" onclick="selectStock('${st.id}', true)">
             <div class="holding-top">
-              <span>${st.icon} ${st.name} (${h.shares}股)</span>
-              <span class="tabular ${pnl >= 0 ? "txt-up" : "txt-down"}">
-                ${fmtMoney(pnl, true)} (${pnl >= 0 ? "+" : ""}${pct.toFixed(1)}%)
+              <span>${st.icon} ${st.name} <span style="font-size:0.72rem; color:var(--text-muted);">(${h.shares} 股)</span></span>
+              <span class="tabular ${uPnL >= 0 ? "txt-up" : "txt-down"}">
+                ${fmtMoney(uPnL, true)} (${uPnL >= 0 ? "+" : ""}${uPct.toFixed(1)}%)
               </span>
             </div>
             <div class="holding-sub tabular">
@@ -5326,7 +5495,7 @@
               <span>市值 ${fmtMoney(mktVal)}</span>
             </div>
             <div class="holding-bar">
-              <div class="holding-bar-fill" style="width:${barWidth}%; background:${pnl >= 0 ? "var(--up-color)" : "var(--down-color)"};"></div>
+              <div class="holding-bar-fill" style="width:${weightPct.toFixed(1)}%; background:${uPnL >= 0 ? "var(--up-color)" : "var(--down-color)"};"></div>
             </div>
           </div>
         `;
@@ -5334,28 +5503,20 @@
     }
 
     /* ==========================================================================
-       11. 6-STEP INTERACTIVE SPOTLIGHT TUTORIAL (WITH SKIP BUTTON)
+       11. INTERACTIVE 6-STEP TUTORIAL ENGINE
        ========================================================================== */
-    function startTutorial(pauseWhileReading = true) {
-      if (!gameState) return;
-      closeMobileTradeModal();
-      if (pauseWhileReading) setGameSpeed(0);
-      tutorialStep = 0;
+    function startTutorial(resetStep = true) {
+      if (resetStep) tutorialStep = 0;
+      document.getElementById("tutorialPopover").classList.remove("hidden");
       renderTutorialStep();
     }
 
     function renderTutorialStep() {
-      clearTutorialHighlights();
+      document.querySelectorAll(".tutorial-highlight").forEach(el => el.classList.remove("tutorial-highlight"));
       const step = TUTORIAL_STEPS[tutorialStep];
       if (!step) {
         endTutorial();
         return;
-      }
-
-      const target = document.getElementById(step.targetId);
-      if (target) {
-        target.classList.add("tutorial-highlight");
-        target.scrollIntoView({ behavior: "smooth", block: "center" });
       }
 
       document.getElementById("tutStepBadge").textContent = `📖 新手教學 ${tutorialStep + 1} / ${TUTORIAL_STEPS.length}`;
@@ -5363,55 +5524,77 @@
       document.getElementById("tutDesc").textContent = step.desc;
       document.getElementById("tutPrevBtn").style.visibility = tutorialStep === 0 ? "hidden" : "visible";
       document.getElementById("tutNextBtn").textContent =
-        tutorialStep === TUTORIAL_STEPS.length - 1 ? "🎉 完成教學開始交易" : "下一步 ➡️";
+        tutorialStep === TUTORIAL_STEPS.length - 1 ? "🎉 完成並開始對戰" : "下一步 ➡️";
 
-      document.getElementById("tutorialPopover").classList.remove("hidden");
+      const target = document.getElementById(step.targetId);
+      if (target) {
+        target.classList.add("tutorial-highlight");
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
     }
 
     function nextTutorialStep() {
-      if (tutorialStep < TUTORIAL_STEPS.length - 1) {
-        tutorialStep += 1;
-        renderTutorialStep();
-      } else {
+      if (tutorialStep >= TUTORIAL_STEPS.length - 1) {
         endTutorial();
+      } else {
+        tutorialStep++;
+        renderTutorialStep();
       }
     }
 
     function prevTutorialStep() {
       if (tutorialStep > 0) {
-        tutorialStep -= 1;
+        tutorialStep--;
         renderTutorialStep();
       }
     }
 
-    function clearTutorialHighlights() {
-      document.querySelectorAll(".tutorial-highlight").forEach(el => el.classList.remove("tutorial-highlight"));
-    }
-
     function endTutorial() {
-      clearTutorialHighlights();
+      document.querySelectorAll(".tutorial-highlight").forEach(el => el.classList.remove("tutorial-highlight"));
       document.getElementById("tutorialPopover").classList.add("hidden");
-      if (gameState && gameState.speed === 0 && !gameState.isGameOver) {
-        setGameSpeed(1);
-      }
-      showToast("📈 新手教學結束，祝您在股市大獲全勝！");
     }
 
     /* ==========================================================================
-       12. KEYBOARD SHORTCUTS (1~4 SWITCH PLAYERS) & MOBILE FAST-TAP ENGINE
+       12. KEYBOARD SHORTCUTS, CHART SCRUBBING & MOBILE FAST-TAP ENGINE
        ========================================================================== */
-    window.addEventListener("keydown", e => {
-      if (!gameState || e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
-      if (["1", "2", "3", "4"].includes(e.key)) {
+    document.addEventListener("keydown", e => {
+      if (!gameState || ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+      if (e.key >= "1" && e.key <= "4") {
         const idx = parseInt(e.key, 10) - 1;
         if (gameState.players[idx]) {
-          switchActivePlayer(idx);
-          showToast(`已切換操作視角：${gameState.players[idx].name}`);
+          selectActivePlayer(idx);
         }
+      } else if (e.key === "Escape") {
+        closeMobileTradeModal();
+        endTutorial();
       }
     });
 
-    /* Reliable Mobile & Tablet Touch-Tap Synthesizer (prevents micro-scroll click drops) */
+    (function initChartScrubbing() {
+      const wrapper = document.getElementById("svgChartWrapper");
+      const readout = document.getElementById("chartHoverReadout");
+      if (!wrapper || !readout) return;
+
+      const handlePointerMove = clientX => {
+        if (!gameState) return;
+        const st = gameState.stocks.find(s => s.id === selectedStockId);
+        if (!st || st.history.length === 0) return;
+        const rect = wrapper.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+        const idx = Math.min(st.history.length - 1, Math.floor(ratio * st.history.length));
+        const val = st.history[idx];
+        readout.textContent = `歷史節點 #${idx + 1}: ${fmtPrice(val)}`;
+      };
+
+      wrapper.addEventListener("mousemove", e => handlePointerMove(e.clientX));
+      wrapper.addEventListener("touchmove", e => {
+        if (e.touches[0]) handlePointerMove(e.touches[0].clientX);
+      }, { passive: true });
+      wrapper.addEventListener("mouseleave", () => {
+        readout.textContent = "滑鼠或手指滑動檢視走勢";
+      });
+    })();
+
     (function initMobileFastTap() {
       let touchState = null;
       const INTERACTIVE_SELECTOR = "button, .stock-row, .player-deed, .holding-item, .option-card, .filter-chip, .quick-chip, .dock-btn";
@@ -5421,6 +5604,9 @@
         mTradeBackdrop.addEventListener("click", e => {
           if (e.target === mTradeBackdrop) closeMobileTradeModal(e);
         });
+        mTradeBackdrop.addEventListener("touchend", e => {
+          if (e.target === mTradeBackdrop) closeMobileTradeModal(e);
+        }, { passive: false });
       }
 
       document.addEventListener("touchstart", e => {
@@ -5451,7 +5637,7 @@
       document.addEventListener("touchmove", e => {
         if (!touchState || !e.touches[0]) return;
         const t = e.touches[0];
-        if (Math.abs(t.clientX - touchState.startX) > 26 || Math.abs(t.clientY - touchState.startY) > 26) {
+        if (Math.abs(t.clientX - touchState.startX) > 24 || Math.abs(t.clientY - touchState.startY) > 24) {
           touchState.el.classList.remove("touch-pressing");
           touchState = null;
         }
@@ -5470,22 +5656,20 @@
         el.classList.remove("touch-pressing");
         touchState = null;
 
-        if (Date.now() < blockClickThroughUntil) return;
-
         const t = e.changedTouches && e.changedTouches[0];
         if (!t) return;
         const dx = Math.abs(t.clientX - startX);
         const dy = Math.abs(t.clientY - startY);
         const elapsed = Date.now() - startTime;
 
-        if (dx <= 26 && dy <= 26 && elapsed <= 1200) {
+        if (dx <= 24 && dy <= 24 && elapsed <= 1100) {
           el.dataset.fastTapHandled = String(Date.now());
           el.click();
         }
       }, { passive: true });
 
       document.addEventListener("click", e => {
-        if (Date.now() < blockClickThroughUntil) {
+        if (Date.now() < blockClickThroughUntil && !e.target.closest("#mobileTradeModal")) {
           e.stopImmediatePropagation();
           e.preventDefault();
           return;
@@ -5500,24 +5684,9 @@
       }, true);
     })();
 
-    (function initChartScrubbing() {
-      const svgWrapper = document.getElementById("svgChartWrapper");
-      if (!svgWrapper) return;
-      const handleScrub = clientX => {
-        if (!gameState) return;
-        const stock = gameState.stocks.find(s => s.id === selectedStockId);
-        if (!stock || !stock.history.length) return;
-        const rect = svgWrapper.getBoundingClientRect();
-        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-        const idx = Math.min(stock.history.length - 1, Math.floor(ratio * stock.history.length));
-        document.getElementById("chartHoverReadout").textContent =
-          `歷史節點 #${idx + 1}：${fmtPrice(stock.history[idx])}`;
-      };
-      svgWrapper.addEventListener("mousemove", e => handleScrub(e.clientX));
-      svgWrapper.addEventListener("touchmove", e => {
-        if (e.touches[0]) handleScrub(e.touches[0].clientX);
-      }, { passive: true });
-    })();
+    window.addEventListener("DOMContentLoaded", () => {
+      renderSetupPlayers();
+    });
   </script>
 </body>
 </html>
