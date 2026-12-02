@@ -1360,6 +1360,37 @@
       max-width: 450px;
     }
 
+    .modal-card.setup-sheet {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+      max-height: 90dvh;
+    }
+
+    .setup-sticky-header {
+      padding: 1.15rem 1.35rem 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      flex-shrink: 0;
+    }
+
+    .setup-scroll-body {
+      padding: 0.9rem 1.35rem;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .setup-sticky-footer {
+      padding: 0.8rem 1.35rem calc(0.9rem + env(safe-area-inset-bottom, 8px));
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      box-shadow: 0 -6px 18px rgba(15, 23, 42, 0.06);
+      flex-shrink: 0;
+    }
+
     @keyframes modalPop {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -1382,6 +1413,18 @@
       .modal-card {
         padding: 1.15rem 1rem;
         border-radius: 18px;
+      }
+      .modal-card.setup-sheet {
+        padding: 0;
+      }
+      .setup-sticky-header {
+        padding: 0.9rem 1rem 0.7rem;
+      }
+      .setup-scroll-body {
+        padding: 0.75rem 1rem;
+      }
+      .setup-sticky-footer {
+        padding: 0.7rem 1rem calc(0.8rem + env(safe-area-inset-bottom, 10px));
       }
     }
 
@@ -2113,61 +2156,61 @@
        MODAL 2: GAME SETUP & MAIN MENU (DIFFICULTY, ONLINE MATCH, CAPITAL, PLAYERS)
        ======================================================================== -->
   <div id="setupModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <div class="modal-title">🎮 開局對戰與賽制設定</div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; margin-top:0.2rem;">
-            <span id="accountBannerText" style="font-size: 0.76rem; color: var(--text-secondary); font-weight: 700;">
-              目前身分：訪客模式
-            </span>
-            <span id="accountCloudSyncTag" class="tag-pill" style="display:none;">☁️ 雲端已託管</span>
+    <div class="modal-card setup-sheet">
+      <div class="setup-sticky-header">
+        <div class="modal-header" style="margin-bottom:0;">
+          <div>
+            <div class="modal-title">🎮 開局對戰與賽制設定</div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; margin-top:0.2rem;">
+              <span id="accountBannerText" style="font-size: 0.76rem; color: var(--text-secondary); font-weight: 700;">
+                目前身分：訪客模式
+              </span>
+              <span id="accountCloudSyncTag" class="tag-pill" style="display:none;">☁️ 雲端已託管</span>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+            <button type="button" id="changePwdBtn" onclick="openChangePasswordModal()" class="util-btn" style="font-size: 0.74rem; display:none;">🔐 修改密碼</button>
+            <button type="button" onclick="switchAccount()" class="util-btn" style="font-size: 0.74rem;">🔄 切換帳號</button>
           </div>
         </div>
-        <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
-          <button type="button" id="changePwdBtn" onclick="openChangePasswordModal()" class="util-btn" style="font-size: 0.74rem; display:none;">🔐 修改密碼</button>
-          <button type="button" onclick="switchAccount()" class="util-btn" style="font-size: 0.74rem;">🔄 切換帳號</button>
-        </div>
       </div>
 
-      <!-- Resume Saved Game Banner -->
-      <div id="resumeSaveBox" style="display:none; background: var(--brand-soft); border: 1.5px solid var(--brand-primary); border-radius: 14px; padding: 0.75rem 0.9rem; margin-bottom: 0.85rem; align-items: center; justify-content: space-between; gap: 0.6rem;">
-        <div>
-          <div style="font-size: 0.85rem; font-weight: 900; color: var(--brand-primary);">💾 偵測到您的雲端／本機遊戲存檔！</div>
-          <div id="resumeSaveMeta" style="font-size: 0.74rem; font-weight: 600; color: var(--text-secondary);">上次進度：第 1 天 14:30</div>
-        </div>
-        <button type="button" onclick="loadSavedGame()" class="util-btn primary">▶️ 繼續上次進度</button>
-      </div>
-
-      <!-- 1. Game Difficulty & Mode -->
-      <div class="setup-section">
-        <div class="setup-sec-title">1. 選擇挑戰與對戰模式</div>
-        <div class="option-row">
-          <button type="button" id="diffNormalBtn" class="option-card selected" onclick="selectDifficulty('normal')">
-            🟢 標準模式（經典大富翁）
-            <span class="option-sub">15家企業穩健輪動，適合策略波段操作</span>
-          </button>
-          <button type="button" id="diffHardBtn" class="option-card" onclick="selectDifficulty('hard')">
-            🔥 困難模式：崩盤挑戰
-            <span class="option-sub">第8小時起爆發財務危機與下市，新創獨角獸IPO接力上市！</span>
-          </button>
-          <button type="button" id="diffOnlineBtn" class="option-card" onclick="selectDifficulty('online')">
-            🌐 多人線上匹配（連線對決）
-            <span class="option-sub">多個會員帳號即時雲端配對，共享同一大盤競技！</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 1.5 Online Multiplayer Matchmaking Lobby -->
-      <div id="onlineLobbySection" class="setup-section" style="display:none;">
-        <div class="setup-sec-title">
-          <span>🌐 多人線上匹配大廳</span>
-          <span id="onlineLobbyCloudBadge" style="font-size:0.72rem; font-weight:800; color:#0284c7;">檢查連線狀態...</span>
+      <div class="setup-scroll-body">
+        <!-- Resume Saved Game Banner -->
+        <div id="resumeSaveBox" style="display:none; background: var(--brand-soft); border: 1.5px solid var(--brand-primary); border-radius: 14px; padding: 0.75rem 0.9rem; margin-bottom: 0.85rem; align-items: center; justify-content: space-between; gap: 0.6rem;">
+          <div>
+            <div style="font-size: 0.85rem; font-weight: 900; color: var(--brand-primary);">💾 偵測到您的雲端／本機遊戲存檔！</div>
+            <div id="resumeSaveMeta" style="font-size: 0.74rem; font-weight: 600; color: var(--text-secondary);">上次進度：第 1 天 14:30</div>
+          </div>
+          <button type="button" onclick="loadSavedGame()" class="util-btn primary">▶️ 繼續上次進度</button>
         </div>
 
-        <!-- Guard Banner when Guest or Offline -->
-        <div id="onlineAccessWarning" class="online-warning-banner" style="display:none;">
-          <div id="onlineWarningTitle" class="online-warning-title">⚠️ 目前處於單機模式，無法使用多人線上匹配</div>
+        <!-- 1. Game Difficulty & Mode -->
+        <div class="setup-section">
+          <div class="setup-sec-title">1. 選擇挑戰與對戰模式</div>
+          <div class="option-row">
+            <button type="button" id="diffNormalBtn" class="option-card selected" onclick="selectDifficulty('normal')">
+              🟢 標準模式（經典大富翁）
+              <span class="option-sub">15家企業穩健輪動，適合策略波段操作</span>
+            </button>
+            <button type="button" id="diffHardBtn" class="option-card" onclick="selectDifficulty('hard')">
+              🔥 困難模式：崩盤挑戰
+              <span class="option-sub">第8小時起爆發財務危機與下市，新創獨角獸IPO接力上市！</span>
+            </button>
+            <button type="button" id="diffOnlineBtn" class="option-card" onclick="selectDifficulty('online')">
+              🌐 多人線上匹配（連線對決）
+              <span class="option-sub">多個會員帳號即時雲端配對，共享同一大盤競技！</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 1.5 Online Multiplayer Matchmaking Lobby -->
+        <div id="onlineLobbySection" class="setup-section" style="display:none;">
+        </div>
+
+        <div id="localSetupSectionsWrap">
+          <!-- 2. Initial Capital ($100,000 ~ $200,000) -->
+          <div class="setup-section">
           <div id="onlineWarningDesc" class="online-warning-desc">
             多人線上匹配需要登入已註冊的會員帳號並連接雲端伺服器。
           </div>
@@ -2355,17 +2398,17 @@
               <button type="button" class="quick-chip active" id="pCount4" style="background:var(--brand-primary);color:#fff;" onclick="setPlayerCount(4)">4人</button>
             </div>
           </div>
-          <div id="playerSetupList" class="player-setup-grid"></div>
+          <!-- Tutorial Auto-start Toggle -->
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem; padding: 0 0.25rem;">
+            <label style="display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); cursor: pointer;">
+              <input id="autoTutorialCheck" type="checkbox" checked style="width: 16px; height: 16px; accent-color: var(--brand-primary);" />
+              <span>開局顯示新手引導教學（老手可取消勾選或隨時略過）</span>
+            </label>
+          </div>
         </div>
+      </div>
 
-        <!-- Tutorial Auto-start Toggle -->
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.9rem; padding: 0 0.25rem;">
-          <label style="display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); cursor: pointer;">
-            <input id="autoTutorialCheck" type="checkbox" checked style="width: 16px; height: 16px; accent-color: var(--brand-primary);" />
-            <span>開局顯示新手引導教學（老手可取消勾選或隨時略過）</span>
-          </label>
-        </div>
-
+      <div id="localSetupFooter" class="setup-sticky-footer">
         <button type="button" id="localStartGameBtn" class="btn-block-primary" onclick="startNewGame()">
           🚀 發放初始資金與道具卡，開始股市大富翁！
         </button>
@@ -3233,6 +3276,8 @@
       const isOnline = diff === "online";
       document.getElementById("onlineLobbySection").style.display = isOnline ? "block" : "none";
       document.getElementById("localSetupSectionsWrap").style.display = isOnline ? "none" : "block";
+      const localFooter = document.getElementById("localSetupFooter");
+      if (localFooter) localFooter.style.display = isOnline ? "none" : "block";
 
       if (isOnline) {
         refreshOnlineLobbyAccess();
@@ -5461,6 +5506,3 @@
   </script>
 </body>
 </html>
-```
-
-現在請將更新後的程式碼覆蓋至 GitHub 的 `index.html`（並於手機瀏覽器強制重新整理頁面），所有登入、開局設定、線上匹配、手機點擊股票彈出快捷交易視窗與防誤觸關閉按鈕皆可正常回應。
