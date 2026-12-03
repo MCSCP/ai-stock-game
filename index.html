@@ -406,6 +406,12 @@
       white-space: nowrap;
     }
 
+    .trend-badge.reborn {
+      background: var(--warn-soft);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #f59e0b;
+    }
+
     .limit-tag-up {
       display: inline-block;
       font-size: 0.66rem;
@@ -1235,18 +1241,18 @@
 
   <!-- 3-Column Main Dashboard -->
   <main class="main-grid">
-    <!-- Left Column: 15 (or 20 in Extreme Mode) Listed Companies -->
+    <!-- Left Column: Listed Companies (Delisted companies are temporarily hidden until relisted) -->
     <section id="colStocks" class="card-panel">
       <div class="panel-title-row">
-        <span id="stockBoardTitleText" style="font-size:0.9rem; font-weight:900;">📊 上市企業報價看板 (15家)</span>
+        <span id="stockBoardTitleText" style="font-size:0.9rem; font-weight:900;">📊 上市企業報價看板 (目前掛牌 15 家)</span>
         <span id="stockBoardSubTag" style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">即時AI波動</span>
       </div>
 
       <div class="filter-pills" id="stockFilterPills">
-        <button class="filter-pill active" data-filter="all" onclick="setStockFilter('all', this)">全部企業</button>
+        <button class="filter-pill active" data-filter="all" onclick="setStockFilter('all', this)">全部掛牌</button>
         <button class="filter-pill" data-filter="held" onclick="setStockFilter('held', this)">目前持股</button>
         <button class="filter-pill" data-filter="bull" onclick="setStockFilter('bull', this)">多頭強勢</button>
-        <button class="filter-pill" data-filter="crisis" onclick="setStockFilter('crisis', this)">危機 / 新創</button>
+        <button class="filter-pill" data-filter="crisis" onclick="setStockFilter('crisis', this)">重生 / 新創</button>
       </div>
 
       <div id="stockListContainer" class="stock-list"></div>
@@ -1628,7 +1634,7 @@
             </button>
             <button id="modeBtnExtreme" class="choice-card" onclick="selectGameMode('extreme')">
               <div style="font-size:0.88rem; font-weight:900;">💀 極限挑戰：白手起家（現實券商版）</div>
-              <div style="font-size:0.74rem; color:var(--text-muted); margin-top:0.25rem;">20家企業、K線圖、五檔報價與整張/零股制度！初始 $200,000、目標不限、固定 1x，破產需打工(+$100/次)存回 $150,000！</div>
+              <div style="font-size:0.74rem; color:var(--text-muted); margin-top:0.25rem;">20家企業、K線圖、五檔報價！下市企業暫時隱藏，重整後有機會浴火重生重新掛牌！</div>
             </button>
             <button id="modeBtnOnline" class="choice-card" onclick="selectGameMode('online')">
               <div style="font-size:0.88rem; font-weight:900;">🌐 多人線上匹配（連線對決）</div>
@@ -1646,8 +1652,8 @@
             <div style="font-size:0.86rem; font-weight:900; color:#ef4444; margin-bottom:0.35rem;">💀 極限挑戰專屬硬核與現實券商規則（自動套用）</div>
             <ul style="font-size:0.78rem; font-weight:700; color:var(--text-primary); padding-left:1.15rem; display:flex; flex-direction:column; gap:0.25rem;">
               <li><strong>比照現實券商操盤系統</strong>：擴編為 <strong>20 家上市企業</strong>，無道具卡干擾，改採 <strong>K 線圖（含 MA5/MA10 均線與成交量）</strong>、<strong>五檔委買委賣報價</strong>、<strong>整張(1000股)/零股切換</strong>、<strong>±10% 漲跌停板</strong>與 <strong>0.1425% 手續費 + 0.3% 證交稅</strong>！</li>
-              <li><strong>白手起家初始資金</strong>：固定 <strong>$200,000</strong>，勝利目標不限，時間流速強制鎖定 <strong>1x（1秒 = 30分）</strong>。</li>
-              <li><strong>破產與打工東山再起</strong>：總資產低於 <strong>$10,000</strong> 即宣告破產，須透過<strong>辛苦打工（按一次按鈕 +$100）</strong>存回至少 <strong>$150,000</strong> 才可重返股市！</li>
+              <li><strong>下市隱藏與浴火重生機制</strong>：企業爆發財務危機下市後，原舊股減資歸零並<strong>暫時從報價看板隱藏</strong>；經過 6~14 小時債務重整後有機會<strong>捲土重來、重新掛牌上市</strong>並開啟蜜月行情！</li>
+              <li><strong>白手起家與破產打工東山再起</strong>：初始資金固定 <strong>$200,000</strong>（目標不限、固定 <strong>1x</strong> 流速）。總資產低於 <strong>$10,000</strong> 即宣告破產，須透過<strong>辛苦打工（按一次按鈕 +$100）</strong>存回至少 <strong>$150,000</strong> 才可重返股市！</li>
             </ul>
           </div>
 
@@ -1904,8 +1910,8 @@
           <p>遊戲內基礎流速為 <strong>現實 1 秒 ＝ 遊戲 30 分鐘</strong>（即現實 1 分鐘 ＝ 遊戲 30 小時）。多人線上對戰與極限挑戰統一鎖定 <strong>1x 標準流速</strong>；標準／困難模式可自由切換暫停與加速。</p>
         </div>
         <div class="setup-section">
-          <div style="font-weight:900; color:var(--brand-hover); margin-bottom:0.3rem;">💀 2. 極限挑戰（現實券商操盤版）</div>
-          <p>初始資金 <strong>$200,000</strong>、目標不限、時間流速固定 <strong>1x</strong>。此模式擴編為 <strong>20 家上市企業</strong>，取消道具卡並比照現實券商採用 <strong>K 線圖（含 MA5/MA10 均線與成交量）</strong>、<strong>五檔委買委賣報價</strong>、<strong>整張(1000股)/零股切換</strong>、<strong>±10% 漲跌停限制</strong>以及 <strong>0.1425% 手續費 + 0.3% 證交稅</strong>。若總資產跌破 <strong>$10,000</strong> 即宣告破產，須透過<strong>點擊打工按鈕（每次 +$100）</strong>存回至少 <strong>$150,000</strong> 才可重返股市！</p>
+          <div style="font-weight:900; color:var(--brand-hover); margin-bottom:0.3rem;">💀 2. 極限挑戰（現實券商操盤版＋浴火重生）</div>
+          <p>初始資金 <strong>$200,000</strong>、目標不限、時間流速固定 <strong>1x</strong>。擴編為 <strong>20 家上市企業</strong>，採用 <strong>K 線圖（MA5/MA10 均線與量）</strong>、<strong>五檔報價</strong>、<strong>整張(1000股)/零股切換</strong>與 <strong>±10% 漲跌停</strong>。若企業下市，原舊股減資歸零並<strong>暫時從報價看板隱藏</strong>，經過 6~14 遊戲小時債務重整後有機會<strong>浴火重生、重新掛牌上市</strong>！若總資產跌破 <strong>$10,000</strong> 宣告破產，須透過<strong>點擊打工按鈕（每次 +$100）</strong>存回至少 <strong>$150,000</strong> 才可重返股市。</p>
         </div>
         <div class="setup-section">
           <div style="font-weight:900; color:var(--brand-hover); margin-bottom:0.3rem;">📱 3. 手機快捷下單與股市快訊</div>
@@ -2850,7 +2856,7 @@
         : `🌐 公開房：${room.code}`;
 
       const ruleText = room.winType === "cash"
-        ? `🏆 金額戰 $${formatInt(room.targetCash)} • 本金 $${formatInt(room.startCapital)}`
+        ? `🏆 金額戰 $${formatInt(room.targetCash)}`
         : `⏱️ 時間賽 ${room.realMinutes}分鐘 (1x) • 本金 $${formatInt(room.startCapital)}`;
       document.getElementById("waitingRoomRuleTag").textContent = ruleText;
 
@@ -3399,9 +3405,11 @@
       } else {
         recent3.forEach((item, idx) => {
           const badgeClass = item.impactType === "bull" ? "danger" : (item.impactType === "bear" ? "online" : "warn");
-          const stockJumpHtml = item.stockCode
+          const targetSt = item.stockCode ? gameState.stocks.find(s => s.code === item.stockCode) : null;
+          const canJump = Boolean(targetSt && !targetSt.delisted);
+          const stockJumpHtml = canJump
             ? `<button class="tool-btn" style="height:24px; padding:0 0.5rem; font-size:0.7rem;" onclick="jumpToNewsStock('${item.stockCode}')">📈 檢視 ${item.stockCode} 走勢</button>`
-            : "";
+            : (targetSt && targetSt.delisted ? `<span class="cloud-badge" style="font-size:0.66rem;">⏸️ 暫時下市重整中</span>` : "");
           const card = document.createElement("div");
           card.className = "news-history-card";
           card.innerHTML = `
@@ -3427,6 +3435,11 @@
     };
 
     window.jumpToNewsStock = function (code) {
+      const targetSt = gameState.stocks.find(s => s.code === code);
+      if (!targetSt || targetSt.delisted) {
+        showToast("⚠️ 該企業目前處於下市重整隱藏期間，待重新掛牌後即可檢視！", "warn");
+        return;
+      }
       closeRecentNewsModal();
       selectStock(code, false);
       const chartEl = document.getElementById("priceChartCanvas");
@@ -3435,36 +3448,40 @@
       }
     };
 
+    function generateFreshCandlesForPrice(basePrice, vol, count = 28, prefix = "盤前") {
+      const history = [];
+      const candles = [];
+      let p = basePrice * (0.96 + Math.random() * 0.08);
+
+      for (let i = 0; i < count; i++) {
+        const open = Number(p.toFixed(2));
+        const deltaPct = (Math.random() - 0.48) * vol;
+        const close = Math.max(10, Number((open * (1 + deltaPct)).toFixed(2)));
+        const high = Number((Math.max(open, close) * (1 + Math.random() * vol * 0.65)).toFixed(2));
+        const low = Math.max(5, Number((Math.min(open, close) * (1 - Math.random() * vol * 0.65)).toFixed(2)));
+        const volume = Math.floor(450 + Math.random() * 3800);
+
+        history.push(close);
+        candles.push({
+          timeLabel: `${prefix}-${count - i}`,
+          open,
+          high,
+          low,
+          close,
+          volume
+        });
+        p = close;
+      }
+      return { history, candles };
+    }
+
     function createFreshStocks(isExtreme) {
       const templateList = isExtreme
         ? [...BASE_15_STOCKS, ...EXTREME_EXTRA_5_STOCKS]
         : [...BASE_15_STOCKS];
 
       return templateList.map(s => {
-        const history = [];
-        const candles = [];
-        let p = s.price * (0.96 + Math.random() * 0.08);
-
-        for (let i = 0; i < 28; i++) {
-          const open = Number(p.toFixed(2));
-          const deltaPct = (Math.random() - 0.48) * s.vol;
-          const close = Math.max(10, Number((open * (1 + deltaPct)).toFixed(2)));
-          const high = Number((Math.max(open, close) * (1 + Math.random() * s.vol * 0.65)).toFixed(2));
-          const low = Math.max(5, Number((Math.min(open, close) * (1 - Math.random() * s.vol * 0.65)).toFixed(2)));
-          const volume = Math.floor(450 + Math.random() * 3800);
-
-          history.push(close);
-          candles.push({
-            timeLabel: `盤前-${28 - i}`,
-            open,
-            high,
-            low,
-            close,
-            volume
-          });
-          p = close;
-        }
-
+        const { history, candles } = generateFreshCandlesForPrice(s.price, s.vol, 28, "盤前");
         const latestClose = history[history.length - 1];
         const prevClose = history[history.length - 2];
         const dayRefPrice = latestClose;
@@ -3473,6 +3490,7 @@
 
         return {
           ...s,
+          originalPrice: s.price,
           price: latestClose,
           prevPrice: prevClose,
           dayRefPrice,
@@ -3482,7 +3500,9 @@
           history,
           candles,
           trendLabel: "溫和上漲",
-          delisted: false
+          delisted: false,
+          delistedAtHour: null,
+          relistCount: 0
         };
       });
     }
@@ -3558,10 +3578,10 @@
       pushStockNewsItem({
         tag: isExtreme ? "券商開盤" : "開盤快訊",
         title: isExtreme
-          ? "💀 極限挑戰券商實戰開盤！20 家企業正式掛牌，支援 K 線圖、五檔報價與整張/零股交易"
+          ? "💀 極限挑戰券商實戰開盤！20 家企業掛牌，下市企業暫時隱藏並有機會重整浴火重生！"
           : "🔔 AI 股市大富翁正式開盤！點擊新聞列可隨時檢視最近三條財經快訊",
         summary: isExtreme
-          ? "白手起家初始資金 $200,000、目標不限、流速固定 1x。請留意 ±10% 漲跌停與下市地雷，低於 $10,000 將宣告破產。"
+          ? "白手起家初始資金 $200,000、目標不限、流速固定 1x。企業下市時原舊股歸零並暫時隱藏，完成債務重整後將重新掛牌上市！"
           : "基礎時間流速為 1 秒 = 30 分鐘，祝各位投資大亨精準掌握波段趨勢！",
         stockCode: "2330",
         impactType: "bull"
@@ -3597,9 +3617,8 @@
         ? "20家上市企業 • K線技術分析 • 五檔報價 • 現實券商操盤"
         : "15家上市企業 • 即時損益戰情 • 機會命運道具卡";
 
-      document.getElementById("stockBoardTitleText").textContent = isExtreme
-        ? "📊 上市企業報價看板 (20家)"
-        : "📊 上市企業報價看板 (15家)";
+      const listedCount = (gameState.stocks || []).filter(s => !s.delisted).length;
+      document.getElementById("stockBoardTitleText").textContent = `📊 上市企業報價看板 (${listedCount}家掛牌)`;
 
       document.getElementById("stockBoardSubTag").textContent = isExtreme ? "±10%漲跌停" : "即時AI波動";
       document.getElementById("chartTypeTag").textContent = isExtreme ? "🕯️ K線圖 + MA5/MA10 + 量" : "📈 分時走勢圖";
@@ -3757,6 +3776,73 @@
       }, intervalMs);
     }
 
+    // 確保若當前選中股票因下市而被隱藏，系統自動切換至第一家仍在掛牌交易的正常企業
+    function ensureValidSelectedStock() {
+      const currentSelected = gameState.stocks.find(s => s.code === gameState.selectedStockCode);
+      if (!currentSelected || currentSelected.delisted) {
+        const firstActive = gameState.stocks.find(s => !s.delisted);
+        if (firstActive) {
+          gameState.selectedStockCode = firstActive.code;
+        }
+        if (document.getElementById("mobileQuickTradeModal")?.classList.contains("open")) {
+          closeMobileTradeModal();
+        }
+      }
+    }
+
+    // 極限模式專屬：檢查已下市企業是否完成重整冷卻期並「浴火重生／重新掛牌上市」
+    function checkExtremeRelistingEvents() {
+      if (gameState.mode !== "extreme") return;
+      const delistedStocks = gameState.stocks.filter(s => s.delisted);
+      if (delistedStocks.length === 0) return;
+
+      for (const s of delistedStocks) {
+        const delistedAt = Number(s.delistedAtHours ?? 0);
+        const cooldown = Number(s.relistCooldownHours || 8);
+        if (gameState.elapsedHours - delistedAt >= cooldown) {
+          if (Math.random() < 0.42) {
+            const originPrice = Number(s.originalPrice || s.basePrice || 200);
+            const relistRatio = 0.45 + Math.random() * 0.30;
+            const relistPrice = Math.max(15, Number((originPrice * relistRatio).toFixed(2)));
+            const { history, candles } = generateFreshCandlesForPrice(relistPrice, s.vol, 18, "重整");
+            const latestClose = history[history.length - 1];
+            const prevClose = history[history.length - 2];
+
+            gameState.players.forEach(p => {
+              if (p.holdings && p.holdings[s.code]) {
+                delete p.holdings[s.code];
+              }
+            });
+
+            s.delisted = false;
+            s.delistedAtHours = null;
+            s.relistCooldownHours = 0;
+            s.relistCount = (s.relistCount || 0) + 1;
+            s.honeymoonTicks = 6;
+            s.price = latestClose;
+            s.prevPrice = prevClose;
+            s.dayRefPrice = latestClose;
+            s.limitUp = Number((latestClose * 1.10).toFixed(2));
+            s.limitDown = Math.max(2, Number((latestClose * 0.90).toFixed(2)));
+            s.dayVolume = candles[candles.length - 1].volume;
+            s.history = history;
+            s.candles = candles;
+            s.trendLabel = "浴火重生IPO";
+
+            pushStockNewsItem({
+              tag: "浴火重生",
+              title: `🔥【捲土重來】${s.name}(${s.code}) 完成債務重整與新資金注資，今日以 $${latestClose.toFixed(2)} 重新掛牌上市！`,
+              summary: `歷經下市重整（原舊股已減資歸零），${s.name} 引入策略投資人重獲新生，正式重返報價看板並啟動新股蜜月行情！`,
+              stockCode: s.code,
+              impactType: "bull"
+            });
+            showToast(`🔥 ${s.name}(${s.code}) 浴火重生，重新掛牌上市！`, "down");
+            break;
+          }
+        }
+      }
+    }
+
     function advanceMarketTick() {
       const prevHours = gameState.elapsedHours;
       gameState.elapsedHours = Math.round((gameState.elapsedHours + 0.5) * 10) / 10;
@@ -3784,7 +3870,12 @@
         const volMultiplier = isExtreme ? 1.48 : 1.0;
         const shock = (Math.random() - 0.495) * 2 * s.vol * volMultiplier;
         const crisisDrag = (isHard && gameState.elapsedHours >= 8) ? -0.0025 : (isExtreme ? -0.0016 : 0);
-        const pctChange = shock + s.bias + crisisDrag;
+        const honeymoonBoost = (s.honeymoonTicks && s.honeymoonTicks > 0) ? 0.012 : 0;
+        if (s.honeymoonTicks && s.honeymoonTicks > 0) {
+          s.honeymoonTicks -= 1;
+        }
+
+        const pctChange = shock + s.bias + crisisDrag + honeymoonBoost;
         let nextPrice = Math.max(2, Number((s.price * (1 + pctChange)).toFixed(2)));
 
         if (isExtreme) {
@@ -3814,7 +3905,8 @@
         if (s.candles.length > 48) s.candles.shift();
 
         const dayPct = ((s.price - s.prevPrice) / s.prevPrice) * 100;
-        if (isExtreme && s.price >= s.limitUp * 0.998) s.trendLabel = "漲停鎖死";
+        if (s.honeymoonTicks > 0) s.trendLabel = "浴火重生IPO";
+        else if (isExtreme && s.price >= s.limitUp * 0.998) s.trendLabel = "漲停鎖死";
         else if (isExtreme && s.price <= s.limitDown * 1.002) s.trendLabel = "跌停鎖死";
         else if (dayPct >= 2.2) s.trendLabel = "強勢多頭";
         else if (dayPct >= 0) s.trendLabel = "溫和上漲";
@@ -3822,12 +3914,19 @@
         else s.trendLabel = "空頭下殺";
       });
 
+      // 極限模式下檢查已下市公司是否捲土重來重新掛牌上市
+      if (isExtreme) {
+        checkExtremeRelistingEvents();
+      }
+
       if ((isHard && gameState.elapsedHours >= 8 && Math.random() < 0.16) ||
           (isExtreme && gameState.elapsedHours >= 2 && Math.random() < 0.22)) {
         triggerCrisisOrExtremeEvent();
       } else if (Math.random() < 0.24) {
         triggerRandomMarketNews();
       }
+
+      ensureValidSelectedStock();
 
       if (!isExtreme && gameState.elapsedHours > 0 && gameState.elapsedHours % 12 === 0) {
         gameState.players.forEach(p => {
@@ -3901,23 +4000,45 @@
     function triggerCrisisOrExtremeEvent() {
       const activeStocks = gameState.stocks.filter(s => !s.delisted);
       const roll = Math.random();
+      const isExtreme = gameState.mode === "extreme";
 
       if (activeStocks.length > 8 && roll < 0.38) {
         const victim = activeStocks[Math.floor(Math.random() * activeStocks.length)];
         victim.delisted = true;
+        victim.delistedAtHours = gameState.elapsedHours;
+        victim.relistCooldownHours = 6 + Math.floor(Math.random() * 9);
+        victim.honeymoonTicks = 0;
         victim.price = 0;
         victim.trendLabel = "財務危機下市";
+
+        gameState.players.forEach(p => {
+          if (p.holdings && p.holdings[victim.code]) {
+            delete p.holdings[victim.code];
+          }
+        });
+
+        ensureValidSelectedStock();
+
         pushStockNewsItem({
           tag: "重大下市",
-          title: `💥【下市警報】${victim.name}(${victim.code}) 爆發財務危機宣告終止上市！股票價值歸零！`,
-          summary: `證交所公告 ${victim.name} 財報重大異常並發生跳票危機，即日起終止掛牌交易，持有股數全數歸零。`,
+          title: isExtreme
+            ? `💥【下市重整】${victim.name}(${victim.code}) 爆發財務危機宣告終止上市並暫時下架！原舊股歸零，未來完成重整仍有機會捲土重來！`
+            : `💥【下市警報】${victim.name}(${victim.code}) 爆發財務危機宣告終止上市！股票價值歸零！`,
+          summary: isExtreme
+            ? `證交所公告 ${victim.name} 財報異常即日起終止掛牌並暫時從報價看板隱藏，原持有股數減資歸零；若公司順利完成債務重整，將於數小時後重新掛牌上市！`
+            : `證交所公告 ${victim.name} 財報重大異常並發生跳票危機，即日起終止掛牌交易，持有股數全數歸零。`,
           stockCode: victim.code,
           impactType: "bear"
         });
-        showToast(`💥 ${victim.name} 爆發危機下市！`, "up");
+        showToast(
+          isExtreme
+            ? `💥 ${victim.name} 爆發危機下市暫時隱藏（重整後有機會捲土重來）！`
+            : `💥 ${victim.name} 爆發危機下市！`,
+          "up"
+        );
       } else if (activeStocks.length > 0 && roll < 0.78) {
         const target = activeStocks[Math.floor(Math.random() * activeStocks.length)];
-        const crashFactor = gameState.mode === "extreme" ? 0.68 : 0.74;
+        const crashFactor = isExtreme ? 0.68 : 0.74;
         target.price = Math.max(2, Number((target.price * crashFactor).toFixed(2)));
         target.dayRefPrice = target.price;
         target.limitUp = Number((target.dayRefPrice * 1.10).toFixed(2));
@@ -3943,6 +4064,7 @@
         const dayRef = ipo.price;
         gameState.stocks.unshift({
           ...ipo,
+          originalPrice: ipo.price,
           prevPrice: hist[0],
           dayRefPrice: dayRef,
           limitUp: Number((dayRef * 1.10).toFixed(2)),
@@ -3958,7 +4080,9 @@
             volume: 4200
           }],
           trendLabel: "新創獨角獸IPO",
-          delisted: false
+          delisted: false,
+          delistedAtHours: null,
+          relistCount: 0
         });
         pushStockNewsItem({
           tag: "獨角獸IPO",
@@ -4066,7 +4190,7 @@
       pushStockNewsItem({
         tag: "東山再起",
         title: `🔥【東山再起】${player.name} 破產後辛苦打工存滿 $${formatInt(player.cash)}，重返股市繼續極限挑戰！`,
-        summary: `憑藉毅力重新累積東山再起本金，再次進入 20 家上市企業實戰市場！`,
+        summary: `憑藉毅力重新累積東山再起本金，再次進入上市企業實戰市場！`,
         impactType: "bull"
       });
       showToast(`🎉 東山再起成功！帶著 $${formatInt(player.cash)} 重返股市！`, "down");
@@ -4225,7 +4349,8 @@
     }
 
     function getSelectedStock() {
-      return gameState.stocks.find(s => s.code === gameState.selectedStockCode) || gameState.stocks[0];
+      ensureValidSelectedStock();
+      return gameState.stocks.find(s => s.code === gameState.selectedStockCode) || gameState.stocks.find(s => !s.delisted) || gameState.stocks[0];
     }
 
     function calcPlayerStockValue(player) {
@@ -4254,13 +4379,15 @@
     }
 
     window.selectStock = function (code, shouldOpenMobileModal = true) {
+      const st = gameState.stocks.find(s => s.code === code);
+      if (!st || st.delisted) return;
+
       gameState.selectedStockCode = code;
       updateOrderSummary();
       renderStockList();
       renderChartPanel();
       if (gameState.mode === "extreme") renderFiveLevelOrderBook();
 
-      // On mobile / tablet screens (<= 1024px), open the quick trade popup modal when tapping a stock!
       if (shouldOpenMobileModal && window.innerWidth <= 1024 && !gameState.isBankrupt && !gameState.isFinished) {
         openMobileTradeModal();
       }
@@ -4269,7 +4396,7 @@
     // --- Mobile Quick Trade Modal Functions ---
     window.openMobileTradeModal = function () {
       const stock = getSelectedStock();
-      if (!stock) return;
+      if (!stock || stock.delisted) return;
 
       const isExtreme = gameState.mode === "extreme";
       document.getElementById("mobExtremeUnitRow").style.display = isExtreme ? "grid" : "none";
@@ -4312,7 +4439,7 @@
 
     window.setMobileOrderSide = function (side, silent = false) {
       gameState.orderSide = side;
-      setOrderSide(side); // keep desktop tab synced too
+      setOrderSide(side);
       const buyBtn = document.getElementById("mobTabBuyBtn");
       const sellBtn = document.getElementById("mobTabSellBtn");
       const execBtn = document.getElementById("mobExecuteOrderBtn");
@@ -4329,7 +4456,7 @@
     };
 
     window.setMobileExtremeUnit = function (unit, silent = false) {
-      setExtremeTradeUnit(unit, true); // sync state & desktop
+      setExtremeTradeUnit(unit, true);
       document.getElementById("mobUnitLotBtn").classList.toggle("active", unit === "lot");
       document.getElementById("mobUnitOddBtn").classList.toggle("active", unit === "odd");
 
@@ -4753,6 +4880,7 @@
     // 7. Rendering Dashboard, K-Line Candlestick Chart, 5-Level Order Book & UI
     // =========================================================================
     function renderAllUI() {
+      ensureValidSelectedStock();
       renderClockAndProgress();
       if (gameState.mode === "extreme") {
         renderTaiexIndexStrip();
@@ -4845,40 +4973,56 @@
       document.getElementById("gameClockText").textContent = timeStr;
       document.getElementById("newsTimestamp").textContent = `Day ${day} ${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
 
-      const fill = document.getElementById("matchProgressFill");
-      const label = document.getElementById("matchGoalLabel");
-      const rem = document.getElementById("matchGoalRemaining");
+      const activeP = getActivePlayer();
+      const nw = activeP ? calcPlayerNetWorth(activeP) : gameState.startCapital;
 
-      if (gameState.mode === "extreme" || gameState.winType === "unlimited") {
-        const p = getActivePlayer();
-        const nw = calcPlayerNetWorth(p);
-        const peak = Math.max(nw, gameState.peakNetWorth || nw);
-        const milestone = Math.max(500000, Math.ceil(peak / 500000) * 500000);
-        const pct = Math.min(100, Math.max(3, (nw / milestone) * 100));
-        fill.style.width = `${pct.toFixed(1)}%`;
-        fill.style.background = nw < 35000
-          ? "linear-gradient(90deg, #ef4444, #f59e0b)"
-          : "linear-gradient(90deg, #4f46e5, #06b6d4)";
-        label.textContent = `💀 極限挑戰（目標不限｜破產線 $${formatInt(EXTREME_BANKRUPT_THRESHOLD)}｜破產 ${p.bankruptCount || 0} 次）`;
-        rem.textContent = `已生存 ${gameState.elapsedHours} 小時｜峰值 $${formatInt(peak)}`;
+      if (gameState.mode === "extreme") {
+        const peak = Math.max(nw, gameState.peakNetWorth || EXTREME_INITIAL_CAPITAL);
+        document.getElementById("matchGoalLabel").textContent = `💀 極限挑戰無上限模式（固定 1x 流速 | 破產警戒線 $${formatInt(EXTREME_BANKRUPT_THRESHOLD)}）`;
+        document.getElementById("matchGoalRemaining").textContent = `已存活 ${gameState.elapsedHours} 小時 | 最高資產 $${formatInt(peak)}`;
+        const safetyPct = Math.min(100, Math.max(0, ((nw - EXTREME_BANKRUPT_THRESHOLD) / (EXTREME_INITIAL_CAPITAL * 2)) * 100));
+        document.getElementById("matchProgressFill").style.width = `${safetyPct.toFixed(1)}%`;
       } else if (gameState.winType === "cash") {
-        const leaderNw = Math.max(...gameState.players.map(p => calcPlayerNetWorth(p)));
-        const pct = Math.min(100, Math.max(0, (leaderNw / gameState.targetCash) * 100));
-        fill.style.width = `${pct.toFixed(1)}%`;
-        fill.style.background = "linear-gradient(90deg, #4f46e5, #06b6d4)";
-        label.textContent = `🏆 目標資產金額戰（奪冠門檻：$${formatInt(gameState.targetCash)}）`;
-        rem.textContent = `最高資產進度：${pct.toFixed(1)}%`;
+        const pct = Math.min(100, Math.max(0, (nw / gameState.targetCash) * 100));
+        document.getElementById("matchGoalLabel").textContent = `🏆 目標資產賽制（奪冠門檻 $${formatInt(gameState.targetCash)}）`;
+        document.getElementById("matchGoalRemaining").textContent = `目前達成度 ${pct.toFixed(1)}%`;
+        document.getElementById("matchProgressFill").style.width = `${pct}%`;
       } else {
-        const pct = Math.min(100, (gameState.elapsedHours / gameState.totalGameHours) * 100);
-        const remGameHours = Math.max(0, gameState.totalGameHours - gameState.elapsedHours);
-        const remRealSec = Math.round((remGameHours / 30) * 60);
-        const remH = Math.floor(remGameHours);
-        const remM = Math.round((remGameHours - remH) * 60);
-        fill.style.width = `${pct.toFixed(1)}%`;
-        fill.style.background = "linear-gradient(90deg, #4f46e5, #06b6d4)";
-        label.textContent = `⏱️ 限時賽局進度（總局時：現實 ${gameState.realMinutes} 分鐘 / ${gameState.totalGameHours}h）`;
-        rem.textContent = `剩餘 ${remH} 小時 ${String(remM).padStart(2, "0")} 分 (現實 ${formatDurationSeconds(remRealSec)})`;
+        const pct = Math.min(100, Math.max(0, (gameState.elapsedHours / gameState.totalGameHours) * 100));
+        const remGameH = Math.max(0, gameState.totalGameHours - gameState.elapsedHours);
+        const remH = Math.floor(remGameH);
+        const remM = Math.round((remGameH - remH) * 60);
+        const remRealSec = Math.round((remGameH * 2) / Math.max(0.5, gameState.speed));
+        document.getElementById("matchGoalLabel").textContent = `⏱️ 限時賽局進度（現實 ${gameState.realMinutes} 分鐘 / 1秒 = 30分）`;
+        document.getElementById("matchGoalRemaining").textContent = `剩餘 ${remH} 小時 ${String(remM).padStart(2, "0")} 分 (現實 ${formatDurationSeconds(remRealSec)})`;
+        document.getElementById("matchProgressFill").style.width = `${pct}%`;
       }
+    }
+
+    function renderPlayerTabs() {
+      const container = document.getElementById("playerTabsContainer");
+      container.innerHTML = "";
+      gameState.players.forEach((p, idx) => {
+        const nw = calcPlayerNetWorth(p);
+        const isActive = idx === gameState.activePlayerIndex;
+        const btn = document.createElement("button");
+        btn.className = `player-tab ${isActive ? "active" : ""}`;
+        btn.onclick = () => {
+          if (gameState.isOnlineMatch && currentUser && p.name !== currentUser.username) {
+            showToast(`👀 正在檢視對手【${p.name}】的資產狀態（無法代為下單）`, "warn");
+          }
+          gameState.activePlayerIndex = idx;
+          renderAllUI();
+        };
+        btn.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.25rem;">
+            <span style="font-size:0.78rem; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">● ${p.name}</span>
+            <span style="font-size:0.68rem; color:var(--text-muted); flex-shrink:0;">${p.isAI ? "🤖 AI" : "👤 真人"}</span>
+          </div>
+          <div class="mono" style="font-size:0.9rem; font-weight:900; margin-top:0.2rem;">$${formatInt(nw)}</div>
+        `;
+        container.appendChild(btn);
+      });
     }
 
     function renderStockList() {
@@ -4887,12 +5031,21 @@
       const isExtreme = gameState.mode === "extreme";
       container.innerHTML = "";
 
-      const filtered = gameState.stocks.filter(s => {
+      // 暫時隱藏所有已下市的公司，直到其完成重整重新上市
+      const listedStocks = gameState.stocks.filter(s => !s.delisted);
+      document.getElementById("stockBoardTitleText").textContent = `📊 上市企業報價看板 (${listedStocks.length}家掛牌)`;
+
+      const filtered = listedStocks.filter(s => {
         if (gameState.stockFilter === "held") return (player?.holdings[s.code]?.shares || 0) > 0;
-        if (gameState.stockFilter === "bull") return !s.delisted && s.price >= s.prevPrice;
-        if (gameState.stockFilter === "crisis") return s.delisted || s.code.startsWith("9");
+        if (gameState.stockFilter === "bull") return s.price >= s.prevPrice;
+        if (gameState.stockFilter === "crisis") return s.code.startsWith("9") || (s.relistCount || 0) > 0;
         return true;
       });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); text-align:center; padding:1rem;">此篩選分類目前無掛牌企業</div>`;
+        return;
+      }
 
       filtered.forEach(s => {
         const refBase = isExtreme ? (s.dayRefPrice || s.prevPrice) : s.prevPrice;
@@ -4905,14 +5058,18 @@
           ? (heldLots > 0 ? `庫存${heldLots}張` : `庫存${heldShares}股`)
           : `持${heldShares}股`;
 
-        const isLimitUp = isExtreme && !s.delisted && s.price >= s.limitUp * 0.998;
-        const isLimitDown = isExtreme && !s.delisted && s.price <= s.limitDown * 1.002;
+        const isLimitUp = isExtreme && s.price >= s.limitUp * 0.998;
+        const isLimitDown = isExtreme && s.price <= s.limitDown * 1.002;
         const statusBadgeHtml = isLimitUp
           ? `<span class="limit-tag-up">漲停</span>`
           : (isLimitDown ? `<span class="limit-tag-down">跌停</span>` : `<span class="trend-badge">${s.trendLabel}</span>`);
 
+        const relistBadgeHtml = (s.relistCount || 0) > 0
+          ? `<span class="cloud-badge warn" style="padding:0.05rem 0.36rem; font-size:0.64rem;">🔥重整回歸</span>`
+          : "";
+
         const item = document.createElement("div");
-        item.className = `stock-item ${s.code === gameState.selectedStockCode ? "selected" : ""} ${s.delisted ? "delisted" : ""}`;
+        item.className = `stock-item ${s.code === gameState.selectedStockCode ? "selected" : ""}`;
         item.onclick = () => selectStock(s.code, true);
         item.innerHTML = `
           <div>
@@ -4920,6 +5077,7 @@
               <span class="stock-name-text">${s.name}</span>
               <span class="mono" style="font-size:0.72rem; color:var(--text-muted);">${s.code}</span>
               ${heldShares > 0 ? `<span class="cloud-badge online" style="padding:0.05rem 0.38rem; font-size:0.65rem;">${heldBadgeText}</span>` : ""}
+              ${relistBadgeHtml}
             </div>
             <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.25rem 0.35rem; margin-top:0.22rem;">
               <span style="font-size:0.7rem; color:var(--text-muted); white-space:nowrap;">${s.sector}</span>
@@ -4927,152 +5085,55 @@
             </div>
           </div>
           <div style="text-align:right; flex-shrink:0;">
-            <div class="mono" style="font-size:0.9rem; font-weight:900;">${s.delisted ? "下市" : formatPrice(s.price)}</div>
-            <div class="mono" style="font-size:0.74rem; font-weight:800; color:${colorVar};">${s.delisted ? "-100%" : `${isUp ? "▲" : "▼"} ${Math.abs(pct).toFixed(2)}%`}</div>
+            <div class="mono" style="font-size:0.9rem; font-weight:900;">${formatPrice(s.price)}</div>
+            <div class="mono" style="font-size:0.74rem; font-weight:800; color:${colorVar};">${isUp ? "▲" : "▼"} ${Math.abs(pct).toFixed(2)}%</div>
           </div>
         `;
         container.appendChild(item);
       });
     }
 
-    function renderPlayerTabs() {
-      const container = document.getElementById("playerTabsContainer");
-      container.innerHTML = "";
-      gameState.players.forEach((p, idx) => {
-        const nw = calcPlayerNetWorth(p);
-        const btn = document.createElement("button");
-        btn.className = `player-tab ${idx === gameState.activePlayerIndex ? "active" : ""}`;
-        btn.onclick = () => {
-          gameState.activePlayerIndex = idx;
-          renderAllUI();
-        };
-        btn.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.25rem;">
-            <span style="font-size:0.78rem; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.isAI ? "🤖" : "👤"} ${p.name}</span>
-            <span class="mono" style="font-size:0.68rem; color:var(--text-muted);">#${idx + 1}</span>
-          </div>
-          <div class="mono" style="font-size:0.95rem; font-weight:900; margin-top:0.2rem;">$${formatInt(nw)}</div>
-        `;
-        container.appendChild(btn);
-      });
-    }
-
     function renderNetWorthPanel() {
-      const p = getActivePlayer();
-      if (!p) return;
+      const player = getActivePlayer();
+      if (!player) return;
 
-      const stockVal = calcPlayerStockValue(p);
-      const nw = p.cash + stockVal;
-      const totalPnl = nw - p.initialCapital;
-      const totalPnlPct = p.initialCapital > 0 ? (totalPnl / p.initialCapital) * 100 : 0;
-      const tickDelta = nw - (p.prevNetWorth || nw);
+      const stockVal = calcPlayerStockValue(player);
+      const netWorth = player.cash + stockVal;
+      const totalPnl = netWorth - player.initialCapital;
+      const totalPnlPct = (totalPnl / player.initialCapital) * 100;
+      const tickDelta = netWorth - (player.prevNetWorth || player.initialCapital);
 
+      let unrealizedPnl = 0;
       let totalShares = 0;
-      let unrealized = 0;
-      for (const [code, pos] of Object.entries(p.holdings || {})) {
+      for (const [code, pos] of Object.entries(player.holdings)) {
         const st = gameState.stocks.find(s => s.code === code);
-        if (st && !st.delisted) {
+        if (st && !st.delisted && pos.shares > 0) {
           totalShares += pos.shares;
-          unrealized += (st.price - pos.avgCost) * pos.shares;
+          unrealizedPnl += (st.price - pos.avgCost) * pos.shares;
         }
       }
 
       document.getElementById("activePlayerRoomTitle").textContent = gameState.mode === "extreme"
-        ? `${p.name} 的現實券商資產帳戶`
-        : `${p.name} 的即時資產與損益戰情室`;
-      document.getElementById("netWorthDisplay").textContent = `$${formatInt(nw)}`;
+        ? `${player.name} 的現實券商戰情室`
+        : `${player.name} 的即時資產與損益戰情室`;
+      document.getElementById("netWorthDisplay").textContent = `$${formatInt(netWorth)}`;
 
       const pnlBadge = document.getElementById("totalPnlBadge");
-      const pnlColor = totalPnl >= 0 ? "var(--up-color)" : "var(--down-color)";
-      pnlBadge.style.color = pnlColor;
-      pnlBadge.textContent = `累計總損益 ${totalPnl >= 0 ? "+" : ""}$${formatInt(totalPnl)} (${totalPnl >= 0 ? "+" : ""}${totalPnlPct.toFixed(2)}%)`;
+      const isProfit = totalPnl >= 0;
+      pnlBadge.style.color = isProfit ? "var(--up-color)" : "var(--down-color)";
+      pnlBadge.textContent = `累計總損益 ${isProfit ? "+" : "-"}$${formatInt(Math.abs(totalPnl))} (${isProfit ? "+" : ""}${totalPnlPct.toFixed(2)}%)`;
 
-      document.getElementById("initialCapSubtitle").textContent = `初始本金 $${formatInt(p.initialCapital)} | 持有 ${formatInt(totalShares)} 股股票`;
+      document.getElementById("initialCapSubtitle").textContent = `初始本金 $${formatInt(player.initialCapital)} | 持有 ${formatInt(totalShares)} 股股票`;
 
-      const deltaEl = document.getElementById("tickDeltaDisplay");
-      deltaEl.style.color = tickDelta >= 0 ? "var(--up-color)" : "var(--down-color)";
-      deltaEl.textContent = `${tickDelta >= 0 ? "+" : ""}$${formatInt(tickDelta)}`;
+      const tickEl = document.getElementById("tickDeltaDisplay");
+      tickEl.style.color = tickDelta >= 0 ? "var(--up-color)" : "var(--down-color)";
+      tickEl.textContent = `${tickDelta >= 0 ? "+" : "-"}$${formatInt(Math.abs(tickDelta))}`;
 
       const unrealEl = document.getElementById("unrealizedPnlDisplay");
-      unrealEl.style.color = unrealized >= 0 ? "var(--up-color)" : "var(--down-color)";
-      unrealEl.textContent = `${unrealized >= 0 ? "+" : ""}$${formatInt(unrealized)}`;
+      unrealEl.style.color = unrealizedPnl >= 0 ? "var(--up-color)" : "var(--down-color)";
+      unrealEl.textContent = `${unrealizedPnl >= 0 ? "+" : "-"}$${formatInt(Math.abs(unrealizedPnl))}`;
 
-      document.getElementById("cashAndStockDisplay").textContent = `$${formatInt(p.cash)} / $${formatInt(stockVal)}`;
-    }
-
-    function renderFateCards() {
-      const p = getActivePlayer();
-      const container = document.getElementById("fateCardsContainer");
-      container.innerHTML = "";
-      if (!p || !p.cards || p.cards.length === 0) {
-        container.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); padding:0.5rem;">目前手牌已用罄（每 12 遊戲小時自動補給 1 張新卡片）</div>`;
-        return;
-      }
-
-      p.cards.forEach(c => {
-        const cardEl = document.createElement("div");
-        cardEl.className = "fate-card";
-        cardEl.innerHTML = `
-          <div>
-            <div style="font-size:0.84rem; font-weight:900;">${c.icon} ${c.title}</div>
-            <div style="font-size:0.74rem; color:var(--text-muted); margin-top:0.2rem;">${c.desc}</div>
-          </div>
-          <button class="tool-btn primary" style="width:100%; height:30px; font-size:0.74rem;" onclick="useFateCard('${c.uid}')">✨ 立即發動</button>
-        `;
-        container.appendChild(cardEl);
-      });
-    }
-
-    function renderHoldingsList() {
-      const p = getActivePlayer();
-      const container = document.getElementById("holdingsListContainer");
-      const isExtreme = gameState.mode === "extreme";
-      container.innerHTML = "";
-      const entries = Object.entries(p?.holdings || {}).filter(([, pos]) => pos.shares > 0);
-
-      if (entries.length === 0) {
-        container.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); text-align:center; padding:0.8rem;">尚無持有任何股票，請從左側選擇企業買進投資！</div>`;
-        return;
-      }
-
-      entries.forEach(([code, pos]) => {
-        const st = gameState.stocks.find(s => s.code === code);
-        if (!st) return;
-        const mktVal = st.delisted ? 0 : pos.shares * st.price;
-        const costVal = pos.shares * pos.avgCost;
-        const pnl = mktVal - costVal;
-        const pnlColor = pnl >= 0 ? "var(--up-color)" : "var(--down-color)";
-
-        const lots = Math.floor(pos.shares / 1000);
-        const odd = pos.shares % 1000;
-        const qtyLabel = isExtreme
-          ? (lots > 0 ? `${lots}張${odd > 0 ? `+${odd}股` : ""}` : `${odd}零股`)
-          : `${formatInt(pos.shares)}股`;
-
-        const row = document.createElement("div");
-        row.style.cssText = "padding:0.55rem 0.7rem; border-radius:10px; border:1px solid var(--border-color); background:var(--bg-subtle); display:flex; justify-content:space-between; align-items:center; cursor:pointer;";
-        row.onclick = () => {
-          selectStock(code, false);
-          setOrderSide("sell");
-          if (isExtreme) {
-            setExtremeTradeUnit(pos.shares >= 1000 ? "lot" : "odd");
-          }
-          if (window.innerWidth <= 1024 && !gameState.isBankrupt && !gameState.isFinished) {
-            openMobileTradeModal();
-          }
-        };
-        row.innerHTML = `
-          <div>
-            <div style="font-size:0.84rem; font-weight:900;">${st.name} <span class="mono" style="font-size:0.72rem; color:var(--text-muted);">(${qtyLabel})</span></div>
-            <div class="mono" style="font-size:0.72rem; color:var(--text-muted);">均價 ${formatPrice(pos.avgCost)} → 現價 ${formatPrice(st.price)}</div>
-          </div>
-          <div style="text-align:right;">
-            <div class="mono" style="font-size:0.86rem; font-weight:900;">$${formatInt(mktVal)}</div>
-            <div class="mono" style="font-size:0.74rem; font-weight:800; color:${pnlColor};">${pnl >= 0 ? "+" : ""}$${formatInt(pnl)}</div>
-          </div>
-        `;
-        container.appendChild(row);
-      });
+      document.getElementById("cashAndStockDisplay").textContent = `$${formatInt(player.cash)} / $${formatInt(stockVal)}`;
     }
 
     function renderChartPanel() {
@@ -5080,320 +5141,410 @@
       const player = getActivePlayer();
       if (!stock) return;
 
-      const pos = player?.holdings[stock.code];
-      const avgText = pos && pos.shares > 0 ? formatPrice(pos.avgCost) : "無持股";
+      const isExtreme = gameState.mode === "extreme";
+      document.getElementById("chartStockTitle").textContent = `${stock.name} (${stock.code})`;
+      const badgeEl = document.getElementById("chartStockBadge");
+      badgeEl.className = (stock.rebornCount > 0 || stock.honeymoonTicks > 0) ? "trend-badge reborn" : "trend-badge";
+      badgeEl.textContent = (stock.rebornCount > 0 || stock.honeymoonTicks > 0)
+        ? `🔥 浴火重生${stock.rebornCount > 1 ? `x${stock.rebornCount}` : ""}`
+        : stock.trendLabel;
+
+      const held = player?.holdings[stock.code];
+      const avgStr = held && held.shares > 0 ? formatPrice(held.avgCost) : "無持股";
+      document.getElementById("chartStockMeta").textContent = isExtreme
+        ? `現價: ${stock.delisted ? "已下市" : formatPrice(stock.price)} | 參考價: ${formatPrice(stock.dayRefPrice)} | 持股均價: ${avgStr}`
+        : `現價: ${stock.delisted ? "已下市" : formatPrice(stock.price)} | AI波動率: ${(stock.vol * 100).toFixed(1)}% | 持股均價: ${avgStr}`;
+
+      if (isExtreme && stock.candles && stock.candles.length > 0) {
+        const lastC = stock.candles[stock.candles.length - 1];
+        document.getElementById("ohlcOpenText").textContent = `開盤: ${formatPrice(lastC.open)}`;
+        document.getElementById("ohlcHighText").textContent = `最高: ${formatPrice(lastC.high)}`;
+        document.getElementById("ohlcLowText").textContent = `最低: ${formatPrice(lastC.low)}`;
+        document.getElementById("ohlcCloseText").textContent = `收盤: ${formatPrice(lastC.close)}`;
+        document.getElementById("ohlcVolText").textContent = `量: ${formatInt(stock.dayVolume || lastC.volume)}張`;
+      }
+
+      drawStockCanvas(stock, held);
+    }
+
+    function calcMovingAverage(candles, index, period) {
+      if (index < period - 1) return null;
+      let sum = 0;
+      for (let i = 0; i < period; i++) {
+        sum += candles[index - i].close;
+      }
+      return sum / period;
+    }
+
+    function drawStockCanvas(stock, heldPos) {
+      const canvas = document.getElementById("priceChartCanvas");
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(220, Math.floor(rect.height * dpr));
+
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      const w = rect.width;
+      const h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      const isIntl = document.documentElement.getAttribute("data-color-scheme") === "intl";
+      const gridColor = isLight ? "rgba(148,163,184,0.25)" : "rgba(148,163,184,0.14)";
+      const textColor = isLight ? "#475569" : "#94a3b8";
+      const upHex = isIntl ? "#10b981" : "#ef4444";
+      const downHex = isIntl ? "#ef4444" : "#10b981";
+
       const isExtreme = gameState.mode === "extreme";
 
-      document.getElementById("chartStockTitle").textContent = `${stock.name} (${stock.code})`;
-      document.getElementById("chartStockBadge").textContent = stock.trendLabel;
+      if (isExtreme && Array.isArray(stock.candles) && stock.candles.length >= 2) {
+        const candles = stock.candles.slice(-36);
+        const padLeft = 14;
+        const padRight = 56;
+        const padTop = 18;
+        const volHeight = 44;
+        const padBottom = 18;
+        const pricePlotH = h - padTop - volHeight - padBottom;
+        const plotW = w - padLeft - padRight;
 
-      if (isExtreme) {
-        document.getElementById("chartStockMeta").textContent = `現價: ${formatPrice(stock.price)} | 平盤: ${formatPrice(stock.dayRefPrice)} | 漲停: ${formatPrice(stock.limitUp)} | 跌停: ${formatPrice(stock.limitDown)} | 均價: ${avgText}`;
-        const candles = stock.candles || [];
-        const targetCandle = (chartHoverIndex >= 0 && chartHoverIndex < candles.length)
-          ? candles[chartHoverIndex]
-          : candles[candles.length - 1];
-        if (targetCandle) {
-          document.getElementById("ohlcOpenText").textContent = `開盤: ${formatPrice(targetCandle.open)}`;
-          document.getElementById("ohlcHighText").textContent = `最高: ${formatPrice(targetCandle.high)}`;
-          document.getElementById("ohlcLowText").textContent = `最低: ${formatPrice(targetCandle.low)}`;
-          document.getElementById("ohlcCloseText").textContent = `收盤: ${formatPrice(targetCandle.close)}`;
-          document.getElementById("ohlcVolText").textContent = `成交量: ${formatInt(targetCandle.volume)}張`;
-        }
-        drawCandlestickChart(stock, pos?.avgCost);
-      } else {
-        document.getElementById("chartStockMeta").textContent = `現價: ${formatPrice(stock.price)} | AI波動率: ${(stock.vol * 100).toFixed(1)}% | 持股均價: ${avgText}`;
-        drawPriceChart(stock, pos?.avgCost);
-      }
-    }
-
-    function drawCandlestickChart(stock, avgCost) {
-      const canvas = document.getElementById("priceChartCanvas");
-      if (!canvas) return;
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = Math.max(220, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(180, Math.floor(rect.height * dpr));
-
-      const ctx = canvas.getContext("2d");
-      ctx.scale(dpr, dpr);
-      const w = rect.width;
-      const h = rect.height;
-      ctx.clearRect(0, 0, w, h);
-
-      const candles = stock.candles || [];
-      if (candles.length < 2) return;
-
-      const padL = 56, padR = 16, padT = 16, padB = 18;
-      const volHeight = 46;
-      const pricePlotH = h - padT - padB - volHeight - 8;
-      const volTopY = padT + pricePlotH + 8;
-      const plotW = w - padL - padR;
-
-      let minPrice = Infinity;
-      let maxPrice = -Infinity;
-      let maxVol = 1;
-      candles.forEach(c => {
-        if (c.low < minPrice) minPrice = c.low;
-        if (c.high > maxPrice) maxPrice = c.high;
-        if (c.volume > maxVol) maxVol = c.volume;
-      });
-      if (avgCost && avgCost > 0) {
-        minPrice = Math.min(minPrice, avgCost);
-        maxPrice = Math.max(maxPrice, avgCost);
-      }
-      minPrice *= 0.992;
-      maxPrice *= 1.008;
-      const priceSpan = Math.max(0.5, maxPrice - minPrice);
-
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
-      ctx.lineWidth = 1;
-      ctx.font = "600 10.5px 'JetBrains Mono', monospace";
-      ctx.fillStyle = "#94a3b8";
-
-      for (let i = 0; i <= 3; i++) {
-        const y = padT + (pricePlotH * i) / 3;
-        const val = maxPrice - (priceSpan * i) / 3;
-        ctx.beginPath();
-        ctx.moveTo(padL, y);
-        ctx.lineTo(w - padR, y);
-        ctx.stroke();
-        ctx.fillText(`$${val.toFixed(0)}`, 5, y + 4);
-      }
-
-      ctx.beginPath();
-      ctx.moveTo(padL, volTopY - 4);
-      ctx.lineTo(w - padR, volTopY - 4);
-      ctx.stroke();
-
-      const schemeIntl = document.documentElement.getAttribute("data-color-scheme") === "intl";
-      const upHex = schemeIntl ? "#10b981" : "#ef4444";
-      const downHex = schemeIntl ? "#ef4444" : "#10b981";
-
-      const slotW = plotW / candles.length;
-      const bodyW = Math.max(3, Math.min(11, slotW * 0.64));
-
-      candles.forEach((c, idx) => {
-        const cx = padL + idx * slotW + slotW / 2;
-        const isBull = c.close >= c.open;
-        const color = isBull ? upHex : downHex;
-
-        const yHigh = padT + ((maxPrice - c.high) / priceSpan) * pricePlotH;
-        const yLow = padT + ((maxPrice - c.low) / priceSpan) * pricePlotH;
-        const yOpen = padT + ((maxPrice - c.open) / priceSpan) * pricePlotH;
-        const yClose = padT + ((maxPrice - c.close) / priceSpan) * pricePlotH;
-
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1.3;
-        ctx.beginPath();
-        ctx.moveTo(cx, yHigh);
-        ctx.lineTo(cx, yLow);
-        ctx.stroke();
-
-        const topY = Math.min(yOpen, yClose);
-        const rectH = Math.max(2, Math.abs(yClose - yOpen));
-        ctx.fillStyle = color;
-        ctx.fillRect(cx - bodyW / 2, topY, bodyW, rectH);
-
-        const barH = Math.max(2, (c.volume / maxVol) * volHeight);
-        ctx.fillStyle = isBull ? "rgba(239, 68, 68, 0.52)" : "rgba(16, 185, 129, 0.52)";
-        if (schemeIntl) {
-          ctx.fillStyle = isBull ? "rgba(16, 185, 129, 0.52)" : "rgba(239, 68, 68, 0.52)";
-        }
-        ctx.fillRect(cx - bodyW / 2, volTopY + (volHeight - barH), bodyW, barH);
-      });
-
-      const drawMA = (period, lineColor) => {
-        ctx.beginPath();
-        let started = false;
-        candles.forEach((_, idx) => {
-          if (idx < period - 1) return;
-          let sum = 0;
-          for (let j = 0; j < period; j++) sum += candles[idx - j].close;
-          const ma = sum / period;
-          const cx = padL + idx * slotW + slotW / 2;
-          const cy = padT + ((maxPrice - ma) / priceSpan) * pricePlotH;
-          if (!started) {
-            ctx.moveTo(cx, cy);
-            started = true;
-          } else {
-            ctx.lineTo(cx, cy);
-          }
+        let maxP = -Infinity;
+        let minP = Infinity;
+        let maxV = 1;
+        candles.forEach(c => {
+          if (c.high > maxP) maxP = c.high;
+          if (c.low < minP) minP = c.low;
+          if (c.volume > maxV) maxV = c.volume;
         });
-        ctx.strokeStyle = lineColor;
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-      };
+        if (heldPos && heldPos.shares > 0) {
+          maxP = Math.max(maxP, heldPos.avgCost);
+          minP = Math.min(minP, heldPos.avgCost);
+        }
+        const span = Math.max(0.5, maxP - minP);
+        maxP += span * 0.08;
+        minP = Math.max(0, minP - span * 0.08);
 
-      drawMA(5, "#f59e0b");
-      drawMA(10, "#38bdf8");
+        const toY = val => padTop + ((maxP - val) / (maxP - minP)) * pricePlotH;
+        const slotW = plotW / candles.length;
+        const bodyW = Math.max(3, Math.min(12, slotW * 0.65));
 
+        ctx.strokeStyle = gridColor;
+        ctx.lineWidth = 1;
+        ctx.font = "700 10px 'JetBrains Mono', monospace";
+        ctx.fillStyle = textColor;
+        ctx.textAlign = "left";
+        for (let i = 0; i <= 4; i++) {
+          const y = padTop + (pricePlotH / 4) * i;
+          const pVal = maxP - ((maxP - minP) / 4) * i;
+          ctx.beginPath();
+          ctx.moveTo(padLeft, y);
+          ctx.lineTo(w - padRight, y);
+          ctx.stroke();
+          ctx.fillText(`$${pVal.toFixed(1)}`, w - padRight + 5, y + 3);
+        }
+
+        const volTopY = padTop + pricePlotH + 6;
+        candles.forEach((c, idx) => {
+          const cx = padLeft + idx * slotW + slotW / 2;
+          const isBull = c.close >= c.open;
+          const candleColor = isBull ? upHex : downHex;
+
+          ctx.strokeStyle = candleColor;
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(cx, toY(c.high));
+          ctx.lineTo(cx, toY(c.low));
+          ctx.stroke();
+
+          const yOpen = toY(c.open);
+          const yClose = toY(c.close);
+          const rectTop = Math.min(yOpen, yClose);
+          const rectH = Math.max(1.8, Math.abs(yClose - yOpen));
+          ctx.fillStyle = candleColor;
+          ctx.fillRect(cx - bodyW / 2, rectTop, bodyW, rectH);
+
+          const vBarH = Math.max(2, (c.volume / maxV) * (volHeight - 6));
+          ctx.globalAlpha = 0.45;
+          ctx.fillRect(cx - bodyW / 2, volTopY + (volHeight - 6) - vBarH, bodyW, vBarH);
+          ctx.globalAlpha = 1;
+        });
+
+        [
+          { period: 5, color: "#f59e0b" },
+          { period: 10, color: "#38bdf8" }
+        ].forEach(ma => {
+          ctx.beginPath();
+          ctx.strokeStyle = ma.color;
+          ctx.lineWidth = 1.4;
+          let started = false;
+          candles.forEach((c, idx) => {
+            const maVal = calcMovingAverage(candles, idx, ma.period);
+            if (maVal === null) return;
+            const cx = padLeft + idx * slotW + slotW / 2;
+            const cy = toY(maVal);
+            if (!started) {
+              ctx.moveTo(cx, cy);
+              started = true;
+            } else {
+              ctx.lineTo(cx, cy);
+            }
+          });
+          ctx.stroke();
+        });
+
+        ctx.font = "800 10px 'Inter', sans-serif";
+        ctx.fillStyle = "#f59e0b";
+        ctx.fillText("MA5", padLeft + 4, padTop + 11);
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillText("MA10", padLeft + 34, padTop + 11);
+
+        if (heldPos && heldPos.shares > 0) {
+          const avgY = toY(heldPos.avgCost);
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = "#a855f7";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(padLeft, avgY);
+          ctx.lineTo(w - padRight, avgY);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (chartHoverIndex >= 0 && chartHoverIndex < candles.length) {
+          const c = candles[chartHoverIndex];
+          const hx = padLeft + chartHoverIndex * slotW + slotW / 2;
+          const hy = toY(c.close);
+          ctx.strokeStyle = "rgba(148,163,184,0.6)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(hx, padTop);
+          ctx.lineTo(hx, h - padBottom);
+          ctx.stroke();
+
+          ctx.fillStyle = isLight ? "#0f172a" : "#f8fafc";
+          ctx.font = "800 10px 'JetBrains Mono', monospace";
+          const tip = `開:${c.open.toFixed(1)} 高:${c.high.toFixed(1)} 低:${c.low.toFixed(1)} 收:${c.close.toFixed(1)}`;
+          const tipX = Math.min(Math.max(hx - 90, padLeft + 4), w - padRight - 195);
+          ctx.fillText(tip, tipX, Math.max(13, hy - 10));
+        }
+        return;
+      }
+
+      const pts = stock.history && stock.history.length >= 2 ? stock.history : [stock.price, stock.price];
+      const padLeft = 14;
+      const padRight = 56;
+      const padTop = 18;
+      const padBottom = 20;
+      const plotW = w - padLeft - padRight;
+      const plotH = h - padTop - padBottom;
+
+      let minVal = Math.min(...pts);
+      let maxVal = Math.max(...pts);
+      if (heldPos && heldPos.shares > 0) {
+        minVal = Math.min(minVal, heldPos.avgCost);
+        maxVal = Math.max(maxVal, heldPos.avgCost);
+      }
+      const range = Math.max(1, maxVal - minVal);
+      minVal = Math.max(0, minVal - range * 0.12);
+      maxVal = maxVal + range * 0.12;
+
+      const toX = i => padLeft + (i / (pts.length - 1)) * plotW;
+      const toY = val => padTop + ((maxVal - val) / (maxVal - minVal)) * plotH;
+
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
       ctx.font = "700 10px 'JetBrains Mono', monospace";
-      ctx.fillStyle = "#f59e0b";
-      ctx.fillText("MA5", padL + 6, padT + 11);
-      ctx.fillStyle = "#38bdf8";
-      ctx.fillText("MA10", padL + 36, padT + 11);
+      ctx.fillStyle = textColor;
+      ctx.textAlign = "left";
+      for (let i = 0; i <= 4; i++) {
+        const y = padTop + (plotH / 4) * i;
+        const priceVal = maxVal - ((maxVal - minVal) / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(w - padRight, y);
+        ctx.stroke();
+        ctx.fillText(`$${priceVal.toFixed(1)}`, w - padRight + 5, y + 3);
+      }
 
-      if (avgCost && avgCost > 0) {
-        const avgY = padT + ((maxPrice - avgCost) / priceSpan) * pricePlotH;
+      if (heldPos && heldPos.shares > 0) {
+        const avgY = toY(heldPos.avgCost);
         ctx.save();
-        ctx.setLineDash([5, 5]);
-        ctx.strokeStyle = "#a855f7";
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "#f59e0b";
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(padL, avgY);
-        ctx.lineTo(w - padR, avgY);
+        ctx.moveTo(padLeft, avgY);
+        ctx.lineTo(w - padRight, avgY);
         ctx.stroke();
         ctx.restore();
       }
 
-      if (chartHoverIndex >= 0 && chartHoverIndex < candles.length) {
-        const c = candles[chartHoverIndex];
-        const hx = padL + chartHoverIndex * slotW + slotW / 2;
-        const hy = padT + ((maxPrice - c.close) / priceSpan) * pricePlotH;
+      const isUp = pts[pts.length - 1] >= pts[0];
+      const strokeColor = isUp ? upHex : downHex;
 
-        ctx.save();
-        ctx.setLineDash([3, 3]);
-        ctx.strokeStyle = "rgba(248, 250, 252, 0.55)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(hx, padT);
-        ctx.lineTo(hx, volTopY + volHeight);
-        ctx.moveTo(padL, hy);
-        ctx.lineTo(w - padR, hy);
-        ctx.stroke();
-        ctx.restore();
-      }
-    }
-
-    function drawPriceChart(stock, avgCost) {
-      const canvas = document.getElementById("priceChartCanvas");
-      if (!canvas) return;
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = Math.max(200, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(150, Math.floor(rect.height * dpr));
-
-      const ctx = canvas.getContext("2d");
-      ctx.scale(dpr, dpr);
-      const w = rect.width;
-      const h = rect.height;
-      ctx.clearRect(0, 0, w, h);
-
-      const hist = stock.history || [stock.price];
-      if (hist.length < 2) return;
-
-      const minVal = Math.min(...hist, avgCost || Infinity) * 0.985;
-      const maxVal = Math.max(...hist, avgCost || -Infinity) * 1.015;
-      const span = Math.max(1, maxVal - minVal);
-
-      const padL = 54, padR = 16, padT = 18, padB = 24;
-      const plotW = w - padL - padR;
-      const plotH = h - padT - padB;
-
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
-      ctx.lineWidth = 1;
-      ctx.font = "600 11px 'JetBrains Mono', monospace";
-      ctx.fillStyle = "#94a3b8";
-
-      for (let i = 0; i <= 4; i++) {
-        const y = padT + (plotH * i) / 4;
-        const val = maxVal - (span * i) / 4;
-        ctx.beginPath();
-        ctx.moveTo(padL, y);
-        ctx.lineTo(w - padR, y);
-        ctx.stroke();
-        ctx.fillText(`$${val.toFixed(0)}`, 6, y + 4);
-      }
-
-      const isUp = hist[hist.length - 1] >= hist[0];
-      const schemeIntl = document.documentElement.getAttribute("data-color-scheme") === "intl";
-      const strokeColor = isUp ? (schemeIntl ? "#10b981" : "#ef4444") : (schemeIntl ? "#ef4444" : "#10b981");
-
-      const grad = ctx.createLinearGradient(0, padT, 0, h - padB);
-      grad.addColorStop(0, isUp ? "rgba(239,68,68,0.28)" : "rgba(16,185,129,0.28)");
-      grad.addColorStop(1, "rgba(15,23,42,0)");
+      const grad = ctx.createLinearGradient(0, padTop, 0, h - padBottom);
+      grad.addColorStop(0, isUp ? "rgba(239, 68, 68, 0.25)" : "rgba(16, 185, 129, 0.25)");
+      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
 
       ctx.beginPath();
-      hist.forEach((val, idx) => {
-        const x = padL + (idx / (hist.length - 1)) * plotW;
-        const y = padT + ((maxVal - val) / span) * plotH;
-        if (idx === 0) ctx.moveTo(x, y);
+      pts.forEach((v, i) => {
+        const x = toX(i);
+        const y = toY(v);
+        if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       });
       ctx.strokeStyle = strokeColor;
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 2.4;
       ctx.stroke();
 
-      ctx.lineTo(padL + plotW, padT + plotH);
-      ctx.lineTo(padL, padT + plotH);
+      ctx.lineTo(toX(pts.length - 1), h - padBottom);
+      ctx.lineTo(toX(0), h - padBottom);
       ctx.closePath();
       ctx.fillStyle = grad;
       ctx.fill();
 
-      if (avgCost && avgCost > 0) {
-        const avgY = padT + ((maxVal - avgCost) / span) * plotH;
-        ctx.save();
-        ctx.setLineDash([5, 5]);
-        ctx.strokeStyle = "#f59e0b";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(padL, avgY);
-        ctx.lineTo(w - padR, avgY);
-        ctx.stroke();
-        ctx.restore();
-      }
+      const lastX = toX(pts.length - 1);
+      const lastY = toY(pts[pts.length - 1]);
+      ctx.beginPath();
+      ctx.arc(lastX, lastY, 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = strokeColor;
+      ctx.fill();
 
-      if (chartHoverIndex >= 0 && chartHoverIndex < hist.length) {
-        const hx = padL + (chartHoverIndex / (hist.length - 1)) * plotW;
-        const hy = padT + ((maxVal - hist[chartHoverIndex]) / span) * plotH;
-        ctx.strokeStyle = "rgba(248, 250, 252, 0.45)";
+      if (chartHoverIndex >= 0 && chartHoverIndex < pts.length) {
+        const hx = toX(chartHoverIndex);
+        const hy = toY(pts[chartHoverIndex]);
+        ctx.strokeStyle = "rgba(148,163,184,0.6)";
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(hx, padT);
-        ctx.lineTo(hx, padT + plotH);
+        ctx.moveTo(hx, padTop);
+        ctx.lineTo(hx, h - padBottom);
         ctx.stroke();
 
-        ctx.fillStyle = strokeColor;
         ctx.beginPath();
-        ctx.arc(hx, hy, 4.5, 0, Math.PI * 2);
+        ctx.arc(hx, hy, 5, 0, Math.PI * 2);
+        ctx.fillStyle = "#6366f1";
         ctx.fill();
 
-        const label = `$${hist[chartHoverIndex].toFixed(2)}`;
-        ctx.fillStyle = "#0f172a";
-        ctx.fillRect(Math.min(w - 75, hx - 32), Math.max(4, hy - 26), 68, 20);
-        ctx.fillStyle = "#f8fafc";
-        ctx.fillText(label, Math.min(w - 70, hx - 27), Math.max(18, hy - 12));
+        ctx.fillStyle = isLight ? "#0f172a" : "#f8fafc";
+        ctx.font = "800 11px 'JetBrains Mono', monospace";
+        ctx.fillText(`$${pts[chartHoverIndex].toFixed(2)}`, Math.min(hx + 6, w - padRight - 55), Math.max(14, hy - 8));
       }
     }
 
+    function renderFateCards() {
+      const container = document.getElementById("fateCardsContainer");
+      const player = getActivePlayer();
+      container.innerHTML = "";
+      if (!player || player.cards.length === 0) {
+        container.innerHTML = `<div style="grid-column:1/-1; padding:0.9rem; border-radius:11px; border:1px dashed var(--border-color); font-size:0.78rem; color:var(--text-muted); text-align:center;">目前手牌已用盡，每經過 12 遊戲小時將自動補給新卡！</div>`;
+        return;
+      }
+      player.cards.forEach(c => {
+        const card = document.createElement("div");
+        card.className = "fate-card";
+        card.innerHTML = `
+          <div>
+            <div style="font-size:0.86rem; font-weight:900; color:${c.color};">${c.icon} ${c.title}</div>
+            <div style="font-size:0.74rem; color:var(--text-secondary); margin-top:0.25rem;">${c.desc}</div>
+          </div>
+          <button class="tool-btn primary" style="width:100%; justify-content:center;" onclick="useFateCard('${c.uid}')">立即發動</button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderHoldingsList() {
+      const container = document.getElementById("holdingsListContainer");
+      const player = getActivePlayer();
+      const isExtreme = gameState.mode === "extreme";
+      container.innerHTML = "";
+      if (!player) return;
+
+      const entries = Object.entries(player.holdings).filter(([, pos]) => pos.shares > 0);
+      if (entries.length === 0) {
+        container.innerHTML = `<div style="padding:1rem; border-radius:11px; border:1px dashed var(--border-color); font-size:0.78rem; color:var(--text-muted); text-align:center;">尚無持有任何股票，請從左側選擇企業買進建倉</div>`;
+        return;
+      }
+
+      entries.forEach(([code, pos]) => {
+        const st = gameState.stocks.find(s => s.code === code);
+        if (!st || st.delisted) return;
+        const mktVal = pos.shares * st.price;
+        const pnl = mktVal - pos.shares * pos.avgCost;
+        const isUp = pnl >= 0;
+        const lots = Math.floor(pos.shares / 1000);
+        const oddShares = pos.shares % 1000;
+        const shareDesc = isExtreme
+          ? `${lots > 0 ? `${lots}張 ` : ""}${oddShares > 0 || lots === 0 ? `${oddShares}股` : ""} • 均價 ${formatPrice(pos.avgCost)}`
+          : `${formatInt(pos.shares)} 股 • 均價 ${formatPrice(pos.avgCost)}`;
+
+        const row = document.createElement("div");
+        row.style.cssText = "padding:0.55rem 0.65rem; border-radius:10px; border:1px solid var(--border-color); background:var(--bg-subtle); display:flex; justify-content:space-between; align-items:center; cursor:pointer;";
+        row.onclick = () => selectStock(code, true);
+        row.innerHTML = `
+          <div>
+            <div style="font-size:0.84rem; font-weight:900;">${st.name} <span class="mono" style="font-size:0.72rem; color:var(--text-muted);">${code}</span></div>
+            <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">${shareDesc}</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="mono" style="font-size:0.86rem; font-weight:900;">$${formatInt(mktVal)}</div>
+            <div class="mono" style="font-size:0.74rem; font-weight:800; color:${isUp ? "var(--up-color)" : "var(--down-color)"};">
+              ${isUp ? "+" : "-"}$${formatInt(Math.abs(pnl))}
+            </div>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
     // =========================================================================
-    // 8. Theme, Color Scheme, Save/Load, Tutorial & Utilities
+    // 8. Utilities, Theme, Color Scheme, Save & Keyboard Shortcuts
     // =========================================================================
+    function formatInt(num) {
+      return Math.round(Number(num) || 0).toLocaleString("en-US");
+    }
+
+    function formatPrice(num) {
+      return "$" + Number(num || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function showToast(msg, type = "normal") {
+      const stack = document.getElementById("toastStack");
+      const item = document.createElement("div");
+      item.className = `toast-item ${type}`;
+      item.textContent = msg;
+      stack.appendChild(item);
+      setTimeout(() => {
+        item.style.opacity = "0";
+        item.style.transform = "translateX(18px)";
+        item.style.transition = "all 0.2s ease";
+        setTimeout(() => item.remove(), 220);
+      }, 3200);
+    }
+
     window.toggleTheme = function () {
       const html = document.documentElement;
-      const cur = html.getAttribute("data-theme") || "dark";
-      const next = cur === "dark" ? "light" : "dark";
-      html.setAttribute("data-theme", next);
-      document.getElementById("themeToggleBtn").textContent = next === "dark" ? "☀️ 日間金融" : "🌙 暗夜專業";
+      const isDark = html.getAttribute("data-theme") !== "light";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("themeToggleBtn").textContent = isDark ? "🌙 夜間深色" : "☀️ 日間金融";
       renderChartPanel();
     };
 
     window.toggleColorScheme = function () {
       const html = document.documentElement;
-      const cur = html.getAttribute("data-color-scheme") || "tw";
-      const next = cur === "tw" ? "intl" : "tw";
-      html.setAttribute("data-color-scheme", next);
-      document.getElementById("colorSchemeBtn").textContent = next === "tw" ? "🇹🇼 紅漲綠跌" : "🇺🇸 綠漲紅跌";
+      const isIntl = html.getAttribute("data-color-scheme") === "intl";
+      html.setAttribute("data-color-scheme", isIntl ? "tw" : "intl");
+      document.getElementById("colorSchemeBtn").textContent = isIntl ? "🇹🇼 紅漲綠跌" : "🇺🇸 綠漲紅跌";
       renderAllUI();
     };
 
-    window.manualSaveProgress = function () {
-      try {
-        localStorage.setItem("ai_stock_saved_match_v2", JSON.stringify(gameState));
-        showToast("💾 已將當前對局進度儲存至本機！", "down");
-      } catch {
-        showToast("⚠️ 存檔失敗", "up");
+    window.toggleFullscreen = function () {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
       }
     };
 
@@ -5405,12 +5556,12 @@
       document.getElementById("tutorialModal").classList.remove("open");
     };
 
-    window.toggleFullscreen = function () {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen().catch(() => {});
+    window.manualSaveProgress = async function () {
+      localStorage.setItem("ai_stock_saved_match", JSON.stringify(gameState));
+      if (currentUser && cloudStatus === "online") {
+        await saveCloudAndLocalAccount(currentUser);
       }
+      showToast("💾 當前賽局與資產戰績已存檔！", "down");
     };
 
     window.mobileNavJump = function (targetId, btnEl) {
@@ -5420,77 +5571,56 @@
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     };
 
-    function showToast(msg, type = "") {
-      const stack = document.getElementById("toastStack");
-      const item = document.createElement("div");
-      item.className = `toast-item ${type}`;
-      item.textContent = msg;
-      stack.appendChild(item);
-      setTimeout(() => {
-        item.style.opacity = "0";
-        setTimeout(() => item.remove(), 220);
-      }, 3200);
-    }
-
-    function formatInt(n) {
-      return Math.round(Number(n) || 0).toLocaleString("en-US");
-    }
-
-    function formatPrice(n) {
-      return "$" + (Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    function setupInteractiveEvents() {
+    function bindCanvasHoverEvents() {
       const canvas = document.getElementById("priceChartCanvas");
-      const handleScrub = clientX => {
+      if (!canvas) return;
+      const handleMove = clientX => {
         const stock = getSelectedStock();
-        if (!stock) return;
-        const seriesLen = gameState.mode === "extreme"
-          ? (stock.candles?.length || 0)
-          : (stock.history?.length || 0);
-        if (seriesLen < 2) return;
-
+        const isExtreme = gameState.mode === "extreme";
+        const count = isExtreme && stock?.candles ? Math.min(36, stock.candles.length) : (stock?.history?.length || 0);
+        if (count < 2) return;
         const rect = canvas.getBoundingClientRect();
-        const relX = Math.max(0, Math.min(1, (clientX - rect.left - 56) / Math.max(1, rect.width - 72)));
-        chartHoverIndex = Math.round(relX * (seriesLen - 1));
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left - 14) / Math.max(1, rect.width - 70)));
+        chartHoverIndex = Math.round(ratio * (count - 1));
         renderChartPanel();
       };
-
-      canvas.addEventListener("mousemove", e => handleScrub(e.clientX));
-      canvas.addEventListener("mouseleave", () => {
-        chartHoverIndex = -1;
-        renderChartPanel();
-      });
+      canvas.addEventListener("mousemove", e => handleMove(e.clientX));
+      canvas.addEventListener("mouseleave", () => { chartHoverIndex = -1; renderChartPanel(); });
       canvas.addEventListener("touchmove", e => {
-        if (e.touches[0]) handleScrub(e.touches[0].clientX);
+        if (e.touches[0]) handleMove(e.touches[0].clientX);
       }, { passive: true });
-      canvas.addEventListener("touchend", () => {
-        chartHoverIndex = -1;
-        renderChartPanel();
-      });
-
+      canvas.addEventListener("touchend", () => { chartHoverIndex = -1; renderChartPanel(); });
       window.addEventListener("resize", () => renderChartPanel());
-
-      window.addEventListener("keydown", e => {
-        if (["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
-        if (gameState.isBankrupt) {
-          if (e.repeat) e.preventDefault();
-          return;
-        }
-        if (["1", "2", "3", "4"].includes(e.key) && gameState.mode !== "extreme") {
-          const idx = Number(e.key) - 1;
-          if (gameState.players[idx]) {
-            gameState.activePlayerIndex = idx;
-            renderAllUI();
-          }
-        }
-      });
     }
 
+    document.addEventListener("keydown", e => {
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+      if (gameState.isBankrupt) {
+        if (e.code === "Space" || e.key === "Enter") {
+          e.preventDefault();
+          performPartTimeWork();
+        }
+        return;
+      }
+      if (e.code === "Space" && !isSpeedLockedMode()) {
+        e.preventDefault();
+        setGameSpeed(gameState.speed === 0 ? 1 : 0);
+      } else if (["1", "2", "3", "4"].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        if (idx < gameState.players.length) {
+          gameState.activePlayerIndex = idx;
+          renderAllUI();
+        }
+      }
+    });
+
+    // Boot Application
     window.addEventListener("DOMContentLoaded", () => {
       loadRememberedCredentials();
       renderPlayerSetupCards();
       updateTimeCalculationBanner();
+      bindCanvasHoverEvents();
+
       initializeNewMatch({
         mode: "standard",
         winType: "time",
@@ -5500,7 +5630,7 @@
         participants: setupState.players.filter(p => p.active)
       });
       setGameSpeed(0);
-      setupInteractiveEvents();
+
       initFirebaseService();
     });
   </script>
