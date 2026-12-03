@@ -293,15 +293,80 @@
       background: var(--bg-hover);
     }
 
-    /* Main Layout Grid */
-    .main-grid {
-      max-width: 1520px;
-      margin: 0.65rem auto;
-      padding: 0 0.85rem;
-      display: grid;
-      grid-template-columns: 300px minmax(0, 1fr) 325px;
-      gap: 0.8rem;
-      align-items: start;
+    /* Mobile Always-Pinned Top News Popup (Hidden on Desktop) */
+    .mobile-pinned-news {
+      display: none;
+    }
+
+    /* Risk Level Badges */
+    .risk-badge-low {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 0.08rem 0.36rem;
+      border-radius: 5px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #10b981;
+      white-space: nowrap;
+    }
+
+    .risk-badge-mid {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 0.08rem 0.36rem;
+      border-radius: 5px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: var(--brand-hover);
+      white-space: nowrap;
+    }
+
+    .risk-badge-high {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 0.08rem 0.36rem;
+      border-radius: 5px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #f59e0b;
+      white-space: nowrap;
+    }
+
+    /* Ask AI Chat Styling */
+    .ai-chat-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-height: 330px;
+      overflow-y: auto;
+      padding: 0.25rem;
+    }
+
+    .ai-msg-bubble {
+      padding: 0.72rem 0.88rem;
+      border-radius: 13px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      max-width: 92%;
+    }
+
+    .ai-msg-bubble.user {
+      align-self: flex-end;
+      background: var(--brand-primary);
+      color: #ffffff;
+      font-weight: 700;
+      border-bottom-right-radius: 4px;
+    }
+
+    .ai-msg-bubble.bot {
+      align-self: flex-start;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-bottom-left-radius: 4px;
     }
 
     .card-panel {
@@ -1079,9 +1144,20 @@
       right: 0;
       background: var(--bg-surface);
       border-top: 1px solid var(--border-color);
-      grid-template-columns: repeat(4, 1fr);
-      padding: 0.35rem 0.5rem;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 0.35rem 0.35rem;
       z-index: 50;
+    }
+
+    .mob-nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.45rem 0.15rem;
+      border-radius: 8px;
+      white-space: nowrap;
     }
 
     .mob-nav-btn {
@@ -1107,6 +1183,36 @@
     }
 
     @media (max-width: 1024px) {
+      body {
+        padding-top: 52px;
+      }
+      .news-bar {
+        display: none;
+      }
+      .mobile-pinned-news {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 85;
+        background: linear-gradient(135deg, var(--bg-surface), var(--bg-subtle));
+        border-bottom: 1.5px solid var(--brand-primary);
+        padding: 0.48rem 0.75rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+        cursor: pointer;
+      }
+      .mobile-pinned-news.crisis-flash {
+        border-bottom-color: var(--up-color);
+        background: linear-gradient(135deg, var(--bg-surface), rgba(239, 68, 68, 0.18));
+      }
+      #recentNewsModal {
+        align-items: flex-start;
+        padding-top: 3.4rem;
+      }
       .topbar {
         position: relative;
       }
@@ -1171,6 +1277,17 @@
   <!-- Toast Container -->
   <div id="toastStack" class="toast-stack"></div>
 
+  <!-- Mobile Top-Pinned Floating News Popup (Mobile Only <= 1024px) -->
+  <div id="mobilePinnedNewsPopup" class="mobile-pinned-news" onclick="openRecentNewsModal()" title="點擊展開置頂股市新聞彈窗">
+    <div style="display:flex; align-items:center; gap:0.42rem; min-width:0; flex:1;">
+      <span id="mobNewsBadgeTag" class="cloud-badge warn" style="font-size:0.66rem; padding:0.12rem 0.42rem; flex-shrink:0;">📡 置頂快訊</span>
+      <span id="mobNewsTickerText" style="font-size:0.78rem; font-weight:800; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+        歡迎來到 AI 股市大富翁！點擊查看最新財經快訊
+      </span>
+    </div>
+    <span class="cloud-badge online" style="font-size:0.66rem; padding:0.12rem 0.42rem; flex-shrink:0;">📰 詳情</span>
+  </div>
+
   <!-- Top Navigation Header -->
   <header class="topbar">
     <div class="brand-group">
@@ -1201,6 +1318,7 @@
     <div class="toolbar-cluster">
       <button id="themeToggleBtn" class="tool-btn" onclick="toggleTheme()">☀️ 日間金融</button>
       <button id="colorSchemeBtn" class="tool-btn" onclick="toggleColorScheme()">🇹🇼 紅漲綠跌</button>
+      <button class="tool-btn primary" style="background:linear-gradient(135deg,#0ea5e9,#6366f1); border-color:transparent;" onclick="openAskAiModal()">🤖 問問 AI</button>
       <button class="tool-btn" onclick="openSetupModalWithMode('online')">🌐 線上匹配</button>
       <button class="tool-btn" onclick="manualSaveProgress()">💾 存檔</button>
       <button class="tool-btn" onclick="openTutorialModal()">📖 教學</button>
@@ -1236,6 +1354,8 @@
       <div class="filter-pills" id="stockFilterPills">
         <button class="filter-pill active" data-filter="all" onclick="setStockFilter('all', this)">全部企業</button>
         <button class="filter-pill" data-filter="held" onclick="setStockFilter('held', this)">目前持股</button>
+        <button class="filter-pill" data-filter="lowRisk" onclick="setStockFilter('lowRisk', this)">🛡️ 低風險</button>
+        <button class="filter-pill" data-filter="highRisk" onclick="setStockFilter('highRisk', this)">⚡ 高風險</button>
         <button class="filter-pill" data-filter="bull" onclick="setStockFilter('bull', this)">多頭強勢</button>
         <button class="filter-pill" data-filter="crisis" onclick="setStockFilter('crisis', this)">危機 / 新創</button>
       </div>
@@ -1434,9 +1554,10 @@
 
   <nav class="mobile-nav" id="mobileNavBar">
     <button class="mob-nav-btn active" onclick="mobileNavJump('colCenter', this)">🏆 戰情</button>
-    <button class="mob-nav-btn" onclick="mobileNavJump('colStocks', this)">📊 報價看板</button>
-    <button class="mob-nav-btn" onclick="mobileNavJump('priceChartCanvas', this)">📈 K線走勢</button>
-    <button class="mob-nav-btn" onclick="mobileNavJump('colTrade', this)">⚡ 下單庫存</button>
+    <button class="mob-nav-btn" onclick="mobileNavJump('colStocks', this)">📊 報價</button>
+    <button class="mob-nav-btn" onclick="mobileNavJump('priceChartCanvas', this)">📈 K線</button>
+    <button class="mob-nav-btn" onclick="mobileNavJump('colTrade', this)">⚡ 下單</button>
+    <button class="mob-nav-btn" style="color:var(--brand-hover);" onclick="openAskAiModal()">🤖 問AI</button>
   </nav>
 
   <!-- Mobile Quick Trade Popup Modal -->
@@ -1616,20 +1737,23 @@
 
           <!-- Extreme Mode Mandatory Currency & Rules Selector -->
           <div id="extremeRulesSummaryBox" style="display:none; margin-top:0.65rem; padding:0.85rem; border-radius:12px; background:var(--bg-surface); border:1.5px solid var(--warn-color);">
-            <div style="font-size:0.88rem; font-weight:900; color:#f59e0b; margin-bottom:0.4rem;">💀 極限挑戰專屬硬核與現實券商規則（請手動選擇市場與幣別）</div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.45rem; margin-bottom:0.45rem;">
+              <div style="font-size:0.88rem; font-weight:900; color:#f59e0b;">💀 極限挑戰專屬硬核與現實券商規則</div>
+              <button class="tool-btn primary" style="height:28px; padding:0 0.6rem; font-size:0.74rem;" onclick="openTutorialModal('extreme')">🎓 極限模式專屬互動教學</button>
+            </div>
             
             <div style="margin-bottom:0.65rem;">
               <div style="font-size:0.78rem; font-weight:800; color:var(--text-secondary); margin-bottom:0.3rem;">請選擇上市市場與計價幣別（必須自行選定方可開始）：</div>
               <div class="pill-row">
-                <button id="extremeCurrencyTwBtn" class="opt-pill" onclick="selectExtremeCurrency('tw')">🇹🇼 台股模式 (新台幣 NT$)</button>
-                <button id="extremeCurrencyUsBtn" class="opt-pill" onclick="selectExtremeCurrency('us')">🇺🇸 美股模式 (美元 US$)</button>
+                <button id="extremeCurrencyTwBtn" class="opt-pill" onclick="selectExtremeCurrency('tw')">🇹🇼 台股模式 (初始 NT$1,000,000)</button>
+                <button id="extremeCurrencyUsBtn" class="opt-pill" onclick="selectExtremeCurrency('us')">🇺🇸 美股模式 (初始 US$20,000)</button>
               </div>
             </div>
 
             <ul style="font-size:0.78rem; font-weight:700; color:var(--text-primary); padding-left:1.15rem; display:flex; flex-direction:column; gap:0.25rem;">
-              <li><strong>時間比例</strong>：極限模式時間比固定為 <strong>1 秒 = 1 分鐘</strong>。</li>
-              <li><strong>真實券商系統</strong>：擴編為 <strong>20 家上市企業</strong>，採 <strong>K 線圖</strong>、<strong>五檔委買委賣報價</strong>、<strong>整張/零股切換</strong>。</li>
-              <li><strong>破產與打工</strong>：總資產低於門檻即宣告破產，需透過<strong>打工按鈕（每點 +$100 / +$5）</strong>存回重返股市！</li>
+              <li><strong>初始資金與時間比例</strong>：台股初始 <strong>NT$1,000,000</strong>、美股初始 <strong>US$20,000</strong>；時間比固定為 <strong>1 秒 = 1 分鐘</strong>。</li>
+              <li><strong>真實券商系統</strong>：擴編為 <strong>25 家上市企業</strong>（涵蓋<strong>🛡️低風險防禦股</strong>、中風險權值股與<strong>⚡高風險飆股</strong>），採 <strong>K 線圖</strong>、<strong>五檔報價</strong>、<strong>整張/零股切換</strong>。</li>
+              <li><strong>破產與東山再起門檻</strong>：總資產跌破安全線即宣告破產，需透過打工按鈕存回最低門檻（台股 <strong>NT$500,000</strong>／美股 <strong>US$10,000</strong>）方可重返股市！</li>
             </ul>
           </div>
 
@@ -1789,97 +1913,175 @@
       <div class="modal-header" style="background:var(--up-soft);">
         <div>
           <div style="font-size:1.12rem; font-weight:900; color:#ef4444;">💸 宣告破產！資金低於安全線</div>
-          <div id="bankruptcySubtitleText" style="font-size:0.76rem; color:var(--text-secondary); font-weight:700; margin-top:0.15rem;">極限挑戰規則：須透過辛苦打工賺回至少本金才可重返股市！</div>
+          <div id="bankruptcySubtitleText" style="font-size:0.76rem; color:var(--text-secondary); font-weight:700; margin-top:0.15rem;">極限挑戰規則：須透過辛苦打工賺回最低重返門檻（台股 NT$500,000 / 美股 US$10,000）才可重返股市！</div>
         </div>
         <span id="bankruptCountBadge" class="cloud-badge danger">破產第 1 次</span>
       </div>
 
       <div class="modal-body">
         <div class="setup-section" style="text-align:center;">
-          <div style="font-size:0.78rem; font-weight:800; color:var(--text-muted);">目前打工累積現金 / 東山再起門檻</div>
+          <div style="font-size:0.78rem; font-weight:800; color:var(--text-muted);">目前打工累積現金 / 重返股市最低門檻</div>
           <div style="display:flex; align-items:baseline; justify-content:center; gap:0.4rem; margin-top:0.25rem;">
             <span id="bankruptCashDisplay" class="mono" style="font-size:1.85rem; font-weight:900; color:#f59e0b;">$0</span>
-            <span id="bankruptTargetDisplay" class="mono" style="font-size:1rem; font-weight:800; color:var(--text-muted);">/ $150,000</span>
+            <span id="bankruptTargetDisplay" class="mono" style="font-size:1rem; font-weight:800; color:var(--text-muted);">/ $500,000</span>
           </div>
           <div class="progress-track" style="height:12px; margin-top:0.6rem;">
             <div id="bankruptProgressFill" class="progress-fill" style="width:0%; background:linear-gradient(90deg, #ef4444, #f59e0b, #10b981);"></div>
           </div>
           <div id="bankruptRemainingText" style="font-size:0.78rem; font-weight:800; color:var(--text-secondary); margin-top:0.45rem;">
-            距離重返股市還差 $150,000
+            距離重返股市還差 $500,000
           </div>
         </div>
 
-        <div style="display:flex; flex-direction:column; gap:0.55rem;">
-          <button id="workClickBtn" class="work-hammer-btn" onclick="performPartTimeWork()">
-            🔨 辛苦打工搬磚（點擊一次 +$100 元）
-          </button>
-          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.76rem; font-weight:700; color:var(--text-muted); padding:0 0.2rem;">
-            <span id="workJobFlavorText">💼 目前工作：工地搬水泥（汗流浹背中...）</span>
-            <span id="workTotalClicksText" class="mono">本次已打工 0 次</span>
-          </div>
+        <div id="workJobFlavorText" style="font-size:0.82rem; font-weight:800; color:var(--text-secondary); text-align:center;">
+          💼 目前工作：🏗️ 工地搬水泥與鋼筋（汗流浹背中...）
+        </div>
+
+        <button id="workClickBtn" class="work-hammer-btn" onclick="performPartTimeWork()">
+          🔨 辛苦打工搬磚（點擊一次 +$2,500）
+        </button>
+
+        <div id="workTotalClicksText" style="font-size:0.76rem; font-weight:800; color:var(--text-muted); text-align:center;">
+          本次已打工 0 次
         </div>
 
         <button id="reviveFromBankruptcyBtn" class="primary-cta" disabled style="opacity:0.45; cursor:not-allowed;" onclick="reviveFromBankruptcy()">
           🔒 尚未存滿資金（繼續打工中）
         </button>
 
-        <button class="secondary-cta" style="font-size:0.78rem; color:var(--text-muted);" onclick="giveUpExtremeAfterBankruptcy()">
-          🏳️ 放棄極限挑戰並進行最終結算
+        <button class="secondary-cta" style="color:var(--up-color); border-color:rgba(239,68,68,0.45);" onclick="giveUpExtremeAfterBankruptcy()">
+          🏳️ 放棄極限挑戰並結算離場
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 2D. Recent 3 Stock Market News Modal -->
-  <div id="recentNewsModal" class="modal-backdrop" onclick="if(event.target===this) closeRecentNewsModal()">
-    <div class="modal-box" style="max-width:560px;">
+  <!-- 2D. Change Password Modal -->
+  <div id="changePwdModal" class="modal-backdrop" onclick="if(event.target===this) closeChangePasswordModal()">
+    <div class="modal-box" style="max-width:400px;">
       <div class="modal-header">
-        <div>
-          <div style="font-size:1.08rem; font-weight:900;">📰 近期股市快訊總覽（最新 3 條新聞）</div>
-          <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600; margin-top:0.12rem;">即時追蹤影響大盤與個股走勢的最新三則財經新聞（點擊個股標籤可切換看盤）</div>
-        </div>
-        <button class="tool-btn" onclick="closeRecentNewsModal()">✕ 關閉</button>
-      </div>
-      <div class="modal-body" id="recentNewsListContainer"></div>
-    </div>
-  </div>
-
-  <!-- 3. Change Password Modal -->
-  <div id="changePwdModal" class="modal-backdrop">
-    <div class="modal-box" style="max-width:420px;">
-      <div class="modal-header">
-        <span style="font-size:1.05rem; font-weight:900;">🔐 修改雲端會員密碼</span>
+        <span style="font-size:1.05rem; font-weight:900;">🔐 修改會員登入密碼</span>
         <button class="tool-btn" onclick="closeChangePasswordModal()">✕ 關閉</button>
       </div>
       <div class="modal-body">
         <div>
-          <label style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:0.25rem;">目前舊密碼</label>
-          <input id="oldPwdInput" type="password" class="text-input" placeholder="請輸入舊密碼..." />
+          <label style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:0.3rem;">目前舊密碼</label>
+          <input id="oldPwdInput" type="password" maxlength="32" placeholder="請輸入舊密碼..." class="text-input" />
         </div>
         <div>
-          <label style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:0.25rem;">設定新密碼（至少 4 字元）</label>
-          <input id="newPwdInput" type="password" class="text-input" placeholder="請輸入新密碼..." />
+          <label style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:0.3rem;">設定新密碼 (至少 4 字元)</label>
+          <input id="newPwdInput" type="password" maxlength="32" placeholder="請輸入新密碼..." class="text-input" onkeydown="if(event.key==='Enter') submitChangePassword()" />
         </div>
         <button class="primary-cta" onclick="submitChangePassword()">✅ 確認修改並同步雲端</button>
       </div>
     </div>
   </div>
 
-  <!-- 4. Tutorial Modal -->
-  <div id="tutorialModal" class="modal-backdrop">
-    <div class="modal-box" style="max-width:620px;">
+  <!-- 3. Recent 3 News History Modal -->
+  <div id="recentNewsModal" class="modal-backdrop" onclick="if(event.target===this) closeRecentNewsModal()">
+    <div class="modal-box" style="max-width:580px;">
       <div class="modal-header">
-        <span style="font-size:1.05rem; font-weight:900;">📖 AI 股市大富翁｜快速操作與致勝指南</span>
+        <div>
+          <div style="font-size:1.05rem; font-weight:900;">📰 AI 財經快訊中心（最近 3 條焦點新聞）</div>
+          <div style="font-size:0.74rem; color:var(--text-muted); font-weight:600; margin-top:0.12rem;">掌握企業財務危機預警與產業利多，點擊可快速跳轉看盤</div>
+        </div>
+        <button class="tool-btn" onclick="closeRecentNewsModal()">✕ 關閉</button>
+      </div>
+      <div class="modal-body">
+        <div id="recentNewsListContainer" style="display:flex; flex-direction:column; gap:0.6rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Tutorial Modal (Standard + Interactive Extreme Mode Guide) -->
+  <div id="tutorialModal" class="modal-backdrop" onclick="if(event.target===this) closeTutorialModal()">
+    <div class="modal-box" style="max-width:680px;">
+      <div class="modal-header">
+        <div>
+          <div style="font-size:1.05rem; font-weight:900;">📖 AI 股市大富翁｜新手教學與極限互動指南</div>
+          <div style="font-size:0.74rem; color:var(--text-muted); font-weight:600; margin-top:0.12rem;">切換分頁可體驗「💀 極限模式專屬互動式教學」，實際動手演練再進場！</div>
+        </div>
         <button class="tool-btn" onclick="closeTutorialModal()">✕ 關閉</button>
       </div>
       <div class="modal-body" style="font-size:0.84rem; line-height:1.6;">
-        <div class="setup-section">
-          <div style="font-weight:900; color:var(--brand-hover); margin-bottom:0.3rem;">⏱️ 1. 時間流速與輪替制規則</div>
-          <p>標準與困難模式基礎流速為 <strong>現實 1 秒 ＝ 遊戲 30 分鐘</strong>。極限挑戰時間比固定為 <strong>1 秒 = 1 分鐘</strong>。多人線上模式中，<strong>僅房主可以調整倍率</strong>。若標準模式為<strong>剛好 2 位真人遊玩</strong>，將自動啟用<strong>輪替制</strong>！</p>
+        <div class="side-tabs" style="margin-bottom:0;">
+          <button id="tutTabStandardBtn" class="side-tab active buy" style="background:var(--brand-primary);" onclick="switchTutorialTab('standard')">📘 標準／對戰模式教學</button>
+          <button id="tutTabExtremeBtn" class="side-tab" onclick="switchTutorialTab('extreme')">💀 極限模式專屬互動教學</button>
         </div>
-        <div class="setup-section">
-          <div style="font-weight:900; color:var(--brand-hover); margin-bottom:0.3rem;">💀 2. 極限挑戰（幣別與券商實戰）</div>
-          <p>極限模式啟動前必須手動選擇 <strong>台股模式 (NTD)</strong> 或 <strong>美股模式 (USD)</strong>。包含 20 家企業、K線圖、五檔報價、整張/零股、±10% 漲跌停與手續費/證交稅。若總資產跌破破產線即須透過點擊打工按鈕存回本金才能重返股市！</p>
+
+        <!-- Standard Tutorial Pane -->
+        <div id="tutStandardPane" style="display:flex; flex-direction:column; gap:0.75rem;">
+          <div class="setup-section">
+            <div style="font-weight:900; color:var(--brand-hover); margin-bottom:0.3rem;">⏱️ 1. 時間流速與基礎下單</div>
+            <p>標準與困難模式基礎流速為 <strong>現實 1 秒 ＝ 遊戲 30 分鐘</strong>。點擊左側企業看板即可切換看盤走勢，在右側下單台選擇買進或賣出（手續費 0.1%）。</p>
+          </div>
+          <div class="setup-section">
+            <div style="font-weight:900; color:var(--brand-hover); margin-bottom:0.3rem;">🛡️ 2. 低風險股 vs ⚡ 高風險股配置</div>
+            <p>報價看板新增 <strong>🛡️ 低風險股</strong>（如台灣五十ETF、高股息ETF、統一企業，波動極小適合穩健存股）與 <strong>⚡ 高風險股</strong>（如迷因量子飆股、太空採礦重工，單日波動劇烈可快速翻倍或腰斬）。</p>
+          </div>
+          <div class="setup-section">
+            <div style="font-weight:900; color:var(--brand-hover); margin-bottom:0.3rem;">🃏 3. 機會命運道具卡與 AI 顧問</div>
+            <p>標準／困難模式每 12 遊戲小時會自動補給道具卡（內線拉抬、放空狙擊、特別股息、主權護盤）。隨時點擊上方 <strong>🤖 問問 AI</strong> 即可讓 AI 幫您健檢持股與解讀新聞！</p>
+          </div>
+        </div>
+
+        <!-- Extreme Mode Interactive Tutorial Pane -->
+        <div id="tutExtremePane" style="display:none; flex-direction:column; gap:0.75rem;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; padding:0.55rem 0.75rem; border-radius:10px; background:var(--brand-soft); border:1px solid var(--brand-primary);">
+            <span id="extTutStepIndicator" style="font-weight:900; color:var(--brand-hover);">步驟 1 / 5：幣別選擇與 1sec:1min 時間流速</span>
+            <div style="display:flex; gap:0.3rem;">
+              <button class="opt-pill active" data-tutstep="1" onclick="setExtremeTutStep(1)">1</button>
+              <button class="opt-pill" data-tutstep="2" onclick="setExtremeTutStep(2)">2</button>
+              <button class="opt-pill" data-tutstep="3" onclick="setExtremeTutStep(3)">3</button>
+              <button class="opt-pill" data-tutstep="4" onclick="setExtremeTutStep(4)">4</button>
+              <button class="opt-pill" data-tutstep="5" onclick="setExtremeTutStep(5)">5</button>
+            </div>
+          </div>
+
+          <div id="extTutInteractiveStage" class="setup-section" style="border-color:var(--warn-color);"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <button id="extTutPrevBtn" class="secondary-cta" style="width:auto; padding:0.55rem 0.95rem;" onclick="changeExtremeTutStep(-1)">⬅️ 上一步</button>
+            <button id="extTutLaunchBtn" class="tool-btn primary" style="height:38px; padding:0 0.95rem;" onclick="launchExtremeFromTutorial()">💀 學會了！前往開啟極限模式</button>
+            <button id="extTutNextBtn" class="primary-cta" style="width:auto; padding:0.55rem 0.95rem;" onclick="changeExtremeTutStep(1)">下一步 ➡️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4B. Ask AI Advisor Modal (問問 AI) -->
+  <div id="askAiModal" class="modal-backdrop" onclick="if(event.target===this) closeAskAiModal()">
+    <div class="modal-box" style="max-width:600px;">
+      <div class="modal-header">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.45rem;">
+            <span style="font-size:1.08rem; font-weight:900;">🤖 問問 AI｜即時盤勢與操盤策略顧問</span>
+            <span class="cloud-badge online" style="font-size:0.68rem;">即時連線盤面數據</span>
+          </div>
+          <div style="font-size:0.74rem; color:var(--text-muted); font-weight:600; margin-top:0.12rem;">根據您目前的資金、持股庫存、高低風險配置與最新財務新聞提供專屬分析</div>
+        </div>
+        <button class="tool-btn" onclick="closeAskAiModal()">✕ 關閉</button>
+      </div>
+
+      <div class="modal-body" style="gap:0.7rem;">
+        <div>
+          <div style="font-size:0.74rem; font-weight:800; color:var(--text-muted); margin-bottom:0.35rem;">💡 點擊快速提問（自動帶入即時盤面數據）：</div>
+          <div class="pill-row" style="margin-top:0;">
+            <button class="opt-pill" onclick="askAiQuick('stock')">📊 分析目前選中個股</button>
+            <button class="opt-pill" onclick="askAiQuick('portfolio')">💼 健檢我的持股與風險</button>
+            <button class="opt-pill" onclick="askAiQuick('lowRisk')">🛡️ 推薦低風險防禦股</button>
+            <button class="opt-pill" onclick="askAiQuick('highRisk')">⚡ 尋找高風險飆股機會</button>
+            <button class="opt-pill" onclick="askAiQuick('news')">📰 解讀最新財務危機新聞</button>
+            <button class="opt-pill" onclick="askAiQuick('extreme')">💀 極限模式防破產攻略</button>
+          </div>
+        </div>
+
+        <div id="aiChatFeed" class="ai-chat-feed"></div>
+
+        <div style="display:flex; gap:0.45rem; align-items:center;">
+          <input id="askAiUserInput" type="text" maxlength="120" placeholder="輸入任何股市問題，例如：2330現在能買嗎？低風險跟高風險怎麼配？" class="text-input" onkeydown="if(event.key==='Enter') submitAskAiQuestion()" />
+          <button class="primary-cta" style="width:auto; white-space:nowrap; padding:0.58rem 0.95rem;" onclick="submitAskAiQuestion()">送出提問</button>
         </div>
       </div>
     </div>
@@ -2370,8 +2572,8 @@
         startBtn.disabled = false;
         startBtn.style.opacity = "1";
         startBtn.style.cursor = "pointer";
-        const labelCurr = setupState.extremeCurrency === "tw" ? "台股 (NT$200,000)" : "美股 (US$6,500)";
-        startBtn.textContent = `💀 領取 ${labelCurr} 白手起家基金，進入 20 家企業券商實戰！`;
+        const labelCurr = setupState.extremeCurrency === "tw" ? "台股 (NT$1,000,000)" : "美股 (US$20,000)";
+        startBtn.textContent = `💀 領取 ${labelCurr} 白手起家基金，進入 25 家企業券商實戰！`;
       }
     }
 
@@ -2497,488 +2699,43 @@
     window.closeSetupModal = function () { document.getElementById("setupModal").classList.remove("open"); };
 
     // =========================================================================
-    // 4. Online Multiplayer Rooms, Host-Only Multipliers & 2-Player Turn Rotation
-    // =========================================================================
-    const onlineState = {
-      roomCode: null,
-      isHost: false,
-      isPrivate: false,
-      roomPassword: "",
-      pollTimer: null,
-      heartbeatTimer: null,
-      processedEventIds: new Set(),
-      pendingJoinCode: null
-    };
-
-    function getPlayerStateFieldKey(username) { return `pstate_${username}`; }
-
-    function updateOnlineAccessUI() {
-      const canUse = Boolean(currentUser) && cloudStatus === "online";
-      const warn = document.getElementById("onlineAccessWarning");
-      const controls = document.getElementById("onlineRoomControlsBox");
-      if (!warn || !controls) return;
-      warn.style.display = canUse ? "none" : "block";
-      controls.style.opacity = canUse ? "1" : "0.45";
-      controls.style.pointerEvents = canUse ? "auto" : "none";
-    }
-
-    function generateRoomCode() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let code = "";
-      for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
-      return code;
-    }
-
-    function setUserActiveRoomRecord(code) {
-      if (!currentUser) return;
-      currentUser.activeRoomCode = code || "";
-      if (code) localStorage.setItem(`ai_stock_active_room_${currentUser.username}`, code);
-      else localStorage.removeItem(`ai_stock_active_room_${currentUser.username}`);
-      saveCloudAndLocalAccount(currentUser);
-    }
-
-    window.createOnlineRoom = async function () {
-      if (!currentUser || cloudStatus !== "online") {
-        showToast("⚠️ 請先登入會員並確認雲端已連線", "up");
-        return;
-      }
-      let roomPassword = "";
-      if (setupState.isPrivateRoom) {
-        roomPassword = (document.getElementById("createRoomPwdInput").value || "").trim();
-        if (roomPassword.length < 2) { showToast("⚠️ 請設定至少 2 個字元的私人房間密碼", "up"); return; }
-      }
-
-      const code = generateRoomCode();
-      const roomDoc = {
-        code,
-        host: currentUser.username,
-        hostClientId: clientSessionId,
-        status: "waiting",
-        isPrivate: Boolean(setupState.isPrivateRoom),
-        roomPassword,
-        kickedUsers: [],
-        winType: setupState.winType === "unlimited" ? "time" : setupState.winType,
-        realMinutes: setupState.realMinutes,
-        targetCash: setupState.targetCash,
-        startCapital: setupState.startCapital,
-        lastHeartbeat: Date.now(),
-        createdAt: Date.now(),
-        seats: [{ username: currentUser.username, clientId: clientSessionId, isAI: false, ready: true, lastSeen: Date.now() }]
-      };
-
-      const ok = await fsSetDoc(`${APP_DATA_ROOT}/rooms`, code, roomDoc);
-      if (!ok) { showToast("⚠️ 建立房間失敗，請稍後再試", "up"); return; }
-
-      onlineState.roomCode = code;
-      onlineState.isHost = true;
-      onlineState.isPrivate = roomDoc.isPrivate;
-      onlineState.roomPassword = roomPassword;
-      onlineState.processedEventIds.clear();
-      setUserActiveRoomRecord(code);
-      enterWaitingRoomUI(roomDoc);
-      startRoomHeartbeatAndPolling();
-      showToast(roomDoc.isPrivate ? `🔒 已建立私人房間【${code}】` : `🌐 已建立公開房間【${code}】`, "down");
-    };
-
-    window.closePrivateRoomPwdModal = function () {
-      onlineState.pendingJoinCode = null;
-      document.getElementById("privateRoomPwdModal").classList.remove("open");
-    };
-
-    window.submitPrivateRoomPassword = function () {
-      const code = onlineState.pendingJoinCode;
-      const pwd = (document.getElementById("enterPrivateRoomPwdInput").value || "").trim();
-      if (!code) return;
-      if (!pwd) { showToast("⚠️ 請輸入房間密碼", "up"); return; }
-      document.getElementById("privateRoomPwdModal").classList.remove("open");
-      joinOnlineRoomByCode(code, pwd);
-    };
-
-    window.joinOnlineRoomByCode = async function (overrideCode, providedPassword = null) {
-      if (!currentUser || cloudStatus !== "online") { showToast("⚠️ 請先登入會員並確認雲端已連線", "up"); return; }
-      const code = (overrideCode || document.getElementById("joinRoomCodeInput").value || "").trim().toUpperCase();
-      if (code.length !== 4) { showToast("⚠️ 請輸入正確的 4 碼英數字房號", "up"); return; }
-
-      const room = await fsGetDoc(`${APP_DATA_ROOT}/rooms`, code);
-      if (!room) { showToast("⚠️ 找不到此房間，可能已解散或房號錯誤", "up"); return; }
-      if (room.status === "finished") { showToast("⚠️ 該場線上對戰已經結束", "warn"); return; }
-
-      const kickedList = Array.isArray(room.kickedUsers) ? room.kickedUsers : [];
-      if (kickedList.includes(currentUser.username)) { showToast("🚫 您已被房主移出並限制加入此房間", "up"); return; }
-
-      const seats = Array.isArray(room.seats) ? room.seats : [];
-      const existingIdx = seats.findIndex(s => s.username === currentUser.username);
-
-      if (room.isPrivate && existingIdx < 0) {
-        if (providedPassword === null) {
-          onlineState.pendingJoinCode = code;
-          document.getElementById("privateRoomTargetLabel").textContent = `房間【${code}】為私人秘密房間，請輸入密碼：`;
-          document.getElementById("enterPrivateRoomPwdInput").value = "";
-          document.getElementById("privateRoomPwdModal").classList.add("open");
-          return;
-        }
-        if (providedPassword !== String(room.roomPassword || "")) { showToast("⚠️ 私人房間密碼錯誤", "up"); return; }
-      }
-
-      if (existingIdx >= 0) {
-        seats[existingIdx].clientId = clientSessionId;
-        seats[existingIdx].lastSeen = Date.now();
-      } else {
-        if (room.status !== "waiting") { showToast("⚠️ 該場對戰已經開局，無法中途加入", "up"); return; }
-        if (seats.length >= 4) { showToast("⚠️ 該房間已滿員（最多 4 人）", "up"); return; }
-        seats.push({ username: currentUser.username, clientId: clientSessionId, isAI: false, ready: true, lastSeen: Date.now() });
-      }
-
-      room.seats = seats;
-      await fsSetDoc(`${APP_DATA_ROOT}/rooms`, code, { seats }, ["seats"]);
-
-      onlineState.roomCode = code;
-      onlineState.isHost = room.host === currentUser.username;
-      onlineState.isPrivate = Boolean(room.isPrivate);
-      onlineState.roomPassword = room.roomPassword || "";
-      onlineState.processedEventIds.clear();
-      setUserActiveRoomRecord(code);
-
-      if (room.status === "playing" && room.matchSnapshot) {
-        resumeOnlineMatchFromSnapshot(room);
-      } else {
-        enterWaitingRoomUI(room);
-        startRoomHeartbeatAndPolling();
-        showToast(`✅ 成功加入房間【${code}】！`, "down");
-      }
-    };
-
-    window.kickPlayerFromRoom = async function (targetUsername) {
-      if (!onlineState.roomCode || !onlineState.isHost || !currentUser) return;
-      const room = await fsGetDoc(`${APP_DATA_ROOT}/rooms`, onlineState.roomCode);
-      if (!room || room.host !== currentUser.username) return;
-
-      const updatedSeats = (room.seats || []).filter(s => s.username !== targetUsername);
-      const updatedKicked = Array.from(new Set([...(room.kickedUsers || []), targetUsername]));
-      room.seats = updatedSeats;
-      room.kickedUsers = updatedKicked;
-
-      await fsSetDoc(`${APP_DATA_ROOT}/rooms`, onlineState.roomCode, { seats: updatedSeats, kickedUsers: updatedKicked }, ["seats", "kickedUsers"]);
-      renderWaitingRoomState(room);
-      showToast(`👢 已將【${targetUsername}】踢出房間`, "warn");
-    };
-
-    async function tryAutoRejoinOngoingMatch(code) {
-      const room = await fsGetDoc(`${APP_DATA_ROOT}/rooms`, code);
-      if (!room || room.status === "finished") { setUserActiveRoomRecord(""); return false; }
-      const seats = Array.isArray(room.seats) ? room.seats : [];
-      if (!seats.some(s => s.username === currentUser.username)) { setUserActiveRoomRecord(""); return false; }
-
-      onlineState.roomCode = code;
-      onlineState.isHost = room.host === currentUser.username;
-      onlineState.isPrivate = Boolean(room.isPrivate);
-      onlineState.roomPassword = room.roomPassword || "";
-
-      if (room.status === "playing" && room.matchSnapshot) {
-        resumeOnlineMatchFromSnapshot(room);
-        return true;
-      } else if (room.status === "waiting") {
-        openSetupModalWithMode("online");
-        enterWaitingRoomUI(room);
-        startRoomHeartbeatAndPolling();
-        return true;
-      }
-      return false;
-    }
-
-    function enterWaitingRoomUI(room) {
-      document.getElementById("onlineRoomControlsBox").style.display = "none";
-      document.getElementById("activeWaitingRoomBox").style.display = "block";
-      renderWaitingRoomState(room);
-    }
-
-    function renderWaitingRoomState(room) {
-      const badgeEl = document.getElementById("waitingRoomCodeBadge");
-      badgeEl.textContent = room.isPrivate ? `🔒 私人房：${room.code}｜密碼：${room.roomPassword}` : `🌐 公開房：${room.code}`;
-      document.getElementById("waitingRoomRuleTag").textContent = room.winType === "cash" ? `🏆 金額戰 $${formatInt(room.targetCash)}` : `⏱️ 時間賽 ${room.realMinutes}分鐘`;
-
-      const isMeHost = currentUser && room.host === currentUser.username;
-      onlineState.isHost = isMeHost;
-
-      const grid = document.getElementById("waitingRoomSeatsGrid");
-      grid.innerHTML = "";
-      const seats = Array.isArray(room.seats) ? room.seats : [];
-      for (let i = 0; i < 4; i++) {
-        const seat = seats[i];
-        const box = document.createElement("div");
-        box.style.cssText = "padding:0.55rem 0.65rem; border-radius:10px; border:1px solid var(--border-color); background:var(--bg-subtle); font-size:0.8rem; font-weight:800; display:flex; align-items:center; justify-content:space-between; gap:0.35rem;";
-        if (seat) {
-          const isHostSeat = seat.username === room.host;
-          const kickHtml = (isMeHost && !isHostSeat) ? `<button class="kick-btn" onclick="kickPlayerFromRoom('${seat.username}')">👢 踢出</button>` : `<span class="cloud-badge online" style="font-size:0.66rem;">${isHostSeat ? "👑 房主" : "✅ 就緒"}</span>`;
-          box.innerHTML = `<span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">● ${seat.username}</span>${kickHtml}`;
-        } else {
-          box.style.borderStyle = "dashed";
-          box.style.opacity = "0.6";
-          box.innerHTML = `<span>空位 #${i + 1}</span><span style="font-size:0.7rem;">等待加入...</span>`;
-        }
-        grid.appendChild(box);
-      }
-
-      document.getElementById("startOnlineMatchBtn").style.display = isMeHost ? "inline-flex" : "none";
-      document.getElementById("fillAiOnlineBtn").style.display = isMeHost ? "inline-flex" : "none";
-    }
-
-    async function pollOnlineRoomNow() {
-      if (!onlineState.roomCode || cloudStatus !== "online") return;
-      const room = await fsGetDoc(`${APP_DATA_ROOT}/rooms`, onlineState.roomCode);
-      if (!room) {
-        stopRoomHeartbeatAndPolling();
-        onlineState.roomCode = null;
-        setUserActiveRoomRecord("");
-        document.getElementById("activeWaitingRoomBox").style.display = "none";
-        document.getElementById("onlineRoomControlsBox").style.display = "block";
-        showToast("⚠️ 房間已解散", "warn");
-        return;
-      }
-
-      if (room.status === "waiting") {
-        renderWaitingRoomState(room);
-      } else if (room.status === "playing" && room.matchSnapshot) {
-        if (!gameState.isOnlineMatch || gameState.onlineRoomCode !== room.code) {
-          resumeOnlineMatchFromSnapshot(room);
-        } else {
-          mergeAllPlayerStatesFromRoom(room);
-          if (!onlineState.isHost) applyRemoteSnapshotToClient(room);
-          else renderAllUI();
-        }
-      }
-    }
-
-    function startRoomHeartbeatAndPolling() {
-      stopRoomHeartbeatAndPolling();
-      onlineState.heartbeatTimer = setInterval(async () => {
-        if (!onlineState.roomCode || !currentUser || cloudStatus !== "online") return;
-        if (onlineState.isHost) {
-          await fsSetDoc(`${APP_DATA_ROOT}/rooms`, onlineState.roomCode, { lastHeartbeat: Date.now() }, ["lastHeartbeat"]);
-        }
-      }, 4000);
-      onlineState.pollTimer = setInterval(pollOnlineRoomNow, 1800);
-    }
-
-    function stopRoomHeartbeatAndPolling() {
-      if (onlineState.heartbeatTimer) clearInterval(onlineState.heartbeatTimer);
-      if (onlineState.pollTimer) clearInterval(onlineState.pollTimer);
-      onlineState.heartbeatTimer = null;
-      onlineState.pollTimer = null;
-    }
-
-    window.leaveOnlineRoom = async function () {
-      const code = onlineState.roomCode;
-      stopRoomHeartbeatAndPolling();
-      onlineState.roomCode = null;
-      onlineState.isHost = false;
-      setUserActiveRoomRecord("");
-      document.getElementById("activeWaitingRoomBox").style.display = "none";
-      document.getElementById("onlineRoomControlsBox").style.display = "block";
-      if (code && currentUser && cloudStatus === "online") {
-        const room = await fsGetDoc(`${APP_DATA_ROOT}/rooms`, code);
-        if (room && room.status === "waiting") {
-          const remaining = (room.seats || []).filter(s => s.username !== currentUser.username);
-          if (remaining.length === 0) await fsDeleteDoc(`${APP_DATA_ROOT}/rooms`, code);
-          else {
-            const nextHost = room.host === currentUser.username ? remaining[0].username : room.host;
-            await fsSetDoc(`${APP_DATA_ROOT}/rooms`, code, { seats: remaining, host: nextHost, lastHeartbeat: Date.now() }, ["seats", "host", "lastHeartbeat"]);
-          }
-        }
-        refreshOnlineRoomsList();
-      }
-    };
-
-    window.copyRoomCode = function () {
-      if (!onlineState.roomCode) return;
-      const textToCopy = onlineState.isPrivate ? `房號：${onlineState.roomCode}｜密碼：${onlineState.roomPassword}` : onlineState.roomCode;
-      const tmp = document.createElement("textarea");
-      tmp.value = textToCopy;
-      document.body.appendChild(tmp);
-      tmp.select();
-      document.execCommand("copy");
-      document.body.removeChild(tmp);
-      showToast(`📋 已複製：${textToCopy}`, "down");
-    };
-
-    window.refreshOnlineRoomsList = async function () {
-      const listEl = document.getElementById("publicRoomsList");
-      if (!listEl || cloudStatus !== "online") return;
-      listEl.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted);">⏳ 正在搜尋公開房間...</div>`;
-      const docs = await fsListDocs(`${APP_DATA_ROOT}/rooms`);
-      const activePublicRooms = docs.filter(r => r.status === "waiting" && !r.isPrivate);
-
-      if (activePublicRooms.length === 0) {
-        listEl.innerHTML = `<div style="padding:0.7rem; border-radius:10px; border:1px dashed var(--border-color); font-size:0.78rem; color:var(--text-muted); text-align:center;">目前尚無公開等待室！</div>`;
-        return;
-      }
-      listEl.innerHTML = "";
-      activePublicRooms.forEach(r => {
-        const seatCount = Array.isArray(r.seats) ? r.seats.length : 1;
-        const row = document.createElement("div");
-        row.style.cssText = "display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; padding:0.6rem 0.75rem; border-radius:11px; border:1px solid var(--border-color); background:var(--bg-surface);";
-        row.innerHTML = `
-          <div>
-            <div style="font-size:0.84rem; font-weight:900;">房號 <span class="mono" style="color:var(--brand-hover);">${r.code}</span> • 房主：${r.host}</div>
-            <div style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">人數 ${seatCount}/4</div>
-          </div>
-          <button class="tool-btn primary" onclick="joinOnlineRoomByCode('${r.code}')">加入對戰</button>
-        `;
-        listEl.appendChild(row);
-      });
-    };
-
-    window.hostStartOnlineMatch = async function (fillAI) {
-      if (!onlineState.roomCode || !onlineState.isHost) return;
-      const room = await fsGetDoc(`${APP_DATA_ROOT}/rooms`, onlineState.roomCode);
-      if (!room) return;
-
-      const seats = Array.isArray(room.seats) ? [...room.seats] : [];
-      if (fillAI) {
-        const aiNames = ["巴菲特AI", "索羅斯AI", "女股神AI"];
-        let aiIdx = 0;
-        while (seats.length < 4) {
-          seats.push({ username: aiNames[aiIdx++] || `AI操盤手${seats.length}`, isAI: true, ready: true, lastSeen: Date.now() });
-        }
-      }
-
-      initializeNewMatch({
-        mode: "online",
-        winType: room.winType || "time",
-        realMinutes: Number(room.realMinutes || 1),
-        targetCash: Number(room.targetCash || 250000),
-        startCapital: Number(room.startCapital || 150000),
-        participants: seats.map(s => ({ name: s.username, isAI: Boolean(s.isAI), active: true })),
-        onlineRoomCode: room.code
-      });
-
-      const initPatch = { status: "playing", seats, lastHeartbeat: Date.now(), matchSnapshot: buildMatchSnapshot() };
-      const maskFields = ["status", "seats", "lastHeartbeat", "matchSnapshot"];
-      gameState.players.forEach(p => {
-        if (!p.isAI) {
-          const fKey = getPlayerStateFieldKey(p.name);
-          initPatch[fKey] = extractPlayerLiveState(p);
-          maskFields.push(fKey);
-        }
-      });
-
-      await fsSetDoc(`${APP_DATA_ROOT}/rooms`, room.code, initPatch, maskFields);
-      closeSetupModal();
-      showToast("🚀 多人線上對戰正式開盤！", "down");
-    };
-
-    function extractPlayerLiveState(player) {
-      return { cash: player.cash, holdings: player.holdings || {}, cards: player.cards || [], prevNetWorth: player.prevNetWorth || player.initialCapital, localDirtyAt: player.localDirtyAt || Date.now() };
-    }
-
-    function mergeAllPlayerStatesFromRoom(room) {
-      if (!gameState.players) return;
-      const myName = currentUser ? currentUser.username : "";
-      gameState.players.forEach(p => {
-        if (p.isAI) return;
-        const remotePState = room[getPlayerStateFieldKey(p.name)];
-        if (!remotePState) return;
-        if (p.name === myName && (p.localDirtyAt || 0) >= (remotePState.localDirtyAt || 0)) return;
-        p.cash = Number(remotePState.cash);
-        p.holdings = remotePState.holdings || {};
-        p.cards = remotePState.cards || [];
-        p.prevNetWorth = Number(remotePState.prevNetWorth || p.initialCapital);
-        p.localDirtyAt = Number(remotePState.localDirtyAt || 0);
-      });
-    }
-
-    function resumeOnlineMatchFromSnapshot(room) {
-      const snap = room.matchSnapshot;
-      if (!snap) return;
-      gameState = snap;
-      gameState.isOnlineMatch = true;
-      gameState.onlineRoomCode = room.code;
-      gameState.speed = 1;
-      mergeAllPlayerStatesFromRoom(room);
-      if (currentUser) {
-        const myIdx = gameState.players.findIndex(p => p.name === currentUser.username);
-        if (myIdx >= 0) gameState.activePlayerIndex = myIdx;
-      }
-      applyModeLayoutVisibility();
-      updateHeaderModeBadge();
-      setGameSpeed(1);
-      closeSetupModal();
-      startRoomHeartbeatAndPolling();
-      startSimulationLoop();
-      renderAllUI();
-    }
-
-    function applyRemoteSnapshotToClient(room) {
-      const snap = room.matchSnapshot;
-      if (!snap || !gameState.players) return;
-      gameState.elapsedHours = snap.elapsedHours;
-      gameState.stocks = snap.stocks;
-      gameState.latestNews = snap.latestNews;
-      gameState.isFinished = snap.isFinished;
-      mergeAllPlayerStatesFromRoom(room);
-      renderAllUI();
-      if (gameState.isFinished) handleMatchEnd();
-    }
-
-    async function syncMyPlayerStateToCloud(cardEventPayload = null) {
-      if (!gameState.isOnlineMatch || !gameState.onlineRoomCode || cloudStatus !== "online" || !currentUser) return;
-      const me = gameState.players.find(p => p.name === currentUser.username);
-      if (!me) return;
-      me.localDirtyAt = Date.now();
-      const fKey = getPlayerStateFieldKey(currentUser.username);
-      const patchObj = { [fKey]: extractPlayerLiveState(me) };
-      const mask = [fKey];
-      if (cardEventPayload) { patchObj.lastCardEvent = cardEventPayload; mask.push("lastCardEvent"); }
-      await fsSetDoc(`${APP_DATA_ROOT}/rooms`, gameState.onlineRoomCode, patchObj, mask);
-    }
-
-    async function syncHostMasterTickToCloud() {
-      if (!gameState.isOnlineMatch || !gameState.onlineRoomCode || cloudStatus !== "online" || !onlineState.isHost) return;
-      const room = await fsGetDoc(`${APP_DATA_ROOT}/rooms`, gameState.onlineRoomCode);
-      if (!room) return;
-      mergeAllPlayerStatesFromRoom(room);
-      renderAllUI();
-      const patchObj = { lastHeartbeat: Date.now(), matchSnapshot: buildMatchSnapshot() };
-      const mask = ["lastHeartbeat", "matchSnapshot"];
-      if (gameState.isFinished) { patchObj.status = "finished"; mask.push("status"); }
-      await fsSetDoc(`${APP_DATA_ROOT}/rooms`, gameState.onlineRoomCode, patchObj, mask);
-    }
-
-    function buildMatchSnapshot() { return JSON.parse(JSON.stringify(gameState)); }
-
-    // =========================================================================
-    // 5. Stock Market & Simulation Data
+    // 5. Stock Market & Simulation Data (Including Low-Risk & High-Risk Stocks)
     // =========================================================================
     const BASE_15_STOCKS = [
-      { code: "2330", name: "台積晶圓", sector: "晶圓代工", price: 680.0, vol: 0.018, bias: 0.0022 },
-      { code: "2317", name: "鴻海智造", sector: "AI伺服器", price: 185.0, vol: 0.022, bias: 0.0018 },
-      { code: "2454", name: "聯發晶片", sector: "IC設計", price: 1120.0, vol: 0.024, bias: 0.0020 },
-      { code: "2382", name: "廣達雲端", sector: "雲端運算", price: 275.0, vol: 0.025, bias: 0.0021 },
-      { code: "1519", name: "華城重電", sector: "綠能電網", price: 640.0, vol: 0.032, bias: 0.0024 },
-      { code: "2308", name: "台達電源", sector: "電動車能", price: 345.0, vol: 0.019, bias: 0.0015 },
-      { code: "2603", name: "長榮航運", sector: "全球海運", price: 192.0, vol: 0.036, bias: 0.0012 },
-      { code: "2881", name: "富邦金控", sector: "金融保險", price: 86.5, vol: 0.012, bias: 0.0010 },
-      { code: "2412", name: "中華電信", sector: "電信網路", price: 124.0, vol: 0.008, bias: 0.0007 },
-      { code: "6446", name: "藥華生技", sector: "生技醫療", price: 540.0, vol: 0.034, bias: 0.0019 },
-      { code: "4743", name: "合一生技", sector: "新藥研發", price: 138.0, vol: 0.038, bias: 0.0011 },
-      { code: "9003", name: "腦機介面", sector: "神經科技", price: 790.0, vol: 0.042, bias: 0.0026 },
-      { code: "8010", name: "光子晶片", sector: "矽光子學", price: 460.0, vol: 0.035, bias: 0.0023 },
-      { code: "8015", name: "智慧儲能", sector: "微電網", price: 295.0, vol: 0.029, bias: 0.017 },
-      { code: "9005", name: "基因編輯", sector: "精準醫療", price: 420.0, vol: 0.037, bias: 0.0021 }
+      { code: "0050", name: "台灣五十ETF", sector: "低波指數", price: 182.0, vol: 0.006, bias: 0.0010, riskLevel: "low" },
+      { code: "0056", name: "高股息ETF", sector: "穩健配息", price: 39.5, vol: 0.005, bias: 0.0009, riskLevel: "low" },
+      { code: "1216", name: "統一企業", sector: "民生食品", price: 82.0, vol: 0.007, bias: 0.0008, riskLevel: "low" },
+      { code: "2412", name: "中華電信", sector: "電信公用", price: 124.0, vol: 0.006, bias: 0.0007, riskLevel: "low" },
+      { code: "2881", name: "富邦金控", sector: "金融保險", price: 86.5, vol: 0.011, bias: 0.0011, riskLevel: "low" },
+      { code: "2330", name: "台積晶圓", sector: "晶圓代工", price: 680.0, vol: 0.018, bias: 0.0022, riskLevel: "mid" },
+      { code: "2317", name: "鴻海智造", sector: "AI伺服器", price: 185.0, vol: 0.022, bias: 0.0018, riskLevel: "mid" },
+      { code: "2454", name: "聯發晶片", sector: "IC設計", price: 1120.0, vol: 0.024, bias: 0.0020, riskLevel: "mid" },
+      { code: "2382", name: "廣達雲端", sector: "雲端運算", price: 275.0, vol: 0.025, bias: 0.0021, riskLevel: "mid" },
+      { code: "2308", name: "台達電源", sector: "電動車能", price: 345.0, vol: 0.019, bias: 0.0015, riskLevel: "mid" },
+      { code: "1519", name: "華城重電", sector: "綠能電網", price: 640.0, vol: 0.032, bias: 0.0024, riskLevel: "mid" },
+      { code: "2603", name: "長榮航運", sector: "全球海運", price: 192.0, vol: 0.036, bias: 0.0012, riskLevel: "mid" },
+      { code: "6446", name: "藥華生技", sector: "生技醫療", price: 540.0, vol: 0.034, bias: 0.0019, riskLevel: "mid" },
+      { code: "9003", name: "腦機介面", sector: "神經科技", price: 790.0, vol: 0.048, bias: 0.0026, riskLevel: "high" },
+      { code: "8010", name: "光子晶片", sector: "矽光子學", price: 460.0, vol: 0.045, bias: 0.0023, riskLevel: "high" },
+      { code: "9988", name: "迷因量子股", sector: "高波迷因", price: 148.0, vol: 0.068, bias: 0.0032, riskLevel: "high" },
+      { code: "9966", name: "太空採礦工", sector: "深空資源", price: 310.0, vol: 0.062, bias: 0.0029, riskLevel: "high" },
+      { code: "9955", name: "槓桿3倍科技", sector: "三倍槓桿", price: 95.0, vol: 0.074, bias: 0.0035, riskLevel: "high" }
     ];
 
     const EXTREME_EXTRA_5_STOCKS = [
-      { code: "3661", name: "世芯電子", sector: "ASIC設計", price: 2150.0, vol: 0.041, bias: 0.0025 },
-      { code: "6669", name: "緯穎科技", sector: "AI資料中心", price: 1780.0, vol: 0.036, bias: 0.0022 },
-      { code: "3017", name: "奇鋐散熱", sector: "液冷散熱", price: 585.0, vol: 0.033, bias: 0.0020 },
-      { code: "2609", name: "陽明海運", sector: "貨櫃航運", price: 72.4, vol: 0.037, bias: 0.0011 },
-      { code: "2882", name: "國泰金控", sector: "壽險金控", price: 64.8, vol: 0.013, bias: 0.0009 }
+      { code: "2912", name: "統一超商", sector: "連鎖零售", price: 278.0, vol: 0.007, bias: 0.0008, riskLevel: "low" },
+      { code: "2882", name: "國泰金控", sector: "壽險金控", price: 64.8, vol: 0.011, bias: 0.0009, riskLevel: "low" },
+      { code: "3661", name: "世芯電子", sector: "ASIC設計", price: 2150.0, vol: 0.041, bias: 0.0025, riskLevel: "mid" },
+      { code: "6669", name: "緯穎科技", sector: "AI資料中心", price: 1780.0, vol: 0.036, bias: 0.0022, riskLevel: "mid" },
+      { code: "3017", name: "奇鋐散熱", sector: "液冷散熱", price: 585.0, vol: 0.033, bias: 0.0020, riskLevel: "mid" },
+      { code: "9944", name: "暗物質生技", sector: "實驗新藥", price: 225.0, vol: 0.071, bias: 0.0031, riskLevel: "high" },
+      { code: "9933", name: "Web3元宇宙", sector: "加密算力", price: 66.0, vol: 0.078, bias: 0.0028, riskLevel: "high" }
     ];
 
     const UNICORN_IPO_POOL = [
-      { code: "9901", name: "量子算力", sector: "量子電腦", price: 520.0, vol: 0.045, bias: 0.0040 },
-      { code: "9902", name: "星鏈低軌", sector: "太空通訊", price: 380.0, vol: 0.040, bias: 0.0035 },
-      { code: "9903", name: "人形機器", sector: "具身智慧", price: 610.0, vol: 0.044, bias: 0.0038 }
+      { code: "9901", name: "量子算力", sector: "量子電腦", price: 520.0, vol: 0.055, bias: 0.0040, riskLevel: "high" },
+      { code: "9902", name: "星鏈低軌", sector: "太空通訊", price: 380.0, vol: 0.050, bias: 0.0035, riskLevel: "high" },
+      { code: "9903", name: "人形機器", sector: "具身智慧", price: 610.0, vol: 0.054, bias: 0.0038, riskLevel: "high" }
     ];
 
     const FATE_CARD_TEMPLATES = [
@@ -3045,8 +2802,21 @@
       const timeStr = formatClockString(gameState.elapsedHours);
       gameState.latestNews = title;
       if (!Array.isArray(gameState.newsHistory)) gameState.newsHistory = [];
-      gameState.newsHistory.unshift({ id: "news_" + Date.now(), timeStr, tag, title, summary, stockCode, impactType });
+      gameState.newsHistory.unshift({ id: "news_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), timeStr, tag, title, summary, stockCode, impactType });
       if (gameState.newsHistory.length > 15) gameState.newsHistory.length = 15;
+
+      // Mobile Top-Pinned News Flash Effect
+      const mobPopup = document.getElementById("mobilePinnedNewsPopup");
+      const mobTag = document.getElementById("mobNewsBadgeTag");
+      const mobText = document.getElementById("mobNewsTickerText");
+      if (mobText) mobText.textContent = title;
+      if (mobTag) {
+        mobTag.textContent = `📡 ${tag}`;
+        mobTag.className = `cloud-badge ${impactType === "bear" ? "danger" : (impactType === "bull" ? "online" : "warn")}`;
+      }
+      if (mobPopup) {
+        mobPopup.classList.toggle("crisis-flash", impactType === "bear");
+      }
     }
 
     window.openRecentNewsModal = function () {
@@ -3070,7 +2840,7 @@
               ${stockJumpHtml}
             </div>
             <div style="font-size:0.9rem; font-weight:900; color:var(--text-primary);">${item.title}</div>
-            <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.5;">${item.summary}</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary); line-height:1.55;">${item.summary}</div>
           `;
           container.appendChild(card);
         });
@@ -3134,7 +2904,7 @@
     function initializeNewMatch({ mode, winType, realMinutes, targetCash, startCapital, participants, onlineRoomCode = null }) {
       const isExtreme = mode === "extreme";
       const isUs = isExtreme && setupState.extremeCurrency === "us";
-      const actualStartCap = isExtreme ? (isUs ? 6500 : 200000) : startCapital;
+      const actualStartCap = isExtreme ? (isUs ? 20000 : 1000000) : startCapital;
       const actualWinType = isExtreme ? "unlimited" : winType;
       const totalGameHours = isExtreme ? 72 : getTotalGameHoursFromRealMinutes(realMinutes);
       const freshStocks = createFreshStocks(isExtreme);
@@ -3181,8 +2951,8 @@
         }))
       };
 
-      pushStockNewsItem({ tag: "盤前展望", title: "🌐 全球 AI 算力需求強勁，權值股法人持續卡位", summary: "外資報告顯示先進製程與 AI 伺服器動能延續。", stockCode: gameState.stocks[0].code, impactType: "bull" });
-      pushStockNewsItem({ tag: isExtreme ? "券商開盤" : "開盤快訊", title: isExtreme ? `💀 極限挑戰(${isUs ? "美股US$" : "台股NT$"})正式開盤！` : "🔔 AI 股市大富翁正式開盤！", summary: "祝各位投資大亨操作順利！", stockCode: gameState.stocks[0].code, impactType: "bull" });
+      pushStockNewsItem({ tag: "盤前展望", title: "🌐 全球 AI 算力與避險資金雙軌並進，低波ETF與高波飆股同步受矚目", summary: "法人機構指出，穩健型資金持續流入台灣五十ETF(0050)與高股息ETF(0056)，積極型游資則鎖定迷因量子股(9988)與太空採礦工(9966)。", stockCode: gameState.stocks[0].code, impactType: "bull" });
+      pushStockNewsItem({ tag: isExtreme ? "券商開盤" : "開盤快訊", title: isExtreme ? `💀 極限挑戰(${isUs ? "美股US$20,000" : "台股NT$1,000,000"})正式開盤！` : "🔔 AI 股市大富翁正式開盤！", summary: "祝各位投資大亨操作順利！隨時可點擊「問問 AI」獲取即時盤勢分析。", stockCode: gameState.stocks[0].code, impactType: "bull" });
 
       if (currentUser) {
         const myIdx = gameState.players.findIndex(p => p.name === currentUser.username);
@@ -3212,8 +2982,8 @@
       document.getElementById("orderTaxRow").style.display = isExtreme ? "flex" : "none";
 
       document.getElementById("taiexBrokerTitleText").textContent = isUs ? "納斯達克標竿指數 (US-NASDAQ)" : "加權大盤指數 (AI-TAIEX)";
-      document.getElementById("headerSubtitleText").textContent = isExtreme ? (isUs ? "20家美股企業 • K線圖 • 五檔報價 • 美元計價" : "20家台企 • K線圖 • 五檔報價 • 新台幣計價") : "15家上市企業 • 即時損益戰情 • 機會命運道具卡";
-      document.getElementById("stockBoardTitleText").textContent = isExtreme ? "📊 上市企業報價看板 (20家)" : "📊 上市企業報價看板 (15家)";
+      document.getElementById("headerSubtitleText").textContent = isExtreme ? (isUs ? "25家美股企業 • K線圖 • 五檔報價 • 美元計價" : "25家台企 • K線圖 • 五檔報價 • 新台幣計價") : "18家上市企業 • 低/高風險配置 • 問問AI顧問";
+      document.getElementById("stockBoardTitleText").textContent = `📊 上市企業報價看板 (${gameState.stocks.length}家)`;
       document.getElementById("tradeDeskTitleText").textContent = isExtreme ? "⚡ 現實券商下單委託台" : "⚡ 委託下單交易台";
 
       if (isExtreme) setExtremeTradeUnit(gameState.extremeTradeUnit || "lot", true);
@@ -3253,7 +3023,7 @@
           winType: "unlimited",
           realMinutes: 1,
           targetCash: 0,
-          startCapital: setupState.extremeCurrency === "us" ? 6500 : 200000,
+          startCapital: setupState.extremeCurrency === "us" ? 20000 : 1000000,
           participants: [soloPlayer]
         });
         closeSetupModal();
@@ -3415,10 +3185,43 @@
       target.price = nextP;
       target.history[target.history.length - 1] = target.price;
 
+      const bullStories = [
+        {
+          tag: "產業利多",
+          title: `🚀【營收報喜】${target.name}(${target.code}) 獲國際大廠 AI 急單挹注，單月營收創歷史新高！`,
+          summary: `${target.name}(${target.code}) 宣布旗下${target.sector}產線產能利用率突破 98%，外資券商同步調升目標價，市場買盤湧入。`
+        },
+        {
+          tag: "法人加碼",
+          title: `📈【法人掃貨】投信與主權基金連續買超 ${target.name}(${target.code})，看好季度毛利率攀升！`,
+          summary: `受惠於${target.sector}族群景氣回溫，${target.name} 獲三大法人大舉加碼，股價展現強勁多頭動能。`
+        }
+      ];
+
+      const bearStories = [
+        {
+          tag: "財務危機警報",
+          title: `⚠️【財務警報】${target.name}(${target.code}) 最近因為海外供應鏈斷鏈與短期債務違約問題而面臨了財務危機！`,
+          summary: `市場傳出 ${target.name}(${target.code}) 最近因為海外供應鏈斷鏈與短期債務展延卡關問題而面臨了財務危機，銀行團已召開緊急債權協商會議，投資人紛紛拋售避險。`
+        },
+        {
+          tag: "營運風暴",
+          title: `🚨【營運風暴】${target.name}(${target.code}) 最近因為核心技術專利訴訟與主力客戶抽單問題而面臨了財務危機！`,
+          summary: `據財經媒體報導，${target.name}(${target.code}) 最近因為核心專利遭國際大廠提告侵權及主力客戶抽單問題而面臨了財務危機，公司現金流吃緊、評等遭降。`
+        },
+        {
+          tag: "內控危機",
+          title: `📉【內控危機】${target.name}(${target.code}) 最近因為財報認列爭議與高層資金挪用疑雲問題而面臨了財務危機！`,
+          summary: `${target.name}(${target.code}) 晚間發布重訊，公司最近因為海外子公司財報認列爭議與資金調度異常問題而面臨了財務危機，主管機關已介入調查。`
+        }
+      ];
+
       if (isGood) {
-        pushStockNewsItem({ tag: "產業利多", title: `🚀【產業快訊】${target.name}(${target.code}) 獲急單挹注！`, summary: `${target.sector}族群買氣升溫。`, stockCode: target.code, impactType: "bull" });
+        const pick = bullStories[Math.floor(Math.random() * bullStories.length)];
+        pushStockNewsItem({ tag: pick.tag, title: pick.title, summary: pick.summary, stockCode: target.code, impactType: "bull" });
       } else {
-        pushStockNewsItem({ tag: "市場警戒", title: `📉【市場警戒】${target.name}(${target.code}) 傳出庫存調整！`, summary: `法人調節持股水位。`, stockCode: target.code, impactType: "bear" });
+        const pick = bearStories[Math.floor(Math.random() * bearStories.length)];
+        pushStockNewsItem({ tag: pick.tag, title: pick.title, summary: pick.summary, stockCode: target.code, impactType: "bear" });
       }
     }
 
@@ -3426,21 +3229,37 @@
       const activeStocks = gameState.stocks.filter(s => !s.delisted);
       const roll = Math.random();
       if (activeStocks.length > 8 && roll < 0.38) {
-        const victim = activeStocks[Math.floor(Math.random() * activeStocks.length)];
+        // Prefer mid/high risk stocks for delisting so low-risk stocks stay dependable
+        const delistCandidates = activeStocks.filter(s => s.riskLevel !== "low");
+        const pool = delistCandidates.length > 0 ? delistCandidates : activeStocks;
+        const victim = pool[Math.floor(Math.random() * pool.length)];
         victim.delisted = true;
         victim.price = 0;
         victim.trendLabel = "財務危機下市";
-        pushStockNewsItem({ tag: "重大下市", title: `💥【下市警報】${victim.name}(${victim.code}) 爆發財務危機下市！`, summary: `即日起終止掛牌交易。`, stockCode: victim.code, impactType: "bear" });
-        showToast(`💥 ${victim.name} 爆發危機下市！`, "up");
+        pushStockNewsItem({
+          tag: "重大財務危機下市",
+          title: `💥【下市警報】${victim.name}(${victim.code}) 最近因為嚴重財務掏空與債務違約問題而面臨了財務危機，宣布終止上市！`,
+          summary: `${victim.name}(${victim.code}) 最近因為長期虧損擴大、帳面現金枯竭及銀行抽銀根問題而面臨了財務危機，交易所宣布即日起終止掛牌交易，股票價值歸零。`,
+          stockCode: victim.code,
+          impactType: "bear"
+        });
+        showToast(`💥 ${victim.name} 因嚴重財務危機宣告下市！`, "up");
       } else if (activeStocks.length > 0 && roll < 0.78) {
         const target = activeStocks[Math.floor(Math.random() * activeStocks.length)];
-        target.price = Math.max(2, Number((target.price * 0.74).toFixed(2)));
+        const dropFactor = target.riskLevel === "low" ? 0.88 : 0.74;
+        target.price = Math.max(2, Number((target.price * dropFactor).toFixed(2)));
         target.dayRefPrice = target.price;
         target.limitUp = Number((target.dayRefPrice * 1.10).toFixed(2));
         target.limitDown = Math.max(2, Number((target.dayRefPrice * 0.90).toFixed(2)));
         target.history[target.history.length - 1] = target.price;
-        pushStockNewsItem({ tag: "黑天鵝利空", title: `⚡【黑天鵝閃崩】${target.name}(${target.code}) 爆發重大利空！`, summary: `停損賣壓傾巢而出。`, stockCode: target.code, impactType: "bear" });
-        showToast(`⚡ ${target.name} 遭遇黑天鵝閃崩！`, "up");
+        pushStockNewsItem({
+          tag: "財務危機閃崩",
+          title: `⚡【黑天鵝重擊】${target.name}(${target.code}) 最近因為流動性枯竭與原物料暴漲問題而面臨了財務危機！`,
+          summary: `${target.name}(${target.code}) 最近因為應收帳款無法收回與短期融資違約問題而面臨了財務危機，引發恐慌性停損賣壓傾巢而出。`,
+          stockCode: target.code,
+          impactType: "bear"
+        });
+        showToast(`⚡ ${target.name} 爆發財務危機閃崩！`, "up");
       } else if (gameState.unicornIndex < UNICORN_IPO_POOL.length) {
         const ipo = UNICORN_IPO_POOL[gameState.unicornIndex++];
         const ipoOpen = Number((ipo.price * 0.95).toFixed(2));
@@ -3935,6 +3754,606 @@
       renderAllUI();
     };
 
+    window.toggleFullscreen = function () {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    };
+
+    window.mobileNavJump = function (targetId, btnEl) {
+      document.querySelectorAll("#mobileNavBar .mob-nav-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const el = document.getElementById(targetId);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    // =========================================================================
+    // 5B. Online Multiplayer Room State & Sync Helpers
+    // =========================================================================
+    const onlineState = {
+      roomCode: null,
+      isHost: false,
+      pollTimer: null,
+      pendingPrivateCode: null
+    };
+
+    function updateOnlineAccessUI() {
+      const warnBox = document.getElementById("onlineAccessWarning");
+      const ctrlBox = document.getElementById("onlineRoomControlsBox");
+      if (!warnBox || !ctrlBox) return;
+      const canUseOnline = Boolean(currentUser && cloudStatus === "online");
+      warnBox.style.display = canUseOnline ? "none" : "block";
+      ctrlBox.style.display = (canUseOnline && !onlineState.roomCode) ? "block" : "none";
+    }
+
+    window.refreshOnlineRoomsList = async function () {
+      const listEl = document.getElementById("publicRoomsList");
+      if (!listEl) return;
+      if (cloudStatus !== "online") {
+        listEl.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); padding:0.5rem;">⚠️ 雲端尚未連線</div>`;
+        return;
+      }
+      listEl.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); padding:0.4rem;">⏳ 載入公開房間列表中...</div>`;
+      const docs = await fsListDocs(`${APP_DATA_ROOT}/rooms`);
+      const now = Date.now();
+      const openRooms = docs.filter(r => r.status === "waiting" && !r.isPrivate && (now - (r.updatedAt || 0)) < 180000);
+      if (openRooms.length === 0) {
+        listEl.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); padding:0.65rem; border:1px dashed var(--border-color); border-radius:10px; text-align:center;">目前尚無公開等待房間，點擊上方「建立新線上房間」當房主吧！</div>`;
+        return;
+      }
+      listEl.innerHTML = "";
+      openRooms.forEach(r => {
+        const seats = Array.isArray(r.seats) ? r.seats : [];
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:0.5rem; padding:0.55rem 0.75rem; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border-color);";
+        row.innerHTML = `
+          <div>
+            <div style="font-size:0.84rem; font-weight:900;">房號 <span class="mono" style="color:var(--brand-hover);">${r.code}</span> • 房主 ${r.hostName}</div>
+            <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">人數 ${seats.length}/4 • 初始 $${formatInt(r.startCapital || 150000)}</div>
+          </div>
+          <button class="tool-btn primary" style="height:30px; font-size:0.75rem;" onclick="joinOnlineRoomByCode('${r.code}')">🚪 加入</button>
+        `;
+        listEl.appendChild(row);
+      });
+    };
+
+    window.createOnlineRoom = async function () {
+      if (!currentUser || cloudStatus !== "online") {
+        showToast("⚠️ 請先登入雲端會員帳號並確認網路已連線！", "up");
+        return;
+      }
+      const code = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const pwd = setupState.isPrivateRoom ? (document.getElementById("createRoomPwdInput").value || "").trim() : "";
+      if (setupState.isPrivateRoom && pwd.length < 2) {
+        showToast("⚠️ 私人秘密房間請設定 2 ~ 12 字元密碼", "up");
+        return;
+      }
+      const roomDoc = {
+        code,
+        hostName: currentUser.username,
+        status: "waiting",
+        isPrivate: Boolean(setupState.isPrivateRoom),
+        roomPassword: pwd,
+        mode: setupState.mode === "hard" ? "hard" : "standard",
+        winType: setupState.winType,
+        realMinutes: setupState.realMinutes,
+        targetCash: setupState.targetCash,
+        startCapital: setupState.startCapital,
+        seats: [{ name: currentUser.username, isAI: false, sessionId: clientSessionId }],
+        updatedAt: Date.now()
+      };
+      await fsSetDoc(`${APP_DATA_ROOT}/rooms`, code, roomDoc);
+      onlineState.roomCode = code;
+      onlineState.isHost = true;
+      renderWaitingRoomUI(roomDoc);
+      startOnlineRoomPolling();
+      showToast(`🌐 已建立線上房間【${code}】！`, "down");
+    };
+
+    window.joinOnlineRoomByCode = async function (overrideCode = null) {
+      if (!currentUser || cloudStatus !== "online") {
+        showToast("⚠️ 請先登入雲端會員帳號！", "up");
+        return;
+      }
+      const code = (overrideCode || document.getElementById("joinRoomCodeInput").value || "").trim().toUpperCase();
+      if (code.length !== 4) {
+        showToast("⚠️ 請輸入 4 碼英文數字房號", "up");
+        return;
+      }
+      const room = await fsGetDoc(`${APP_DATA_ROOT}/rooms`, code);
+      if (!room) {
+        showToast("⚠️ 找不到此房號或房間已關閉", "up");
+        return;
+      }
+      if (room.isPrivate && room.roomPassword) {
+        onlineState.pendingPrivateCode = code;
+        document.getElementById("privateRoomTargetLabel").textContent = `房間【${code}】為私人秘密房間，請輸入房主設定的密碼：`;
+        document.getElementById("enterPrivateRoomPwdInput").value = "";
+        document.getElementById("privateRoomPwdModal").classList.add("open");
+        return;
+      }
+      await completeJoinOnlineRoom(room);
+    };
+
+    window.closePrivateRoomPwdModal = function () {
+      document.getElementById("privateRoomPwdModal").classList.remove("open");
+    };
+
+    window.submitPrivateRoomPassword = async function () {
+      const code = onlineState.pendingPrivateCode;
+      if (!code) return;
+      const room = await fsGetDoc(`${APP_DATA_ROOT}/rooms`, code);
+      if (!room) {
+        closePrivateRoomPwdModal();
+        showToast("⚠️ 房間已不存在", "up");
+        return;
+      }
+      const entered = (document.getElementById("enterPrivateRoomPwdInput").value || "").trim();
+      if (entered !== room.roomPassword) {
+        showToast("⚠️ 房間密碼錯誤！", "up");
+        return;
+      }
+      closePrivateRoomPwdModal();
+      await completeJoinOnlineRoom(room);
+    };
+
+    async function completeJoinOnlineRoom(room) {
+      const seats = Array.isArray(room.seats) ? [...room.seats] : [];
+      if (!seats.some(s => s.name === currentUser.username)) {
+        if (seats.length >= 4) {
+          showToast("⚠️ 此房間已滿員 (4/4)", "up");
+          return;
+        }
+        seats.push({ name: currentUser.username, isAI: false, sessionId: clientSessionId });
+        room.seats = seats;
+        room.updatedAt = Date.now();
+        await fsSetDoc(`${APP_DATA_ROOT}/rooms`, room.code, { seats, updatedAt: room.updatedAt }, ["seats", "updatedAt"]);
+      }
+      onlineState.roomCode = room.code;
+      onlineState.isHost = room.hostName === currentUser.username;
+      renderWaitingRoomUI(room);
+      startOnlineRoomPolling();
+      showToast(`✅ 成功加入線上房間【${room.code}】！`, "down");
+    }
+
+    function renderWaitingRoomUI(room) {
+      document.getElementById("onlineRoomControlsBox").style.display = "none";
+      document.getElementById("activeWaitingRoomBox").style.display = "block";
+      document.getElementById("waitingRoomCodeBadge").textContent = `房號：${room.code}`;
+      document.getElementById("waitingRoomRuleTag").textContent = `初始 $${formatInt(room.startCapital || 150000)} • ${room.realMinutes || 1}分鐘`;
+      const grid = document.getElementById("waitingRoomSeatsGrid");
+      grid.innerHTML = "";
+      const seats = Array.isArray(room.seats) ? room.seats : [];
+      for (let i = 0; i < 4; i++) {
+        const s = seats[i];
+        const card = document.createElement("div");
+        card.style.cssText = "padding:0.55rem; border-radius:10px; border:1px solid var(--border-color); background:var(--bg-subtle); font-size:0.8rem; font-weight:800;";
+        card.textContent = s ? `${s.isAI ? "🤖" : "👤"} ${s.name}${s.name === room.hostName ? " (房主)" : ""}` : `席位 #${i + 1}：空位等待中...`;
+        grid.appendChild(card);
+      }
+      document.getElementById("startOnlineMatchBtn").style.display = onlineState.isHost ? "inline-block" : "none";
+      document.getElementById("fillAiOnlineBtn").style.display = onlineState.isHost ? "inline-block" : "none";
+      document.getElementById("waitingStatusHint").textContent = onlineState.isHost
+        ? "👑 您是房主，可隨時點擊下方按鈕開始線上對戰！"
+        : "⏳ 等待房主啟動線上對戰中...";
+    }
+
+    function startOnlineRoomPolling() {
+      if (onlineState.pollTimer) clearInterval(onlineState.pollTimer);
+      onlineState.pollTimer = setInterval(async () => {
+        if (!onlineState.roomCode) return;
+        const room = await fsGetDoc(`${APP_DATA_ROOT}/rooms`, onlineState.roomCode);
+        if (!room) {
+          leaveOnlineRoom();
+          return;
+        }
+        if (room.status === "waiting") {
+          renderWaitingRoomUI(room);
+        } else if (room.status === "playing" && !gameState.isOnlineMatch) {
+          closeSetupModal();
+          initializeNewMatch({
+            mode: "online",
+            winType: room.winType || "time",
+            realMinutes: room.realMinutes || 1,
+            targetCash: room.targetCash || 250000,
+            startCapital: room.startCapital || 150000,
+            participants: room.seats || [],
+            onlineRoomCode: room.code
+          });
+        } else if (room.status === "playing" && gameState.isOnlineMatch && !onlineState.isHost && room.masterState) {
+          gameState.elapsedHours = room.masterState.elapsedHours ?? gameState.elapsedHours;
+          gameState.latestNews = room.masterState.latestNews ?? gameState.latestNews;
+          if (Array.isArray(room.masterState.stocks)) gameState.stocks = room.masterState.stocks;
+          renderAllUI();
+        }
+      }, 1500);
+    }
+
+    window.copyRoomCode = function () {
+      if (!onlineState.roomCode) return;
+      const ta = document.createElement("textarea");
+      ta.value = `快來加入我的 AI 股市大富翁線上房間！房號：【${onlineState.roomCode}】`;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast("📋 已複製房間邀請資訊至剪貼簿！", "down");
+    };
+
+    window.hostStartOnlineMatch = async function (fillAI = false) {
+      if (!onlineState.roomCode || !onlineState.isHost) return;
+      const room = await fsGetDoc(`${APP_DATA_ROOT}/rooms`, onlineState.roomCode);
+      if (!room) return;
+      const seats = Array.isArray(room.seats) ? [...room.seats] : [];
+      const aiNames = ["巴菲特AI", "索羅斯AI", "女股神AI"];
+      let aiIdx = 0;
+      if (fillAI) {
+        while (seats.length < 4 && aiIdx < aiNames.length) {
+          seats.push({ name: aiNames[aiIdx++], isAI: true });
+        }
+      }
+      room.seats = seats;
+      room.status = "playing";
+      room.updatedAt = Date.now();
+      await fsSetDoc(`${APP_DATA_ROOT}/rooms`, room.code, room);
+      closeSetupModal();
+      initializeNewMatch({
+        mode: "online",
+        winType: room.winType || "time",
+        realMinutes: room.realMinutes || 1,
+        targetCash: room.targetCash || 250000,
+        startCapital: room.startCapital || 150000,
+        participants: seats,
+        onlineRoomCode: room.code
+      });
+    };
+
+    window.leaveOnlineRoom = function () {
+      if (onlineState.pollTimer) clearInterval(onlineState.pollTimer);
+      onlineState.roomCode = null;
+      onlineState.isHost = false;
+      const waitBox = document.getElementById("activeWaitingRoomBox");
+      if (waitBox) waitBox.style.display = "none";
+      updateOnlineAccessUI();
+    };
+
+    async function tryAutoRejoinOngoingMatch() {
+      return false;
+    }
+
+    async function syncMyPlayerStateToCloud() {
+      if (!gameState.isOnlineMatch || !onlineState.roomCode) return;
+      await fsSetDoc(`${APP_DATA_ROOT}/rooms`, onlineState.roomCode, { updatedAt: Date.now() }, ["updatedAt"]);
+    }
+
+    async function syncHostMasterTickToCloud() {
+      if (!gameState.isOnlineMatch || !onlineState.roomCode || !onlineState.isHost) return;
+      const masterState = {
+        elapsedHours: gameState.elapsedHours,
+        latestNews: gameState.latestNews,
+        stocks: gameState.stocks
+      };
+      await fsSetDoc(`${APP_DATA_ROOT}/rooms`, onlineState.roomCode, { masterState, updatedAt: Date.now() }, ["masterState", "updatedAt"]);
+    }
+
+    // =========================================================================
+    // 6. Core Portfolio, Order Calculation & Trading Execution
+    // =========================================================================
+    function getSelectedStock() {
+      if (!gameState.stocks || gameState.stocks.length === 0) return null;
+      return gameState.stocks.find(s => s.code === gameState.selectedStockCode) || gameState.stocks[0];
+    }
+
+    function getActivePlayer() {
+      if (!gameState.players || gameState.players.length === 0) return null;
+      return gameState.players[gameState.activePlayerIndex] || gameState.players[0];
+    }
+
+    function calcPlayerStockValue(player) {
+      if (!player || !player.holdings) return 0;
+      let total = 0;
+      for (const [code, pos] of Object.entries(player.holdings)) {
+        if (!pos || pos.shares <= 0) continue;
+        const st = gameState.stocks.find(s => s.code === code);
+        if (st && !st.delisted) {
+          total += pos.shares * st.price;
+        }
+      }
+      return total;
+    }
+
+    function calcPlayerNetWorth(player) {
+      if (!player) return 0;
+      return (Number(player.cash) || 0) + calcPlayerStockValue(player);
+    }
+
+    function getOrderShareMultiplier() {
+      return (gameState.mode === "extreme" && gameState.extremeTradeUnit === "lot") ? 1000 : 1;
+    }
+
+    function getFeeRate() {
+      return gameState.mode === "extreme" ? 0.001425 : 0.001;
+    }
+
+    function getSellTaxRate() {
+      return gameState.mode === "extreme" ? 0.003 : 0;
+    }
+
+    window.setStockFilter = function (filter, btnEl) {
+      gameState.stockFilter = filter;
+      document.querySelectorAll("#stockFilterPills .filter-pill").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderStockList();
+    };
+
+    window.selectStock = function (code, openMobileIfNarrow = false) {
+      gameState.selectedStockCode = code;
+      chartHoverIndex = -1;
+      renderAllUI();
+      if (openMobileIfNarrow && window.innerWidth <= 1024) {
+        openMobileTradeModal();
+      }
+    };
+
+    window.setOrderSide = function (side) {
+      gameState.orderSide = side;
+      const buyBtn = document.getElementById("tabBuyBtn");
+      const sellBtn = document.getElementById("tabSellBtn");
+      const execBtn = document.getElementById("executeOrderBtn");
+      if (side === "buy") {
+        buyBtn?.classList.add("active", "buy");
+        sellBtn?.classList.remove("active", "sell");
+        execBtn?.classList.remove("sell-mode");
+      } else {
+        sellBtn?.classList.add("active", "sell");
+        buyBtn?.classList.remove("active", "buy");
+        execBtn?.classList.add("sell-mode");
+      }
+      updateOrderSummary();
+    };
+
+    window.adjustOrderQty = function (delta) {
+      const inp = document.getElementById("orderQtyInput");
+      inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + delta);
+      updateOrderSummary();
+    };
+
+    window.setOrderQtyAdd = function (add) {
+      const inp = document.getElementById("orderQtyInput");
+      inp.value = Math.max(1, (parseInt(inp.value, 10) || 0) + add);
+      updateOrderSummary();
+    };
+
+    window.setOrderQtyRatio = function (ratio) {
+      const player = getActivePlayer();
+      const stock = getSelectedStock();
+      if (!player || !stock || stock.delisted) return;
+      const mult = getOrderShareMultiplier();
+      const feeRate = getFeeRate();
+      const maxUnits = gameState.orderSide === "buy"
+        ? Math.floor((player.cash / (stock.price * (1 + feeRate))) / mult)
+        : Math.floor((player.holdings[stock.code]?.shares || 0) / mult);
+      document.getElementById("orderQtyInput").value = Math.max(1, Math.floor(maxUnits * ratio));
+      updateOrderSummary();
+    };
+
+    function updateOrderSummary() {
+      const player = getActivePlayer();
+      const stock = getSelectedStock();
+      if (!player || !stock) return;
+      const isExtreme = gameState.mode === "extreme";
+      const mult = getOrderShareMultiplier();
+      const feeRate = getFeeRate();
+      const taxRate = getSellTaxRate();
+      const unitWord = (isExtreme && gameState.extremeTradeUnit === "lot") ? "張" : "股";
+
+      document.getElementById("tradeTargetCodeBadge").textContent = `${stock.code} ${stock.name}`;
+
+      const heldShares = (player.holdings[stock.code]?.shares) || 0;
+      const maxUnits = stock.delisted ? 0 : (
+        gameState.orderSide === "buy"
+          ? Math.floor((player.cash / (stock.price * (1 + feeRate))) / mult)
+          : Math.floor(heldShares / mult)
+      );
+      document.getElementById("maxOrderHint").textContent = `${gameState.orderSide === "buy" ? "最多可買" : "最多可賣"}: ${formatInt(maxUnits)} ${unitWord}`;
+
+      const inputUnits = Math.max(1, parseInt(document.getElementById("orderQtyInput").value, 10) || 1);
+      const totalShares = inputUnits * mult;
+      const rawAmount = totalShares * stock.price;
+      const fee = rawAmount * feeRate;
+      const tax = gameState.orderSide === "sell" ? rawAmount * taxRate : 0;
+
+      document.getElementById("orderUnitPrice").textContent = stock.delisted ? "已下市" : formatPrice(stock.price);
+      document.getElementById("orderSharesEquivText").textContent = `${formatInt(totalShares)} 股`;
+      document.getElementById("orderFeeLabelText").textContent = `手續費 (${(feeRate * 100).toFixed(feeRate === 0.001 ? 1 : 4)}%)`;
+      document.getElementById("orderFeeText").textContent = formatPrice(fee);
+      document.getElementById("orderTaxText").textContent = formatPrice(tax);
+      document.getElementById("orderTotalLabel").textContent = gameState.orderSide === "buy" ? "預估扣款總額" : "預估入帳金額";
+      document.getElementById("orderTotalAmount").textContent = formatPrice(gameState.orderSide === "buy" ? rawAmount + fee : Math.max(0, rawAmount - fee - tax));
+
+      const execBtn = document.getElementById("executeOrderBtn");
+      if (execBtn) {
+        execBtn.disabled = Boolean(stock.delisted);
+        execBtn.style.opacity = stock.delisted ? "0.45" : "1";
+        execBtn.textContent = stock.delisted
+          ? "⛔ 該企業已下市停止交易"
+          : `${gameState.orderSide === "buy" ? "確認買進" : "確認賣出"} ${stock.name} (${formatInt(totalShares)} 股)`;
+      }
+    }
+
+    window.executeTradeOrder = function (overrideUnits = null) {
+      if (gameState.isFinished) {
+        showToast("🏁 本局賽局已經結束！", "warn");
+        return false;
+      }
+      if (gameState.isBankrupt) {
+        showToast("💸 您目前處於破產狀態，請先打工存滿本金！", "up");
+        return false;
+      }
+
+      const player = getActivePlayer();
+      const stock = getSelectedStock();
+      if (!player || !stock) return false;
+
+      if (gameState.isOnlineMatch && currentUser && player.name !== currentUser.username) {
+        showToast(`⚠️ 線上模式僅能操作您自己的帳戶（${currentUser.username}）！`, "up");
+        return false;
+      }
+
+      if (stock.delisted) {
+        showToast(`⛔ ${stock.name} 已下市，無法進行委託交易！`, "up");
+        return false;
+      }
+
+      const mult = getOrderShareMultiplier();
+      const feeRate = getFeeRate();
+      const taxRate = getSellTaxRate();
+      const units = overrideUnits !== null
+        ? Math.max(1, parseInt(overrideUnits, 10) || 1)
+        : Math.max(1, parseInt(document.getElementById("orderQtyInput").value, 10) || 1);
+      const totalShares = units * mult;
+      const rawAmount = totalShares * stock.price;
+      const fee = rawAmount * feeRate;
+
+      if (gameState.orderSide === "buy") {
+        const totalCost = rawAmount + fee;
+        if (player.cash < totalCost) {
+          showToast(`⚠️ 可用交割現金不足！需要 ${formatPrice(totalCost)}`, "up");
+          return false;
+        }
+        player.cash -= totalCost;
+        const prevPos = player.holdings[stock.code] || { shares: 0, avgCost: 0 };
+        const newShares = prevPos.shares + totalShares;
+        const newAvgCost = ((prevPos.shares * prevPos.avgCost) + totalCost) / newShares;
+        player.holdings[stock.code] = { shares: newShares, avgCost: newAvgCost };
+
+        showToast(`✅ ${player.name} 買進 ${stock.name} ${formatInt(totalShares)} 股（成交均價 ${formatPrice(stock.price)}）`, "up");
+      } else {
+        const prevPos = player.holdings[stock.code];
+        if (!prevPos || prevPos.shares < totalShares) {
+          showToast(`⚠️ 可賣出庫存不足！目前僅持有 ${formatInt(prevPos?.shares || 0)} 股`, "up");
+          return false;
+        }
+        const tax = rawAmount * taxRate;
+        const netProceeds = Math.max(0, rawAmount - fee - tax);
+        player.cash += netProceeds;
+        prevPos.shares -= totalShares;
+        if (prevPos.shares <= 0) {
+          delete player.holdings[stock.code];
+        }
+        showToast(`💰 ${player.name} 賣出 ${stock.name} ${formatInt(totalShares)} 股，入帳 ${formatPrice(netProceeds)}`, "down");
+      }
+
+      const curNw = calcPlayerNetWorth(player);
+      if (curNw > (gameState.peakNetWorth || 0)) gameState.peakNetWorth = curNw;
+
+      checkVictoryCondition();
+      renderAllUI();
+      if (gameState.isOnlineMatch) syncMyPlayerStateToCloud();
+      return true;
+    };
+
+    window.liquidateAllHoldings = function () {
+      const player = getActivePlayer();
+      if (!player || gameState.isFinished || gameState.isBankrupt) return;
+      if (gameState.isOnlineMatch && currentUser && player.name !== currentUser.username) {
+        showToast("⚠️ 線上模式僅能操作您自己的帳戶！", "up");
+        return;
+      }
+
+      const feeRate = getFeeRate();
+      const taxRate = getSellTaxRate();
+      let soldCount = 0;
+      let totalReceived = 0;
+
+      for (const [code, pos] of Object.entries(player.holdings || {})) {
+        if (!pos || pos.shares <= 0) continue;
+        const st = gameState.stocks.find(s => s.code === code);
+        if (st && !st.delisted) {
+          const raw = pos.shares * st.price;
+          const net = Math.max(0, raw * (1 - feeRate - taxRate));
+          player.cash += net;
+          totalReceived += net;
+          soldCount++;
+        }
+        delete player.holdings[code];
+      }
+
+      if (soldCount === 0) {
+        showToast("💼 目前沒有可清倉的上市持股", "warn");
+        return;
+      }
+      showToast(`🧹 已一鍵清倉 ${soldCount} 檔持股，入帳 ${formatPrice(totalReceived)}`, "down");
+      renderAllUI();
+      if (gameState.isOnlineMatch) syncMyPlayerStateToCloud();
+    };
+
+    function runAIBotTurn(bot) {
+      if (!bot || !bot.isAI) return;
+      const activeStocks = gameState.stocks.filter(s => !s.delisted);
+      if (activeStocks.length === 0) return;
+
+      // 1. Check profit-taking or stop-loss on existing holdings
+      for (const [code, pos] of Object.entries(bot.holdings || {})) {
+        if (!pos || pos.shares <= 0) continue;
+        const st = gameState.stocks.find(s => s.code === code);
+        if (!st || st.delisted) {
+          delete bot.holdings[code];
+          continue;
+        }
+        const gainPct = (st.price - pos.avgCost) / Math.max(0.01, pos.avgCost);
+        if ((gainPct >= 0.11 && Math.random() < 0.45) || (gainPct <= -0.09 && Math.random() < 0.40)) {
+          const sellShares = Math.max(1, Math.ceil(pos.shares * 0.5));
+          bot.cash += sellShares * st.price * 0.999;
+          pos.shares -= sellShares;
+          if (pos.shares <= 0) delete bot.holdings[code];
+        }
+      }
+
+      // 2. Occasionally buy an uptrending stock
+      if (Math.random() < 0.35 && bot.cash > 2000) {
+        const candidates = activeStocks.filter(s => s.price >= (s.prevPrice || s.price));
+        const pool = candidates.length > 0 ? candidates : activeStocks;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        const budget = bot.cash * (0.15 + Math.random() * 0.22);
+        const shares = Math.floor(budget / (pick.price * 1.001));
+        if (shares >= 1) {
+          const cost = shares * pick.price * 1.001;
+          bot.cash -= cost;
+          const prev = bot.holdings[pick.code] || { shares: 0, avgCost: 0 };
+          const nextShares = prev.shares + shares;
+          bot.holdings[pick.code] = {
+            shares: nextShares,
+            avgCost: ((prev.shares * prev.avgCost) + cost) / nextShares
+          };
+        }
+      }
+    }
+
+    window.settleExtremeChallengeNow = function () {
+      if (gameState.mode !== "extreme" || gameState.isFinished) return;
+      const p = gameState.players[0];
+      const curNw = calcPlayerNetWorth(p);
+      const bestNw = Math.max(curNw, gameState.peakNetWorth || 0);
+      gameState.isFinished = true;
+      if (simInterval) clearInterval(simInterval);
+      closeMobileTradeModal();
+      handleMatchEnd(`🏁 極限挑戰主動結算離場！最終淨值 ${formatPrice(curNw)}（本局最高紀錄 ${formatPrice(bestNw)}）`);
+    };
+
+    window.giveUpExtremeAfterBankruptcy = function () {
+      gameState.isBankrupt = false;
+      gameState.isFinished = true;
+      document.getElementById("bankruptcyWorkModal").classList.remove("open");
+      if (simInterval) clearInterval(simInterval);
+      handleMatchEnd(`🏳️ 放棄極限挑戰並結算！生涯最高資產紀錄已登錄`);
+    };
+
+    // =========================================================================
+    // 7. Mobile Quick Trade Modal Controls
+    // =========================================================================
     window.openMobileTradeModal = function () {
       const stock = getSelectedStock();
       if (!stock) return;
@@ -3947,70 +4366,15 @@
       document.getElementById("mobileQuickTradeModal").classList.add("open");
     };
 
-    window.closeMobileTradeModal = function () { document.getElementById("mobileQuickTradeModal").classList.remove("open"); };
-    window.jumpToChartFromMobileModal = function () { closeMobileTradeModal(); document.getElementById("priceChartCanvas")?.scrollIntoView({ behavior: "smooth", block: "center" }); };
-
-    window.setMobileOrderSide = function (side, silent = false) {
-      gameState.orderSide = side;
-      setOrderSide(side);
-      if (!silent) updateMobileTradeModal();
+    window.closeMobileTradeModal = function () {
+      document.getElementById("mobileQuickTradeModal").classList.remove("open");
     };
 
-    window.setMobileExtremeUnit = function (unit, silent = false) {
-      setExtremeTradeUnit(unit, true);
-      if (!silent) updateMobileTradeModal();
+    window.jumpToChartFromMobileModal = function () {
+      closeMobileTradeModal();
+      document.getElementById("priceChartCanvas")?.scrollIntoView({ behavior: "smooth", block: "center" });
     };
 
-    window.adjustMobileQty = function (delta) {
-      const inp = document.getElementById("mobOrderQtyInput");
-      inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + delta);
-      updateMobileTradeModal();
-    };
-
-    window.setMobileQtyAdd = function (add) {
-      const inp = document.getElementById("mobOrderQtyInput");
-    async function handleMatchEnd(reasonText) {
-      const sorted = [...gameState.players].sort((a, b) => calcPlayerNetWorth(b) - calcPlayerNetWorth(a));
-      document.getElementById("victorySubtitle").textContent = reasonText || "賽局結算完成！";
-
-      if (currentUser) {
-        const me = gameState.players.find(p => p.name === currentUser.username);
-        if (me) {
-          const myNw = gameState.mode === "extreme"
-            ? Math.max(calcPlayerNetWorth(me), gameState.peakNetWorth || 0)
-            : calcPlayerNetWorth(me);
-          currentUser.gamesPlayed = (currentUser.gamesPlayed || 0) + 1;
-          if (sorted[0]?.name === currentUser.username && gameState.mode !== "extreme") {
-            currentUser.wins = (currentUser.wins || 0) + 1;
-          }
-          if (myNw > (currentUser.highestNetWorth || 0)) {
-            currentUser.highestNetWorth = Math.round(myNw);
-          }
-          currentUser.updatedAt = Date.now();
-          await saveCloudAndLocalAccount(currentUser);
-        }
-      }
-
-      const list = document.getElementById("victoryRankingList");
-      list.innerHTML = "";
-      sorted.forEach((p, rank) => {
-        const nw = calcPlayerNetWorth(p);
-        const pnl = nw - p.initialCapital;
-        const pct = p.initialCapital > 0 ? (pnl / p.initialCapital) * 100 : 0;
-        const sign = pnl >= 0 ? "+" : "";
-        const item = document.createElement("div");
-        item.style.cssText = `padding:0.75rem 0.9rem; border-radius:12px; border:1.5px solid ${rank === 0 ? "#f59e0b" : "var(--border-color)"}; background:var(--bg-subtle); display:flex; justify-content:space-between; align-items:center; gap:0.5rem;`;
-        item.innerHTML = `
-          <div>
-            <div style="font-size:0.92rem; font-weight:900;">${["🥇", "🥈", "🥉", "4️⃣"][rank]} ${p.name} ${p.isAI ? "🤖" : "👤"}</div>
-            <div class="mono" style="font-size:0.74rem; font-weight:800; color:${pnl >= 0 ? "var(--up-color)" : "var(--down-color)"};">報酬率 ${sign}${pct.toFixed(2)}% (${sign}${formatPrice(pnl)})</div>
-          </div>
-          <div class="mono" style="font-size:1.05rem; font-weight:900;">${formatPrice(nw)}</div>
-        `;
-        list.appendChild(item);
-      });
-      document.getElementById("victoryModal").classList.add("open");
-    }
     window.setMobileOrderSide = function (side, silent = false) {
       gameState.orderSide = side;
       setOrderSide(side);
@@ -4035,6 +4399,32 @@
       document.getElementById("mobUnitOddBtn")?.classList.toggle("active", unit === "odd");
       if (!silent) updateMobileTradeModal();
     };
+
+    window.adjustMobileQty = function (delta) {
+      const inp = document.getElementById("mobOrderQtyInput");
+      inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + delta);
+      updateMobileTradeModal();
+    };
+
+    window.setMobileQtyAdd = function (add) {
+      const inp = document.getElementById("mobOrderQtyInput");
+      inp.value = Math.max(1, (parseInt(inp.value, 10) || 0) + add);
+      updateMobileTradeModal();
+    };
+
+    window.setMobileQtyRatio = function (ratio) {
+      const player = getActivePlayer();
+      const stock = getSelectedStock();
+      if (!player || !stock || stock.delisted) return;
+      const mult = getOrderShareMultiplier();
+      const feeRate = getFeeRate();
+      const maxUnits = gameState.orderSide === "buy"
+        ? Math.floor((player.cash / (stock.price * (1 + feeRate))) / mult)
+        : Math.floor((player.holdings[stock.code]?.shares || 0) / mult);
+      document.getElementById("mobOrderQtyInput").value = Math.max(1, Math.floor(maxUnits * ratio));
+      updateMobileTradeModal();
+    };
+
     function updateMobileTradeModal() {
       const player = getActivePlayer();
       const stock = getSelectedStock();
@@ -4087,75 +4477,150 @@
         ? "⛔ 該企業已下市停止交易"
         : `${gameState.orderSide === "buy" ? "確認買進" : "確認賣出"} ${stock.name} (${formatInt(totalShares)} 股)`;
     }
-      updateOrderSummary();
+
+    window.executeMobileTradeOrder = function () {
+      const units = Math.max(1, parseInt(document.getElementById("mobOrderQtyInput").value, 10) || 1);
+      const ok = executeTradeOrder(units);
+      if (ok) updateMobileTradeModal();
     };
 
-    window.adjustOrderQty = function (delta) {
-      const inp = document.getElementById("orderQtyInput");
-      inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + delta);
+    // =========================================================================
+    // 8. Master UI Render & Interactive Chart Pointer Binding
+    // =========================================================================
+    function renderAllUI() {
+      const clockStr = formatClockString(gameState.elapsedHours);
+      const clockEl = document.getElementById("gameClockText");
+      if (clockEl) clockEl.textContent = clockStr;
+
+      const newsEl = document.getElementById("newsTickerText");
+      if (newsEl && gameState.latestNews) newsEl.textContent = gameState.latestNews;
+
+      const newsTimeEl = document.getElementById("newsTimestamp");
+      if (newsTimeEl) {
+        const latestItem = (gameState.newsHistory || [])[0];
+        newsTimeEl.textContent = latestItem ? latestItem.timeStr : clockStr;
+      }
+
+      // Match progress bar
+      const goalLabelEl = document.getElementById("matchGoalLabel");
+      const goalRemEl = document.getElementById("matchGoalRemaining");
+      const progressFillEl = document.getElementById("matchProgressFill");
+
+      if (gameState.mode === "extreme") {
+        const totalMins = Math.round(gameState.elapsedHours * 60);
+        const h = Math.floor(totalMins / 60);
+        const m = totalMins % 60;
+        if (goalLabelEl) goalLabelEl.textContent = "💀 極限挑戰無上限生存模式（1sec:1min）";
+        if (goalRemEl) goalRemEl.textContent = `已操盤 ${h} 小時 ${String(m).padStart(2, "0")} 分｜本局最高 ${formatPrice(gameState.peakNetWorth || 0)}`;
+        if (progressFillEl) progressFillEl.style.width = `${Math.min(100, (gameState.elapsedHours / 24) * 100)}%`;
+      } else if (gameState.winType === "cash") {
+        const p = getActivePlayer();
+        const nw = calcPlayerNetWorth(p);
+        const pct = Math.min(100, Math.max(0, (nw / Math.max(1, gameState.targetCash)) * 100));
+        if (goalLabelEl) goalLabelEl.textContent = `🏆 目標資產金額戰（冠軍門檻 ${formatPrice(gameState.targetCash)}）`;
+        if (goalRemEl) goalRemEl.textContent = `目前達成 ${pct.toFixed(1)}% (${formatPrice(nw)} / ${formatPrice(gameState.targetCash)})`;
+        if (progressFillEl) progressFillEl.style.width = `${pct}%`;
+      } else {
+        const totalH = Math.max(0.5, gameState.totalGameHours || 30);
+        const remH = Math.max(0, totalH - gameState.elapsedHours);
+        const remHoursInt = Math.floor(remH);
+        const remMinsInt = Math.round((remH - remHoursInt) * 60);
+        const remRealSec = Math.ceil((remH / 0.5) / Math.max(0.5, gameState.speed || 1));
+        const pct = Math.min(100, (gameState.elapsedHours / totalH) * 100);
+        if (goalLabelEl) goalLabelEl.textContent = "⏱️ 限時賽局進度（1秒 = 30分）";
+        if (goalRemEl) goalRemEl.textContent = `剩餘 ${remHoursInt} 小時 ${String(remMinsInt).padStart(2, "0")} 分 (現實 ${formatDurationSeconds(remRealSec)})`;
+        if (progressFillEl) progressFillEl.style.width = `${pct}%`;
+      }
+
+      if (gameState.mode === "extreme") {
+        renderTaiexIndexStrip();
+        renderFiveLevelOrderBook();
+      } else {
+        renderPlayerTabs();
+        renderFateCards();
+      }
+
+      renderNetWorthPanel();
+      renderStockList();
+      renderChartPanel();
       updateOrderSummary();
-    };
+      renderHoldingsList();
 
-    window.setOrderQtyAdd = function (add) {
-      const inp = document.getElementById("orderQtyInput");
-      inp.value = Math.max(1, (parseInt(inp.value, 10) || 0) + add);
-      updateOrderSummary();
-    };
-
-    window.setOrderQtyRatio = function (ratio) {
-      const player = getActivePlayer();
-      const stock = getSelectedStock();
-      if (!player || !stock || stock.delisted) return;
-      const mult = getOrderShareMultiplier();
-      const feeRate = getFeeRate();
-      let maxUnits = gameState.orderSide === "buy" ? Math.floor((player.cash / (stock.price * (1 + feeRate))) / mult) : Math.floor((player.holdings[stock.code]?.shares || 0) / mult);
-      document.getElementById("orderQtyInput").value = Math.max(1, Math.floor(maxUnits * ratio));
-      updateOrderSummary();
-    };
-
-    function updateOrderSummary() {
-      const player = getActivePlayer();
-      const stock = getSelectedStock();
-      if (!player || !stock) return;
-      const isExtreme = gameState.mode === "extreme";
-      const mult = getOrderShareMultiplier();
-      const feeRate = getFeeRate();
-      const taxRate = getSellTaxRate();
-      const unitWord = (isExtreme && gameState.extremeTradeUnit === "lot") ? "張" : "股";
-
-      document.getElementById("tradeTargetCodeBadge").textContent = `${stock.code} ${stock.name}`;
-
-      const heldShares = (player.holdings[stock.code]?.shares) || 0;
-      const maxUnits = stock.delisted ? 0 : (
-        gameState.orderSide === "buy"
-          ? Math.floor((player.cash / (stock.price * (1 + feeRate))) / mult)
-          : Math.floor(heldShares / mult)
-      );
-      document.getElementById("maxOrderHint").textContent = `${gameState.orderSide === "buy" ? "最多可買" : "最多可賣"}: ${formatInt(maxUnits)} ${unitWord}`;
-
-      const inputUnits = Math.max(1, parseInt(document.getElementById("orderQtyInput").value, 10) || 1);
-      const totalShares = inputUnits * mult;
-      const rawAmount = totalShares * stock.price;
-      const fee = rawAmount * feeRate;
-      const tax = gameState.orderSide === "sell" ? rawAmount * taxRate : 0;
-
-      document.getElementById("orderUnitPrice").textContent = stock.delisted ? "已下市" : formatPrice(stock.price);
-      document.getElementById("orderSharesEquivText").textContent = `${formatInt(totalShares)} 股`;
-      document.getElementById("orderFeeLabelText").textContent = `手續費 (${(feeRate * 100).toFixed(feeRate === 0.001 ? 1 : 4)}%)`;
-      document.getElementById("orderFeeText").textContent = formatPrice(fee);
-      document.getElementById("orderTaxText").textContent = formatPrice(tax);
-      document.getElementById("orderTotalLabel").textContent = gameState.orderSide === "buy" ? "預估扣款總額" : "預估入帳金額";
-      document.getElementById("orderTotalAmount").textContent = formatPrice(gameState.orderSide === "buy" ? rawAmount + fee : Math.max(0, rawAmount - fee - tax));
-
-      const execBtn = document.getElementById("executeOrderBtn");
-      if (execBtn) {
-        execBtn.disabled = Boolean(stock.delisted);
-        execBtn.style.opacity = stock.delisted ? "0.45" : "1";
-        execBtn.textContent = stock.delisted
-          ? "⛔ 該企業已下市停止交易"
-          : `${gameState.orderSide === "buy" ? "確認買進" : "確認賣出"} ${stock.name} (${formatInt(totalShares)} 股)`;
+      if (document.getElementById("mobileQuickTradeModal")?.classList.contains("open")) {
+        updateMobileTradeModal();
       }
     }
+
+    function bindChartInteractions() {
+      const canvas = document.getElementById("priceChartCanvas");
+      if (!canvas) return;
+
+      const updateHoverFromClientX = (clientX) => {
+        const stock = getSelectedStock();
+        if (!stock) return;
+        const rect = canvas.getBoundingClientRect();
+        const relX = clientX - rect.left;
+        const isExtreme = gameState.mode === "extreme";
+
+        if (isExtreme) {
+          const candles = stock.candles || [];
+          if (candles.length === 0) return;
+          const padLeft = 58;
+          const padRight = 14;
+          const plotW = Math.max(60, rect.width - padLeft - padRight);
+          const ratio = (relX - padLeft) / plotW;
+          if (ratio < 0 || ratio > 1) {
+            chartHoverIndex = -1;
+          } else {
+            chartHoverIndex = Math.min(candles.length - 1, Math.max(0, Math.floor(ratio * candles.length)));
+          }
+        } else {
+          const hist = stock.history || [];
+          if (hist.length === 0) return;
+          const padLeft = 52;
+          const padRight = 16;
+          const plotW = Math.max(40, rect.width - padLeft - padRight);
+          const ratio = (relX - padLeft) / plotW;
+          if (ratio < 0 || ratio > 1) {
+            chartHoverIndex = -1;
+          } else {
+            chartHoverIndex = Math.min(hist.length - 1, Math.max(0, Math.round(ratio * (hist.length - 1))));
+          }
+        }
+        renderChartPanel();
+      };
+
+      canvas.addEventListener("mousemove", (e) => {
+        updateHoverFromClientX(e.clientX);
+      });
+
+      canvas.addEventListener("mouseleave", () => {
+        chartHoverIndex = -1;
+        renderChartPanel();
+      });
+
+      canvas.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches.length > 0) {
+          updateHoverFromClientX(e.touches[0].clientX);
+        }
+      }, { passive: true });
+
+      canvas.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches.length > 0) {
+          updateHoverFromClientX(e.touches[0].clientX);
+        }
+      }, { passive: true });
+
+      canvas.addEventListener("touchend", () => {
+        chartHoverIndex = -1;
+        renderChartPanel();
+      });
+
+      window.addEventListener("resize", () => {
+        renderChartPanel();
+      });
+    }
+
     function renderTaiexIndexStrip() {
       const curSum = gameState.stocks.reduce((acc, s) => acc + (s.delisted ? 0 : s.price), 0);
       const baseSum = Math.max(1, gameState.taiexBaseSum || curSum);
@@ -4223,6 +4688,8 @@
         const prevP = s.prevPrice || s.price;
         const pct = prevP > 0 ? ((s.price - prevP) / prevP) * 100 : 0;
         if (filter === "held") return heldShares > 0;
+        if (filter === "lowRisk") return s.riskLevel === "low";
+        if (filter === "highRisk") return s.riskLevel === "high";
         if (filter === "bull") return !s.delisted && pct >= 0.8;
         if (filter === "crisis") return s.delisted || Number(s.code) >= 9000 || pct <= -1.2;
         return true;
@@ -4244,14 +4711,21 @@
         if (s.trendLabel === "漲停鎖死") specialTagHtml = `<span class="limit-tag-up">漲停</span>`;
         else if (s.trendLabel === "跌停鎖死") specialTagHtml = `<span class="limit-tag-down">跌停</span>`;
 
+        const riskHtml = s.riskLevel === "low"
+          ? `<span class="risk-badge-low">🛡️ 低風險</span>`
+          : (s.riskLevel === "high"
+            ? `<span class="risk-badge-high">⚡ 高風險</span>`
+            : `<span class="risk-badge-mid">⚖️ 中風險</span>`);
+
         const item = document.createElement("div");
         item.className = `stock-item ${s.code === gameState.selectedStockCode ? "selected" : ""} ${s.delisted ? "delisted" : ""}`;
         item.onclick = () => selectStock(s.code, true);
         item.innerHTML = `
           <div>
-            <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:0.32rem; flex-wrap:wrap;">
               <span class="stock-name-text">${s.name}</span>
               <span class="mono" style="font-size:0.72rem; color:var(--text-muted);">${s.code}</span>
+              ${riskHtml}
               ${heldShares > 0 ? `<span class="cloud-badge online" style="font-size:0.64rem; padding:0.06rem 0.36rem;">持${formatInt(heldShares)}股</span>` : ""}
             </div>
             <div style="display:flex; align-items:center; gap:0.35rem; margin-top:0.2rem; flex-wrap:wrap;">
@@ -4293,85 +4767,67 @@
     function renderNetWorthPanel() {
       const p = getActivePlayer();
       if (!p) return;
-      const isExtreme = gameState.mode === "extreme";
+      const nw = calcPlayerNetWorth(p);
       const stockVal = calcPlayerStockValue(p);
-      const nw = p.cash + stockVal;
-      const totalPnl = nw - p.initialCapital;
-      const totalPct = p.initialCapital > 0 ? (totalPnl / p.initialCapital) * 100 : 0;
-      const tickDelta = nw - (p.prevNetWorth ?? p.initialCapital);
+      const totalPnl = nw - (p.initialCapital || gameState.startCapital);
+      const totalPnlPct = p.initialCapital > 0 ? (totalPnl / p.initialCapital) * 100 : 0;
+      const tickDelta = nw - (p.prevNetWorth ?? nw);
+
+      let totalShares = 0;
+      let unrealizedPnl = 0;
+      for (const [code, pos] of Object.entries(p.holdings || {})) {
+        if (!pos || pos.shares <= 0) continue;
+        totalShares += pos.shares;
+        const st = gameState.stocks.find(s => s.code === code);
+        if (st && !st.delisted) {
+          unrealizedPnl += (st.price - pos.avgCost) * pos.shares;
+        }
+      }
 
       document.getElementById("activePlayerRoomTitle").textContent = `${p.name} 的即時資產與損益戰情室`;
       document.getElementById("netWorthDisplay").textContent = formatPrice(nw);
 
       const pnlBadge = document.getElementById("totalPnlBadge");
-      const pnlSign = totalPnl >= 0 ? "+" : "";
-      pnlBadge.textContent = `累計總損益 ${pnlSign}${formatPrice(totalPnl)} (${pnlSign}${totalPct.toFixed(2)}%)`;
+      const sign = totalPnl >= 0 ? "+" : "";
+      pnlBadge.textContent = `累計總損益 ${sign}${formatPrice(totalPnl)} (${sign}${totalPnlPct.toFixed(2)}%)`;
       pnlBadge.style.color = totalPnl >= 0 ? "var(--up-color)" : "var(--down-color)";
 
-      const totalShares = Object.values(p.holdings || {}).reduce((acc, pos) => acc + (pos.shares || 0), 0);
       document.getElementById("initialCapSubtitle").textContent = `初始本金 ${formatPrice(p.initialCapital)} | 持有 ${formatInt(totalShares)} 股股票`;
+      document.getElementById("tickDeltaLabelText").textContent = gameState.mode === "extreme" ? "本期(1分)淨值變動" : "本期(30分)淨值變動";
 
-      const tickLabel = document.getElementById("tickDeltaLabelText");
-      if (tickLabel) tickLabel.textContent = isExtreme ? "本期(1分)淨值變動" : "本期(30分)淨值變動";
       const tickEl = document.getElementById("tickDeltaDisplay");
       const tSign = tickDelta >= 0 ? "+" : "";
       tickEl.textContent = `${tSign}${formatPrice(tickDelta)}`;
       tickEl.style.color = tickDelta >= 0 ? "var(--up-color)" : "var(--down-color)";
 
-      let unrealized = 0;
-      for (const [code, pos] of Object.entries(p.holdings || {})) {
-        const st = gameState.stocks.find(s => s.code === code);
-        if (st && !st.delisted && pos.shares > 0) unrealized += (st.price - pos.avgCost) * pos.shares;
-      }
       const unEl = document.getElementById("unrealizedPnlDisplay");
-      unEl.textContent = `${unrealized >= 0 ? "+" : ""}${formatPrice(unrealized)}`;
-      unEl.style.color = unrealized >= 0 ? "var(--up-color)" : "var(--down-color)";
+      const uSign = unrealizedPnl >= 0 ? "+" : "";
+      unEl.textContent = `${uSign}${formatPrice(unrealizedPnl)}`;
+      unEl.style.color = unrealizedPnl >= 0 ? "var(--up-color)" : "var(--down-color)";
 
       document.getElementById("cashAndStockDisplay").textContent = `${formatPrice(p.cash)} / ${formatPrice(stockVal)}`;
     }
 
-    function renderFateCards() {
-      const p = getActivePlayer();
-      const container = document.getElementById("fateCardsContainer");
-      container.innerHTML = "";
-      const cards = p?.cards || [];
-      if (cards.length === 0) {
-        container.innerHTML = `<div style="grid-column:1/-1; font-size:0.78rem; color:var(--text-muted); text-align:center; padding:0.75rem; border:1px dashed var(--border-color); border-radius:10px;">目前手牌已全數發動，每 12 遊戲小時將自動補給新道具卡！</div>`;
-        return;
-      }
-      cards.forEach(c => {
-        const cardEl = document.createElement("div");
-        cardEl.className = "fate-card";
-        cardEl.innerHTML = `
-          <div>
-            <div style="font-size:0.84rem; font-weight:900; color:${c.color || "var(--text-primary)"};">${c.icon} ${c.title}</div>
-            <div style="font-size:0.73rem; color:var(--text-secondary); margin-top:0.22rem; line-height:1.4;">${c.desc || ""}</div>
-          </div>
-          <button class="tool-btn primary" style="width:100%; height:30px;" onclick="useFateCard('${c.uid}')">⚡ 發動道具</button>
-        `;
-        container.appendChild(cardEl);
-      });
-    }
-
     function renderHoldingsList() {
-      const p = getActivePlayer();
       const container = document.getElementById("holdingsListContainer");
+      const p = getActivePlayer();
+      if (!container || !p) return;
       container.innerHTML = "";
-      const entries = Object.entries(p?.holdings || {}).filter(([, pos]) => pos.shares > 0);
+      const entries = Object.entries(p.holdings || {}).filter(([, pos]) => pos && pos.shares > 0);
       if (entries.length === 0) {
-        container.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); text-align:center; padding:0.8rem;">尚無持股</div>`;
+        container.innerHTML = `<div style="padding:0.85rem; border-radius:10px; border:1px dashed var(--border-color); font-size:0.78rem; color:var(--text-muted); text-align:center;">目前尚無任何庫存持股，點擊左側企業即可委託買進！</div>`;
         return;
       }
       entries.forEach(([code, pos]) => {
-        const st = gameState.stocks.find(s => s.code === code);
-        if (!st) return;
+        const st = gameState.stocks.find(s => s.code === code) || { name: code, price: 0, delisted: true };
         const mktVal = st.delisted ? 0 : pos.shares * st.price;
-        const pnl = st.delisted ? -(pos.shares * pos.avgCost) : (st.price - pos.avgCost) * pos.shares;
-        const pnlPct = pos.avgCost > 0 ? (pnl / (pos.avgCost * pos.shares)) * 100 : 0;
+        const costBasis = pos.shares * pos.avgCost;
+        const pnl = mktVal - costBasis;
+        const pnlPct = costBasis > 0 ? (pnl / costBasis) * 100 : 0;
         const sign = pnl >= 0 ? "+" : "";
 
         const row = document.createElement("div");
-        row.style.cssText = "padding:0.55rem 0.7rem; border-radius:10px; border:1px solid var(--border-color); background:var(--bg-subtle); display:flex; justify-content:space-between; align-items:center; gap:0.45rem; cursor:pointer;";
+        row.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:0.5rem; padding:0.55rem 0.68rem; border-radius:10px; border:1px solid var(--border-color); background:var(--bg-subtle); cursor:pointer;";
         row.onclick = () => {
           selectStock(code, false);
           setOrderSide("sell");
@@ -4390,12 +4846,44 @@
       });
     }
 
+    function renderFateCards() {
+      const container = document.getElementById("fateCardsContainer");
+      const p = getActivePlayer();
+      if (!container || !p) return;
+      container.innerHTML = "";
+      const cards = Array.isArray(p.cards) ? p.cards : [];
+      if (cards.length === 0) {
+        container.innerHTML = `<div style="grid-column:1/-1; padding:0.75rem; border-radius:10px; border:1px dashed var(--border-color); font-size:0.78rem; color:var(--text-muted); text-align:center;">目前手牌已用盡，每 12 遊戲小時將自動補給新道具卡！</div>`;
+        return;
+      }
+      cards.forEach(c => {
+        const el = document.createElement("div");
+        el.className = "fate-card";
+        el.innerHTML = `
+          <div>
+            <div style="font-size:0.84rem; font-weight:900; color:${c.color || "var(--brand-hover)"};">${c.icon} ${c.title}</div>
+            <div style="font-size:0.73rem; color:var(--text-secondary); margin-top:0.2rem;">${c.desc}</div>
+          </div>
+          <button class="tool-btn primary" style="width:100%; height:28px; font-size:0.74rem;" onclick="useFateCard('${c.uid}')">⚡ 立即發動</button>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    function getBankruptcyRevivalTarget() {
+      return gameState.extremeCurrency === "us" ? 10000 : 500000;
+    }
+
+    function getPartTimeWorkWage() {
+      return gameState.extremeCurrency === "us" ? 50 : 2500;
+    }
+
     function checkExtremeBankruptcy() {
       if (gameState.mode !== "extreme" || gameState.isBankrupt) return false;
       const p = gameState.players[0];
       if (!p) return false;
       const nw = calcPlayerNetWorth(p);
-      const bankruptThreshold = gameState.extremeCurrency === "us" ? 150 : 5000;
+      const bankruptThreshold = gameState.extremeCurrency === "us" ? 300 : 15000;
       if (nw < bankruptThreshold) {
         for (const [code, pos] of Object.entries(p.holdings || {})) {
           const st = gameState.stocks.find(s => s.code === code);
@@ -4418,9 +4906,8 @@
     function updateBankruptcyModalUI() {
       const p = gameState.players[0];
       if (!p) return;
-      const isUs = gameState.extremeCurrency === "us";
-      const wage = isUs ? 5 : 100;
-      const target = p.initialCapital;
+      const wage = getPartTimeWorkWage();
+      const target = getBankruptcyRevivalTarget();
       const cur = Math.max(0, p.cash);
       const pct = Math.min(100, (cur / Math.max(1, target)) * 100);
       const rem = Math.max(0, target - cur);
@@ -4429,7 +4916,7 @@
       document.getElementById("bankruptCashDisplay").textContent = formatPrice(cur);
       document.getElementById("bankruptTargetDisplay").textContent = `/ ${formatPrice(target)}`;
       document.getElementById("bankruptProgressFill").style.width = `${pct.toFixed(1)}%`;
-      document.getElementById("bankruptRemainingText").textContent = rem > 0 ? `距離重返股市還差 ${formatPrice(rem)}` : "✅ 已存滿重返股市資金！";
+      document.getElementById("bankruptRemainingText").textContent = rem > 0 ? `距離重返股市最低門檻還差 ${formatPrice(rem)}` : "✅ 已存滿重返股市最低門檻資金！";
       document.getElementById("workClickBtn").textContent = `🔨 辛苦打工搬磚（點擊一次 +${formatPrice(wage)}）`;
       document.getElementById("workTotalClicksText").textContent = `本次已打工 ${gameState.sessionWorkClicks || 0} 次`;
 
@@ -4438,12 +4925,12 @@
         reviveBtn.disabled = false;
         reviveBtn.style.opacity = "1";
         reviveBtn.style.cursor = "pointer";
-        reviveBtn.textContent = "🚀 資金已存滿！立即東山再起重返股市";
+        reviveBtn.textContent = `🚀 已存滿 ${formatPrice(target)}！立即東山再起重返股市`;
       } else {
         reviveBtn.disabled = true;
         reviveBtn.style.opacity = "0.45";
         reviveBtn.style.cursor = "not-allowed";
-        reviveBtn.textContent = "🔒 尚未存滿資金（繼續打工中）";
+        reviveBtn.textContent = `🔒 尚未存滿 ${formatPrice(target)}（繼續打工中）`;
       }
     }
 
@@ -4451,7 +4938,7 @@
       if (!gameState.isBankrupt) return;
       const p = gameState.players[0];
       if (!p) return;
-      const wage = gameState.extremeCurrency === "us" ? 5 : 100;
+      const wage = getPartTimeWorkWage();
       p.cash += wage;
       gameState.sessionWorkClicks = (gameState.sessionWorkClicks || 0) + 1;
       if (gameState.sessionWorkClicks % 8 === 0) {
@@ -4464,12 +4951,13 @@
     window.reviveFromBankruptcy = function () {
       if (!gameState.isBankrupt) return;
       const p = gameState.players[0];
-      if (!p || p.cash < p.initialCapital) return;
+      const target = getBankruptcyRevivalTarget();
+      if (!p || p.cash < target) return;
       gameState.isBankrupt = false;
       document.getElementById("bankruptcyWorkModal").classList.remove("open");
       startSimulationLoop();
       renderAllUI();
-      showToast("🔥 東山再起成功！重返券商操盤室！", "down");
+      showToast(`🔥 東山再起成功！帶著 ${formatPrice(p.cash)} 重返券商操盤室！`, "down");
     };
 
     window.useFateCard = function (uid) {
@@ -4510,20 +4998,302 @@
       showToast("💾 存檔成功！", "down");
     };
 
-    window.openTutorialModal = function () { document.getElementById("tutorialModal").classList.add("open"); };
-    window.closeTutorialModal = function () { document.getElementById("tutorialModal").classList.remove("open"); };
-    window.toggleFullscreen = function () { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen().catch(() => {}); };
-    window.mobileNavJump = function (id, btnEl) {
-      document.querySelectorAll("#mobileNavBar .mob-nav-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    // =========================================================================
+    // 9. Interactive Tutorial (Standard + Extreme Mode Dedicated Walkthrough)
+    // =========================================================================
+    let extremeTutCurrentStep = 1;
+    let extremeTutDemoClicks = 0;
+
+    window.openTutorialModal = function (defaultTab = null) {
+      const targetTab = defaultTab || (gameState.mode === "extreme" || setupState.mode === "extreme" ? "extreme" : "standard");
+      switchTutorialTab(targetTab);
+      document.getElementById("tutorialModal").classList.add("open");
     };
 
+    window.closeTutorialModal = function () {
+      document.getElementById("tutorialModal").classList.remove("open");
+    };
+
+    window.switchTutorialTab = function (tab) {
+      const stdBtn = document.getElementById("tutTabStandardBtn");
+      const extBtn = document.getElementById("tutTabExtremeBtn");
+      const stdPane = document.getElementById("tutStandardPane");
+      const extPane = document.getElementById("tutExtremePane");
+
+      if (tab === "extreme") {
+        extBtn.classList.add("active", "buy");
+        extBtn.style.background = "#d97706";
+        stdBtn.classList.remove("active", "buy");
+        stdBtn.style.background = "transparent";
+        stdPane.style.display = "none";
+        extPane.style.display = "flex";
+        renderExtremeInteractiveStep();
+      } else {
+        stdBtn.classList.add("active", "buy");
+        stdBtn.style.background = "var(--brand-primary)";
+        extBtn.classList.remove("active", "buy");
+        extBtn.style.background = "transparent";
+        stdPane.style.display = "flex";
+        extPane.style.display = "none";
+      }
+    };
+
+    window.setExtremeTutStep = function (step) {
+      extremeTutCurrentStep = Math.max(1, Math.min(5, step));
+      renderExtremeInteractiveStep();
+    };
+
+    window.changeExtremeTutStep = function (delta) {
+      setExtremeTutStep(extremeTutCurrentStep + delta);
+    };
+
+    window.launchExtremeFromTutorial = function () {
+      closeTutorialModal();
+      openSetupModal();
+      selectGameMode("extreme");
+    };
+
+    window.tutSimulateRiskPreview = function (riskType) {
+      const box = document.getElementById("extTutRiskSandboxOut");
+      if (!box) return;
+      if (riskType === "low") {
+        box.innerHTML = `🛡️ <strong>低風險防禦股（如 0050 台灣五十ETF、0056 高股息ETF）</strong>：單期波動僅約 <strong>±0.5% ~ 0.8%</strong>，遭遇市場利空時抗跌能力極強，不會輕易被下市，適合當作資金避風港！`;
+      } else if (riskType === "mid") {
+        box.innerHTML = `⚖️ <strong>中風險權值股（如 2330 台積晶圓、2317 鴻海智造）</strong>：單期波動約 <strong>±1.8% ~ 2.5%</strong>，具備穩健多頭趨勢與波段價差空間，是券商主力核心配置。`;
+      } else {
+        box.innerHTML = `⚡ <strong>高風險爆發股（如 9988 迷因量子股、9955 槓桿3倍科技）</strong>：單期波動高達 <strong>±6.5% ~ 7.8%</strong>！行情來時可迅速衝上 +10% 漲停板，但遇到財務危機新聞也可能直接打入跌停甚至下市！`;
+      }
+    };
+
+    window.tutSimulateObClick = function (side) {
+      const box = document.getElementById("extTutObSandboxOut");
+      if (!box) return;
+      if (side === "bid") {
+        box.innerHTML = `✅ 已模擬點擊<strong>委買價 (Bid)</strong>：系統自動切換至「賣出平倉」委託台！賣出時會計算 <strong>0.1425% 手續費 + 0.3% 證券交易稅</strong>。`;
+      } else {
+        box.innerHTML = `✅ 已模擬點擊<strong>委賣價 (Ask)</strong>：系統自動切換至「買進作多」委託台！可自由切換「整張 (1張=1000股)」或「盤中零股 (1股)」。`;
+      }
+    };
+
+    window.tutSimulateWorkHammer = function () {
+      extremeTutDemoClicks++;
+      const box = document.getElementById("extTutWorkSandboxOut");
+      if (!box) return;
+      const earnedTw = extremeTutDemoClicks * 2500;
+      const earnedUs = extremeTutDemoClicks * 50;
+      box.innerHTML = `🔨 已試敲打工 <strong>${extremeTutDemoClicks}</strong> 次！模擬累積：台股 <strong>NT$${formatInt(earnedTw)}</strong>（門檻 NT$500,000）／ 美股 <strong>US$${formatInt(earnedUs)}</strong>（門檻 US$10,000）。`;
+    };
+
+    function renderExtremeInteractiveStep() {
+      const titles = [
+        "步驟 1 / 5：手動選定市場幣別與 1sec:1min 真實時間流速",
+        "步驟 2 / 5：互動演練 — 低風險、中風險與高風險股配置",
+        "步驟 3 / 5：互動演練 — K線圖 (OHLC) 與五檔委買委賣報價",
+        "步驟 4 / 5：±10% 漲跌停板與財務危機下市風險控管",
+        "步驟 5 / 5：互動演練 — 破產打工與東山再起最低門檻"
+      ];
+      document.getElementById("extTutStepIndicator").textContent = titles[extremeTutCurrentStep - 1];
+      document.querySelectorAll("[data-tutstep]").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.tutstep) === extremeTutCurrentStep);
+      });
+      document.getElementById("extTutPrevBtn").disabled = extremeTutCurrentStep === 1;
+      document.getElementById("extTutNextBtn").disabled = extremeTutCurrentStep === 5;
+
+      const stage = document.getElementById("extTutInteractiveStage");
+      if (extremeTutCurrentStep === 1) {
+        stage.innerHTML = `
+          <div style="font-size:0.92rem; font-weight:900; color:#f59e0b; margin-bottom:0.4rem;">💱 雙市場獨立規則與即時分秒流速</div>
+          <p style="margin-bottom:0.5rem;">進入極限模式前，<strong>必須手動選擇市場</strong>（系統不預設，避免誤選）：</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:0.5rem; margin-bottom:0.5rem;">
+            <div style="padding:0.65rem; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border-color);">
+              <div style="font-weight:900;">🇹🇼 台股模式 (NTD)</div>
+              <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:0.2rem;">初始本金：<strong>NT$1,000,000</strong><br/>破產後重返門檻：<strong>NT$500,000</strong></div>
+            </div>
+            <div style="padding:0.65rem; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border-color);">
+              <div style="font-weight:900;">🇺🇸 美股模式 (USD)</div>
+              <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:0.2rem;">初始本金：<strong>US$20,000</strong><br/>破產後重返門檻：<strong>US$10,000</strong></div>
+            </div>
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-muted);">⏱️ 極限模式時間比固定為 <strong>1 秒 = 1 分鐘 (1sec:1min)</strong>，無時間上限與無道具卡，純粹考驗真實操盤實力！</p>
+        `;
+      } else if (extremeTutCurrentStep === 2) {
+        stage.innerHTML = `
+          <div style="font-size:0.92rem; font-weight:900; color:#f59e0b; margin-bottom:0.4rem;">📊 點擊下方按鈕，體驗不同風險等級股票特性：</div>
+          <div class="pill-row" style="margin-bottom:0.6rem;">
+            <button class="opt-pill active" onclick="tutSimulateRiskPreview('low')">🛡️ 測試低風險防禦股</button>
+            <button class="opt-pill" onclick="tutSimulateRiskPreview('mid')">⚖️ 測試中風險權值股</button>
+            <button class="opt-pill" onclick="tutSimulateRiskPreview('high')">⚡ 測試高風險爆發股</button>
+          </div>
+          <div id="extTutRiskSandboxOut" style="padding:0.7rem; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border-color); font-size:0.8rem;">
+            🛡️ <strong>低風險防禦股（如 0050 台灣五十ETF、0056 高股息ETF）</strong>：單期波動僅約 <strong>±0.5% ~ 0.8%</strong>，遭遇市場利空時抗跌能力極強，不會輕易被下市，適合當作資金避風港！
+          </div>
+        `;
+      } else if (extremeTutCurrentStep === 3) {
+        stage.innerHTML = `
+          <div style="font-size:0.92rem; font-weight:900; color:#f59e0b; margin-bottom:0.4rem;">🕯️ K線圖判讀與五檔報價點擊演練</div>
+          <p style="margin-bottom:0.45rem;">極限模式走勢圖升級為<strong>專業陰陽燭 K 線圖（開高低收 OHLC ＋ MA5 均線 ＋ 成交量）</strong>，滑鼠或手指滑動即可查價。點擊下方模擬五檔掛單試試：</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-bottom:0.55rem;">
+            <button class="tool-btn" style="height:36px; border-color:var(--up-color); color:var(--up-color);" onclick="tutSimulateObClick('bid')">點擊委買一檔 (Bid) ➔ 帶入賣出</button>
+            <button class="tool-btn" style="height:36px; border-color:var(--down-color); color:var(--down-color);" onclick="tutSimulateObClick('ask')">點擊委賣一檔 (Ask) ➔ 帶入買進</button>
+          </div>
+          <div id="extTutObSandboxOut" style="padding:0.65rem; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border-color); font-size:0.79rem;">
+            👆 點擊上方任一五檔掛單按鈕，查看券商下單台自動切換與稅費計算說明！
+          </div>
+        `;
+      } else if (extremeTutCurrentStep === 4) {
+        stage.innerHTML = `
+          <div style="font-size:0.92rem; font-weight:900; color:#f59e0b; margin-bottom:0.4rem;">🚨 漲跌停板 (±10%) 與企業財務危機下市</div>
+          <ul style="padding-left:1.15rem; display:flex; flex-direction:column; gap:0.35rem; font-size:0.8rem;">
+            <li><strong>當日漲跌停限制</strong>：所有上市企業以當日開盤參考價計算 <strong>+10% 漲停</strong> 與 <strong>-10% 跌停</strong>，觸及時看板會顯示「漲停 / 跌停」標記。</li>
+            <li><strong>財務危機重訊</strong>：快訊隨時可能發布「XX公司最近因為供應鏈斷鏈／債務違約問題而面臨了財務危機」，若該企業宣告下市，手中持股將瞬間歸零！</li>
+            <li><strong>避險秘訣</strong>：切勿將 100% 資金全壓單一高風險股，保留部分現金或配置 <strong>🛡️ 低風險股</strong> 才能穩健生存。</li>
+          </ul>
+        `;
+      } else if (extremeTutCurrentStep === 5) {
+        stage.innerHTML = `
+          <div style="font-size:0.92rem; font-weight:900; color:#f59e0b; margin-bottom:0.4rem;">🔨 破產打工東山再起模擬器</div>
+          <p style="margin-bottom:0.5rem;">若總資產跌破安全線即宣告破產，必須透過打工存回最低門檻（台股 <strong>NT$500,000</strong>／美股 <strong>US$10,000</strong>）才能重返股市！點擊下方按鈕體驗打工手感：</p>
+          <button class="work-hammer-btn" style="padding:0.75rem; font-size:0.95rem; margin-bottom:0.5rem;" onclick="tutSimulateWorkHammer()">
+            🔨 體驗打工搬磚（台股 +NT$2,500 / 美股 +US$50）
+          </button>
+          <div id="extTutWorkSandboxOut" style="padding:0.6rem; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border-color); font-size:0.79rem;">
+            點擊上方打工按鈕試試看累積速度！隨時也可點擊戰情室「🏁 結算離場」登錄最高資產。
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 10. Ask AI Advisor (問問 AI 操盤策略顧問)
+    // =========================================================================
+    window.openAskAiModal = function () {
+      const feed = document.getElementById("aiChatFeed");
+      if (feed && feed.children.length === 0) {
+        appendAiMessage("bot", `👋 您好！我是您的 **AI 股市操盤顧問**。\n我已即時連線目前盤面（共 ${gameState.stocks.length} 家上市企業），您可以點擊上方快速按鈕，或直接輸入問題向我諮詢個股分析、低/高風險股配置、新聞解讀或防破產策略！`);
+      }
+      document.getElementById("askAiModal").classList.add("open");
+    };
+
+    window.closeAskAiModal = function () {
+      document.getElementById("askAiModal").classList.remove("open");
+    };
+
+    function appendAiMessage(role, text) {
+      const feed = document.getElementById("aiChatFeed");
+      if (!feed) return;
+      const div = document.createElement("div");
+      div.className = `ai-msg-bubble ${role}`;
+      div.innerHTML = text
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\n/g, "<br/>");
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    window.askAiQuick = function (topic) {
+      const stock = getSelectedStock();
+      const questionMap = {
+        stock: `請幫我深度分析目前選中的「${stock ? stock.name + "(" + stock.code + ")" : "個股"}」走勢與操作建議？`,
+        portfolio: "請幫我健檢目前的投資組合、可用現金比例與風險暴露狀況！",
+        lowRisk: "目前盤面上有哪些推薦的「低風險防禦股」適合穩健配置？",
+        highRisk: "目前盤面上有哪些「高風險高報酬飆股」值得留意？",
+        news: "請幫我解讀最新一則財經新聞與財務危機對大盤的影響！",
+        extreme: "極限模式怎麼避免破產？破產後重返門檻是多少？"
+      };
+      const q = questionMap[topic] || "請給我目前的盤勢操作建議";
+      appendAiMessage("user", q);
+      appendAiMessage("bot", generateAiAdvisorReply(topic, q));
+    };
+
+    window.submitAskAiQuestion = function () {
+      const inp = document.getElementById("askAiUserInput");
+      const q = (inp.value || "").trim();
+      if (!q) return;
+      inp.value = "";
+      appendAiMessage("user", q);
+      appendAiMessage("bot", generateAiAdvisorReply("custom", q));
+    };
+
+    function generateAiAdvisorReply(topic, rawQuery) {
+      const p = getActivePlayer();
+      const selected = getSelectedStock();
+      const activeStocks = gameState.stocks.filter(s => !s.delisted);
+      const nw = calcPlayerNetWorth(p);
+      const stockVal = calcPlayerStockValue(p);
+      const cashRatio = nw > 0 ? ((p.cash / nw) * 100).toFixed(1) : "100.0";
+
+      // Check if user mentioned a specific stock code or name in custom query
+      const matchedStock = topic === "stock"
+        ? selected
+        : gameState.stocks.find(s => rawQuery.includes(s.code) || rawQuery.includes(s.name));
+
+      if (matchedStock && (topic === "stock" || topic === "custom")) {
+        if (matchedStock.delisted) {
+          return `⛔ **${matchedStock.name} (${matchedStock.code})** 目前已因嚴重財務危機宣告**終止上市**，股價歸零且無法交易，建議立即檢視其他健康標的。`;
+        }
+        const prevP = matchedStock.prevPrice || matchedStock.price;
+        const pct = prevP > 0 ? ((matchedStock.price - prevP) / prevP) * 100 : 0;
+        const riskText = matchedStock.riskLevel === "low" ? "🛡️ 低風險防禦型" : (matchedStock.riskLevel === "high" ? "⚡ 高風險爆發型" : "⚖️ 中風險成長型");
+        const held = p?.holdings?.[matchedStock.code]?.shares || 0;
+        const advice = matchedStock.riskLevel === "high"
+          ? "由於波動率高達 " + (matchedStock.vol * 100).toFixed(1) + "%，建議單筆倉位不超過總資產的 20%，並嚴設停損點。"
+          : (matchedStock.riskLevel === "low"
+            ? "波動極低且抗跌性佳，適合作為資金停泊與降低整體組合風險的核心部位。"
+            : "具備基本面與波段動能，可搭配分批買進策略操作。");
+        return `📊 **${matchedStock.name} (${matchedStock.code}) AI 診斷報告**\n• **目前現價**：${formatPrice(matchedStock.price)}（單期漲跌 ${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%）\n• **風險屬性**：${riskText}（AI波動率 ${(matchedStock.vol * 100).toFixed(1)}%）\n• **盤面狀態**：${matchedStock.trendLabel}｜您目前持有 ${formatInt(held)} 股\n• **AI 操盤建議**：${advice}`;
+      }
+
+      if (topic === "portfolio" || rawQuery.includes("健檢") || rawQuery.includes("倉位") || rawQuery.includes("持股")) {
+        const entries = Object.entries(p?.holdings || {}).filter(([, pos]) => pos.shares > 0);
+        let highRiskVal = 0;
+        let lowRiskVal = 0;
+        entries.forEach(([code, pos]) => {
+          const st = gameState.stocks.find(s => s.code === code);
+          if (!st || st.delisted) return;
+          if (st.riskLevel === "high") highRiskVal += pos.shares * st.price;
+          if (st.riskLevel === "low") lowRiskVal += pos.shares * st.price;
+        });
+        const highPct = stockVal > 0 ? ((highRiskVal / stockVal) * 100).toFixed(0) : 0;
+        const lowPct = stockVal > 0 ? ((lowRiskVal / stockVal) * 100).toFixed(0) : 0;
+        const warningMsg = Number(cashRatio) < 20
+          ? "⚠️ 您的現金水位偏低（低於 20%），若遇黑天鵝下市事件將缺乏加碼緩衝，建議適度獲利了結部分部位。"
+          : "✅ 您的現金緩衝水位相當健康，具備進可攻、退可守的資金彈性！";
+        return `💼 **${p.name} 投資組合即時健檢**\n• **總資產淨值**：${formatPrice(nw)}（現金佔比 **${cashRatio}%** / 股票市值 ${formatPrice(stockVal)}）\n• **持股風險結構**：低風險股佔比 **${lowPct}%**｜高風險股佔比 **${highPct}%**\n• **AI 風控總評**：${warningMsg}`;
+      }
+
+      if (topic === "lowRisk" || rawQuery.includes("低風險") || rawQuery.includes("穩健") || rawQuery.includes("避險")) {
+        const lowList = activeStocks.filter(s => s.riskLevel === "low").slice(0, 4);
+        const lines = lowList.map(s => `• **${s.name} (${s.code})**：現價 ${formatPrice(s.price)}｜波動率 ${(s.vol * 100).toFixed(1)}%（${s.trendLabel}）`).join("\n");
+        return `🛡️ **AI 嚴選低風險防禦標的（抗跌避風港）**\n${lines}\n💡 **配置建議**：在極限模式或崩盤危機期間，建議配置 **30% ~ 50%** 資金於低風險股，可大幅降低遭遇財務危機閃崩的衝擊！`;
+      }
+
+      if (topic === "highRisk" || rawQuery.includes("高風險") || rawQuery.includes("飆股") || rawQuery.includes("賺快")) {
+        const highList = activeStocks.filter(s => s.riskLevel === "high").slice(0, 4);
+        const lines = highList.map(s => `• **${s.name} (${s.code})**：現價 ${formatPrice(s.price)}｜波動率 ${(s.vol * 100).toFixed(1)}%（${s.trendLabel}）`).join("\n");
+        return `⚡ **AI 偵測高風險高報酬爆發標的**\n${lines}\n⚠️ **風險提醒**：高風險股單期漲跌幅極大，雖然有機會迅速拉開資產差距，但務必避免全倉押注單一標的！`;
+      }
+
+      if (topic === "news" || rawQuery.includes("新聞") || rawQuery.includes("危機") || rawQuery.includes("快訊")) {
+        const latest = (gameState.newsHistory || [])[0];
+        if (!latest) return "📰 目前尚無重大財經新聞，建議持續關注上方跑馬燈快訊。";
+        const impactAdvice = latest.impactType === "bear"
+          ? "此屬於**利空／財務危機警訊**！若您持有相關企業股票，建議立刻評估減碼停損，並將資金轉往 **🛡️ 低風險防禦股** 避險。"
+          : "此屬於**多頭利多消息**，相關產業鏈有望吸引短線買盤推升股價。";
+        return `📰 **最新財經新聞 AI 解讀**\n• **快訊標題**：${latest.title}\n• **深度摘要**：${latest.summary}\n• **AI 應對策略**：${impactAdvice}`;
+      }
+
+      if (topic === "extreme" || rawQuery.includes("極限") || rawQuery.includes("破產") || rawQuery.includes("打工")) {
+        return `💀 **極限模式生存與防破產黃金法則**\n1. **初始本金與流速**：台股初始 **NT$1,000,000**、美股初始 **US$20,000**，時間流速為 **1 秒 = 1 分鐘**。\n2. **破產與重返門檻**：一旦總資產跌破安全線宣告破產，必須透過打工存回最低門檻（台股 **NT$500,000**／美股 **US$10,000**）才能重返股市！\n3. **核心心法**：採用「70% 低／中風險股 ＋ 20% 現金 ＋ 10% 高風險股」配置，即可在 25 家企業的劇烈震盪中穩健滾雪球。`;
+      }
+
+      return `🤖 根據目前盤面觀察，大盤共有 **${activeStocks.length}** 家正常交易企業，您目前總資產為 **${formatPrice(nw)}**（現金佔比 **${cashRatio}%**）。\n建議您可以：\n1. 點擊左側 **「🛡️ 低風險」** 篩選器佈局抗跌ETF與金融股；\n2. 留意置頂新聞快訊，一旦某公司傳出財務危機問題應立即避開；\n3. 點擊上方快速問題按鈕，讓我為您做更精準的個股或持股診斷！`;
+    }
+
     window.addEventListener("keydown", (e) => {
-      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
-      if (["1", "2", "3", "4"].includes(e.key)) {
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+      if (gameState.mode !== "extreme" && ["1", "2", "3", "4"].includes(e.key)) {
         const idx = Number(e.key) - 1;
-        if (gameState.players && gameState.players[idx] && gameState.mode !== "extreme") {
+        if (gameState.players[idx]) {
           gameState.activePlayerIndex = idx;
           renderAllUI();
         }
