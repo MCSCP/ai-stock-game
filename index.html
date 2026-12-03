@@ -369,6 +369,17 @@
       border-bottom-left-radius: 4px;
     }
 
+    /* 3-Column Desktop Main Grid */
+    .main-grid {
+      max-width: 1520px;
+      margin: 0.75rem auto 0;
+      padding: 0 0.85rem;
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr) 330px;
+      gap: 0.85rem;
+      align-items: start;
+    }
+
     .card-panel {
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
@@ -1164,10 +1175,11 @@
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      padding: 0.45rem 0.2rem;
+      padding: 0.45rem 0.15rem;
       border-radius: 8px;
+      white-space: nowrap;
     }
 
     .mob-nav-btn.active {
@@ -1321,6 +1333,7 @@
       <button class="tool-btn primary" style="background:linear-gradient(135deg,#0ea5e9,#6366f1); border-color:transparent;" onclick="openAskAiModal()">🤖 問問 AI</button>
       <button class="tool-btn" onclick="openSetupModalWithMode('online')">🌐 線上匹配</button>
       <button class="tool-btn" onclick="manualSaveProgress()">💾 存檔</button>
+      <button class="tool-btn" onclick="loadSavedProgress()">📂 讀檔</button>
       <button class="tool-btn" onclick="openTutorialModal()">📖 教學</button>
       <button class="tool-btn" onclick="toggleFullscreen()">⛶ 全螢幕</button>
       <button class="tool-btn primary" onclick="openSetupModal()">⚙️ 新局 / 帳號</button>
@@ -3721,9 +3734,26 @@
         const nw = calcPlayerNetWorth(p);
         const item = document.createElement("div");
         item.style.cssText = `padding:0.75rem 0.9rem; border-radius:12px; border:1.5px solid ${rank === 0 ? "#f59e0b" : "var(--border-color)"}; background:var(--bg-subtle); display:flex; justify-content:space-between; align-items:center;`;
-        item.innerHTML = `<div><div style="font-size:0.92rem; font-weight:900;">${["🥇", "🥈", "🥉", "4️⃣"][rank]} ${p.name}</div></div><div class="mono" style="font-size:1.05rem; font-weight:900;">$${formatInt(nw)}</div>`;
+        item.innerHTML = `<div><div style="font-size:0.92rem; font-weight:900;">${["🥇", "🥈", "🥉", "4️⃣"][rank]} ${p.name}</div></div><div class="mono" style="font-size:1.05rem; font-weight:900;">${formatPrice(nw)}</div>`;
         list.appendChild(item);
       });
+
+      if (currentUser) {
+        const myRankIdx = sorted.findIndex(p => p.name === currentUser.username);
+        const myPlayer = myRankIdx >= 0 ? sorted[myRankIdx] : sorted[0];
+        const myBest = Math.max(calcPlayerNetWorth(myPlayer), gameState.peakNetWorth || 0);
+        currentUser.gamesPlayed = (Number(currentUser.gamesPlayed) || 0) + 1;
+        if (myRankIdx === 0 && sorted.length > 1) {
+          currentUser.wins = (Number(currentUser.wins) || 0) + 1;
+        }
+        if (myBest > (Number(currentUser.highestNetWorth) || 0)) {
+          currentUser.highestNetWorth = Math.round(myBest);
+        }
+        currentUser.updatedAt = Date.now();
+        await saveCloudAndLocalAccount(currentUser);
+        updateMemberSetupHeader();
+      }
+
       document.getElementById("victoryModal").classList.add("open");
     }
 
@@ -4994,8 +5024,40 @@
     };
 
     window.manualSaveProgress = function () {
-      localStorage.setItem("ai_stock_saved_match_v2", JSON.stringify(gameState));
-      showToast("💾 存檔成功！", "down");
+      try {
+        localStorage.setItem("ai_stock_saved_match_v2", JSON.stringify(gameState));
+        showToast("💾 存檔成功！已保存目前盤面與資產進度", "down");
+      } catch {
+        showToast("⚠️ 瀏覽器儲存空間不足，存檔失敗", "up");
+      }
+    };
+
+    window.loadSavedProgress = function () {
+      try {
+        const raw = localStorage.getItem("ai_stock_saved_match_v2");
+        if (!raw) {
+          showToast("⚠️ 尚無本機存檔紀錄，請先點擊「💾 存檔」", "warn");
+          return;
+        }
+        const loaded = JSON.parse(raw);
+        if (!loaded || !Array.isArray(loaded.stocks) || !Array.isArray(loaded.players)) {
+          showToast("⚠️ 存檔格式異常，無法讀取", "up");
+          return;
+        }
+        if (simInterval) clearInterval(simInterval);
+        gameState = loaded;
+        chartHoverIndex = -1;
+        document.getElementById("victoryModal").classList.remove("open");
+        document.getElementById("bankruptcyWorkModal").classList.remove("open");
+        document.getElementById("mobileQuickTradeModal").classList.remove("open");
+        applyModeLayoutVisibility();
+        updateHeaderModeBadge();
+        setGameSpeed(gameState.speed || 1);
+        renderAllUI();
+        showToast("📂 已成功讀取上次存檔進度！", "down");
+      } catch {
+        showToast("⚠️ 讀取存檔時發生錯誤", "up");
+      }
     };
 
     // =========================================================================
