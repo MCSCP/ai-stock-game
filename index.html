@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="app-version" content="1.1.7" />
+  <meta name="app-version" content="1.1.9" />
   <meta name="theme-color" content="#0b1120" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="AI股市大富翁" />
-  <title>AI 股市大富翁模擬器 v1.1.7</title>
+  <title>AI 股市大富翁模擬器 v1.1.9</title>
 
   <!-- Google Fonts: Inter, Noto Sans TC, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,6 +18,26 @@
   <!-- Version Changelog Data (Strict 1.0.0 -> ... -> 1.2.1 -> 2.0.1 progression) -->
   <script id="appChangelogJson" type="application/json">
   [
+    {
+      "version": "1.1.9",
+      "date": "2026-12-06",
+      "title": "⏱️ 任務時間倍率修正（1:5 ➔ 1:15）＆ 搬磚防刷錢上限（台股 NT$50,000 / 美股 $2,000）",
+      "highlights": [
+        "新增【防刷錢機制・搬磚最高賺錢上限】：為避免玩家將工地搬磚當作無限刷錢工具，設定台股搬磚總資產最高上限為 NT$50,000、美股最高上限為 $2,000，滿額即停止發薪並提示「已達到賺錢最高標準」",
+        "微調【低餘額與搬磚雙門檻規則】：台股總資產（股票總值＋現金餘額）低於 NT$25,000（美股低於 $1,000）時不再禁止買股，改為提示「金額不足，請工作賺錢」；僅在低於 NT$2,500（美股低於 $100）時才全面禁止買股並強制進入工地搬磚打工模式（需累積達標 NT$25,000 / $1,000 方可退出）",
+        "修正【任務模式時間倍率順序】：Lv.1 金融新秀（新手）享有最慢流速 1:5（1秒=5分，每個交易日長達 54 秒充裕操盤賺錢時間），隨熟練度提升依序進階為 1:5 ➔ 1:8 ➔ 1:10 ➔ 1:12 ➔ 1:15（Lv.5 華爾街傳奇快節奏挑戰）"
+      ]
+    },
+    {
+      "version": "1.1.8",
+      "date": "2026-12-06",
+      "title": "⏱️ 任務模式時間倍率依熟練程度動態調整",
+      "highlights": [
+        "重構【任務模式時間倍率演算】：依照玩家熟練度等級（Lv.1 金融新秀 ～ Lv.5 華爾街傳奇）動態調整盤中時間流速",
+        "新增【熟練度成長體系】：透過通關任務關卡與累積實際買賣委託次數提升熟練度積分",
+        "優化【任務分時波動與 0.5x 時鐘顯示】：校準任務模式盤中振幅並修正小數分鐘格式化，確保 0.5x 慢速操盤順暢無誤"
+      ]
+    },
     {
       "version": "1.1.7",
       "date": "2026-12-06",
@@ -1284,9 +1304,9 @@
     .brick-tap-btn {
       touch-action: manipulation;
       width: 100%;
-      max-width: 320px;
+      max-width: 340px;
       padding: 18px 16px;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 900;
       border-radius: 14px;
       background: linear-gradient(135deg, #d97706, #ea580c);
@@ -1296,9 +1316,16 @@
       transition: transform 0.05s ease, filter 0.1s ease;
     }
 
-    .brick-tap-btn:active {
+    .brick-tap-btn:active:not(:disabled) {
       transform: scale(0.93);
       filter: brightness(1.12);
+    }
+
+    .brick-tap-btn:disabled {
+      background: linear-gradient(135deg, #334155, #475569);
+      border-color: rgba(148, 163, 184, 0.35);
+      color: #cbd5e1;
+      box-shadow: none;
     }
 
     .brick-float-pop {
@@ -1463,7 +1490,7 @@
       <div class="header-top-row">
         <div class="brand-group">
           <h1 class="brand-title">📈 AI 股市大富翁</h1>
-          <span id="versionBadge" class="badge badge-version" onclick="openChangelogModal()" title="點擊查看版本更新日誌">🏷️ v1.1.7</span>
+          <span id="versionBadge" class="badge badge-version" onclick="openChangelogModal()" title="點擊查看版本更新日誌">🏷️ v1.1.9</span>
           <span id="adminModeBadge" class="badge badge-admin" style="display:none;" onclick="openAdminConsole()" title="點擊開啟最高管理員主控台">👑 管理員模式 (MCSCP)</span>
           <span id="modeBadge" class="badge badge-mode">📊 標準賽制</span>
           <span id="saveStatusBadge" class="badge badge-save">💾 準備就緒</span>
@@ -1557,6 +1584,11 @@
               <strong id="missionHudTitle" style="font-size:1rem; margin-left:6px;">關卡名稱</strong>
             </div>
             <span id="missionHudReward" class="badge" style="border-color:rgba(251,191,36,0.5); color:#fbbf24;">獎勵：+280 🪙</span>
+          </div>
+          <div style="margin-top:5px; display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+            <span id="missionHudProfBadge" class="badge" style="background:rgba(16,185,129,0.18); border-color:rgba(52,211,153,0.45); color:#34d399;">
+              🎓 熟練度 Lv.1 金融新秀｜時間倍率 1:5（1秒=5分・新手充裕）
+            </span>
           </div>
           <p id="missionHudDesc" style="margin:6px 0 4px 0; font-size:0.82rem; color:var(--text-secondary);"></p>
           <div class="mission-progress-track">
@@ -1720,9 +1752,9 @@
 
           <!-- Strict Low-Balance / Bankruptcy Recovery Banner (TWD < 25,000 / USD < 1,000) -->
           <div id="bankruptcyBanner" style="display:none; background:rgba(244,63,94,0.15); border:1px solid rgba(244,63,94,0.5); border-radius:12px; padding:12px; margin-bottom:10px; text-align:center;">
-            <div id="bankruptcyTitleText" style="font-weight:800; color:#fb7185; margin-bottom:4px;">⚠️ 餘額過低！總資產未達最低標準已禁止買股</div>
+            <div id="bankruptcyTitleText" style="font-weight:800; color:#fb7185; margin-bottom:4px;">⚠️ 餘額過低！總資產未達最低標準</div>
             <div id="bankruptcyDescText" style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:8px;">
-              股票總值加上現金餘額未達最低標準前禁止購買任何股票；若低於強制門檻將鎖入工地搬磚打工模式！
+              股票總值加上現金餘額低於安全標準建議前往工地搬磚打工賺錢（搬磚上限：台股 NT$50,000 / 美股 $2,000）！
             </div>
             <button id="openBrickWorkBtn" class="btn-amber" style="width:100%;" onclick="doPartTimeJob()">
               🧱 前往工地搬磚打工市場
@@ -1836,8 +1868,8 @@
           </div>
 
           <div class="mode-select-card" data-mode="mission" onclick="selectSetupMode('mission')">
-            <div style="font-weight:800; font-size:0.95rem; margin-bottom:4px; color:#38bdf8;">🎯 任務模式 <span class="badge" style="font-size:0.65rem;">賺金幣/寶石</span></div>
-            <div style="font-size:0.76rem; color:var(--text-secondary);">簡單關卡賺 100~1,000 🪙，高難度關卡賺 1~10 💎 + 100~500 🪙</div>
+            <div style="font-weight:800; font-size:0.95rem; margin-bottom:4px; color:#38bdf8;">🎯 任務模式 <span class="badge" style="font-size:0.65rem;">1:5~1:15 熟練制</span></div>
+            <div style="font-size:0.76rem; color:var(--text-secondary);">新手享 1:5（每天 54 秒）充裕賺錢時間，隨熟練度進階至 1:15，賺金幣與寶石</div>
           </div>
 
           <div class="mode-select-card" data-mode="hard" onclick="selectSetupMode('hard')">
@@ -1870,6 +1902,15 @@
 
         <!-- B. Mission Mode Sub-Options -->
         <div id="missionOptionsBox" style="display:none; background:var(--bg-surface-2); border:1px solid rgba(56,189,248,0.4); border-radius:12px; padding:12px; margin-bottom:14px;">
+          <div style="background:rgba(16,185,129,0.12); border:1px solid rgba(52,211,153,0.4); border-radius:10px; padding:9px 11px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <strong id="setupMissionProfTitle" style="font-size:0.84rem; color:#34d399;">🎓 您的操盤手熟練度：Lv.1 金融新秀</strong>
+              <span id="setupMissionRatioBadge" class="badge mono" style="border-color:rgba(56,189,248,0.5); color:#38bdf8;">⏱️ 任務時間倍率 1:5（1秒=5分）</span>
+            </div>
+            <div id="setupMissionProfDetail" style="font-size:0.74rem; color:var(--text-secondary); margin-top:4px;">
+              新手階段（Lv.1）享有最充裕的 1:5 時間倍率（每個交易日長達 54 秒），熟練度提升後將依序進階至 1:8 ➔ 1:10 ➔ 1:12 ➔ 1:15 快節奏高手挑戰！
+            </div>
+          </div>
           <div style="font-size:0.82rem; font-weight:800; color:#38bdf8; margin-bottom:4px;">🎯 選擇任務挑戰關卡（簡單關卡給 100~1,000 🪙，高難度關卡給 1~10 💎 + 100~500 🪙）：</div>
           <div id="missionStagesGrid" class="mission-stage-grid"></div>
         </div>
@@ -1883,8 +1924,8 @@
           </div>
           <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:6px; line-height:1.55;">
             ⚠️ 極限模式禁用商店與卡牌，維持率低於 <span id="setupMarginThreshText">130</span>% 將觸發強制斷頭：<br/>
-            • <strong>🇹🇼 台股標準</strong>：總資產低於 <strong>NT$25,000</strong> 禁止買股，低於 <strong>NT$2,500</strong> 強制進入工地搬磚（NT$150/次）直到達標 <strong>NT$25,000</strong>！<br/>
-            • <strong>🇺🇸 美股標準</strong>：總資產低於 <strong>$1,000</strong> 禁止買股，低於 <strong>$100</strong> 強制進入工地搬磚（US$50/次）直到達標 <strong>$1,000</strong>！
+            • <strong>🇹🇼 台股標準</strong>：總資產低於 <strong>NT$25,000</strong> 提示「金額不足，請工作賺錢」（仍可買股）；低於 <strong>NT$2,500</strong> 禁止買股並強制進入工地搬磚（NT$150/次）直到達標 <strong>NT$25,000</strong>；搬磚最高賺錢上限為 <strong>NT$50,000</strong>（滿額即停，嚴防刷錢）！<br/>
+            • <strong>🇺🇸 美股標準</strong>：總資產低於 <strong>$1,000</strong> 提示「金額不足，請工作賺錢」（仍可買股）；低於 <strong>$100</strong> 禁止買股並強制進入工地搬磚（US$50/次）直到達標 <strong>$1,000</strong>；搬磚最高賺錢上限為 <strong>$2,000</strong>（滿額即停，嚴防刷錢）！
           </div>
         </div>
 
@@ -2090,9 +2131,12 @@
     <div class="modal-dialog" style="text-align:center;">
       <div id="missionResultIcon" style="font-size:3rem; margin-bottom:8px;">🏆</div>
       <h2 id="missionResultTitle" style="margin:0 0 6px 0; font-size:1.35rem; font-weight:900;">任務挑戰成功！</h2>
-      <p id="missionResultDesc" style="margin:0 0 14px 0; font-size:0.86rem; color:var(--text-secondary);"></p>
-      <div id="missionResultRewardBox" style="background:rgba(251,191,36,0.14); border:1px solid rgba(251,191,36,0.45); border-radius:12px; padding:12px; margin-bottom:16px; font-weight:800; font-size:1rem;">
+      <p id="missionResultDesc" style="margin:0 0 12px 0; font-size:0.86rem; color:var(--text-secondary);"></p>
+      <div id="missionResultRewardBox" style="background:rgba(251,191,36,0.14); border:1px solid rgba(251,191,36,0.45); border-radius:12px; padding:12px; margin-bottom:10px; font-weight:800; font-size:1rem;">
         獲得獎勵：+280 🪙 金幣
+      </div>
+      <div id="missionResultProfBox" style="background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.42); border-radius:10px; padding:9px; margin-bottom:16px; font-size:0.8rem; font-weight:700; color:#34d399;">
+        🎓 當前熟練度：Lv.1 金融新秀（任務時間倍率 1:5）
       </div>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <button class="btn-amber" style="width:100%; padding:11px;" onclick="closeModal('missionResultModal'); openShopModal();">
@@ -2129,12 +2173,12 @@
        MODAL 4C-1: LOW BALANCE WARNING MODAL (TWD < 25,000 / USD < 1,000)
        ======================================================================== -->
   <div id="lowBalanceWarningModal" class="modal-backdrop">
-    <div class="modal-dialog" style="text-align:center; border-color:rgba(244,63,94,0.6);">
-      <div style="font-size:2.8rem; margin-bottom:6px;">🚨</div>
-      <h2 style="margin:0 0 6px 0; font-size:1.32rem; font-weight:900; color:#fb7185;">餘額過低，請去打工賺錢！</h2>
+    <div class="modal-dialog" style="text-align:center; border-color:rgba(251,191,36,0.6);">
+      <div style="font-size:2.8rem; margin-bottom:6px;">⚠️</div>
+      <h2 style="margin:0 0 6px 0; font-size:1.32rem; font-weight:900; color:#fbbf24;">金額不足，請工作賺錢！</h2>
       <p id="lowBalanceWarningDesc" style="margin:0 0 12px 0; font-size:0.85rem; color:var(--text-secondary); line-height:1.6;">
-        您目前所有股票總值加上現金餘額已低於最低標準！<br/>
-        在總資產重新達標之前，<strong>禁止購買任何股票</strong>。
+        您目前所有股票總值加上現金餘額已低於建議安全標準！<br/>
+        目前仍可買股，建議前往工地搬磚賺錢；若跌破強制門檻將<strong>禁止買股並強制進入搬磚模式</strong>。
       </p>
       <div class="summary-box" style="text-align:left; margin-bottom:14px;">
         <div class="summary-row">
@@ -2146,44 +2190,47 @@
           <span id="lowBalStockText" class="mono">$0.00</span>
         </div>
         <div class="summary-row" style="border-top:1px solid var(--border-color); padding-top:4px; font-weight:800;">
-          <span id="lowBalTotalLabel">合計總資產（低於最低門檻）</span>
-          <span id="lowBalTotalText" class="mono" style="color:#fb7185;">$0.00</span>
+          <span id="lowBalTotalLabel">合計總資產（低於安全標準）</span>
+          <span id="lowBalTotalText" class="mono" style="color:#fbbf24;">$0.00</span>
         </div>
       </div>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <button class="btn-amber" style="width:100%; padding:12px; font-size:0.95rem; font-weight:800;" onclick="closeModal('lowBalanceWarningModal'); doPartTimeJob(false);">
-          🧱 立即前往工地搬磚打工賺錢
+          🧱 前往工地搬磚打工賺錢
         </button>
         <button id="lowBalDismissBtn" class="btn-sm" style="width:100%; padding:9px;" onclick="closeModal('lowBalanceWarningModal')">
-          暫時返回盤面（禁止買股）
+          暫時返回盤面（仍可買股）
         </button>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       MODAL 4C-2: STRICT INTERACTIVE BRICK-MOVING LABOR MARKET MODAL
+       MODAL 4C-2: STRICT INTERACTIVE BRICK-MOVING LABOR MARKET MODAL (WITH CAP)
        ======================================================================== -->
   <div id="brickWorkModal" class="modal-backdrop">
     <div class="modal-dialog" style="text-align:center;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
-        <span id="brickMarketStandardBadge" class="badge" style="border-color:rgba(251,191,36,0.5); color:#fbbf24;">🏗️ 勞力派遣場・嚴格懲罰機制</span>
+        <span id="brickMarketStandardBadge" class="badge" style="border-color:rgba(251,191,36,0.5); color:#fbbf24;">🏗️ 勞力派遣場・防刷錢上限管控</span>
         <button id="brickTopExitBtn" class="btn-xs" onclick="closeModal('brickWorkModal')">🔒 未達標禁止退出</button>
       </div>
 
       <h2 style="margin:0 0 4px 0; font-size:1.3rem; font-weight:900;">🧱 工地搬磚打工市場</h2>
       <p id="brickWorkSubtitle" style="margin:0 0 10px 0; font-size:0.82rem; color:var(--text-secondary);">
-        嚴格懲罰機制：總資產（股票總值＋現金餘額）未達指定最低標準前不得購買任何股票且不得退出搬磚模式！
+        嚴格懲罰與防刷錢機制：總資產（股票總值＋現金餘額）未達指定最低標準前不得退出搬磚模式；搬磚最高賺錢上限為台股 NT$50,000 / 美股 $2,000！
       </p>
 
-      <!-- Target Threshold Progress Bar -->
+      <!-- Target Threshold & Max Cap Progress Bar -->
       <div style="background:var(--bg-surface-2); border:1px solid rgba(251,191,36,0.35); border-radius:12px; padding:10px; margin-bottom:10px; text-align:left;">
         <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800;">
           <span id="brickUnlockProgressLabel" style="color:#fbbf24;">解鎖離開門檻：0 / 1,000 (0%)</span>
           <span id="brickRemainingGapText" class="mono" style="color:#fb7185;">尚差 $1,000.00</span>
         </div>
-        <div class="mission-progress-track" style="margin:6px 0 0 0;">
+        <div class="mission-progress-track" style="margin:6px 0;">
           <div id="brickUnlockProgressBar" class="mission-progress-fill" style="width:0%;"></div>
+        </div>
+        <div id="brickCapStatusText" style="font-size:0.74rem; font-weight:700; color:#38bdf8;">
+          🛡️ 防刷錢最高賺錢上限：NT$50,000.00（滿額即停）
         </div>
       </div>
 
@@ -2209,7 +2256,7 @@
       <!-- Interactive Manual Click Brick Zone -->
       <div id="brickTapZone" class="brick-tap-zone">
         <div style="font-size:0.78rem; font-weight:700; color:#fbbf24; margin-bottom:8px;" id="brickRateBadgeText">
-          💰 單次搬磚工資：+NT$150 / 次（需手動點擊）
+          💰 單次搬磚工資：+NT$150 / 次（最高上限 NT$50,000）
         </div>
         <button id="brickWorkTapBtn" type="button" class="brick-tap-btn" onclick="tapMoveBrick(event)">
           🧱 扛起磚塊・搬運一趟 (+NT$150)
@@ -2293,7 +2340,7 @@
   <div id="updatePromptModal" class="modal-backdrop">
     <div class="modal-dialog">
       <h2 style="margin:0 0 6px 0; font-size:1.2rem; font-weight:900;">🚀 發現新版本更新！</h2>
-      <div id="updateVersionDiffText" class="badge badge-version" style="margin-bottom:10px;">v1.1.7 ➔ v1.1.8</div>
+      <div id="updateVersionDiffText" class="badge badge-version" style="margin-bottom:10px;">v1.1.8 ➔ v1.1.9</div>
       <div id="updateHighlightsBox" style="background:var(--bg-surface-2); border:1px solid var(--border-color); border-radius:12px; padding:12px; font-size:0.84rem; margin-bottom:14px;"></div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <button class="btn-emerald" style="padding:11px;" onclick="applyAppUpdateNow()">⚡ 立即更新</button>
@@ -2339,11 +2386,11 @@
       </div>
       <div style="font-size:0.84rem; line-height:1.65; color:var(--text-secondary); display:flex; flex-direction:column; gap:10px;">
         <div><strong style="color:var(--text-primary);">1. 🌐 多人模式（時間戰 / 金額戰 & 玩家自訂）：</strong>會員登入後可創建或加入房間，房主可選擇<strong>「⏱️ 時間戰（限時資產競賽）」</strong>或<strong>「💰 金額戰（目標淨值競速）」</strong>，並自由輸入自訂初始本金、限制天數與目標金額！</div>
-        <div><strong style="color:var(--text-primary);">2. 🎯 任務模式與貨幣系統：</strong>簡單任務關卡可賺取 <strong>100~1,000 🪙 金幣</strong>，高難度任務可賺取 <strong>1~10 💎 寶石 + 100~500 🪙 金幣</strong>。累積 <strong>5,000 金幣可於商店兌換 1 寶石</strong>。</div>
+        <div><strong style="color:var(--text-primary);">2. 🎯 任務模式與熟練度時間倍率（1:5 ～ 1:15）：</strong>新手（Lv.1 金融新秀）享有最充裕的 <strong>1:5（1秒=5分，每天長達 54 秒）</strong>賺錢與操盤時間，隨熟練度提升依序進階至 <strong>1:15（1秒=15分，高手快節奏挑戰）</strong>；簡單任務賺 <strong>100~1,000 🪙 金幣</strong>，高難度任務賺 <strong>1~10 💎 寶石 + 100~500 🪙 金幣</strong>（5,000 金幣可兌換 1 寶石）。</div>
         <div><strong style="color:var(--text-primary);">3. 🎴 卡牌發放規則與 24H 限量 OP 卡：</strong>一般模式每局開局僅隨機發放 <strong>1 次（3 張）</strong>卡牌；商店提供常駐功能卡（如立即增加現金、扣除對手資金）以及 <strong>每 24 小時刷新、限購 1 張的高價寶石 OP 神級卡</strong>！</div>
-        <div><strong style="color:var(--text-primary);">4. ⚖️ 嚴格低餘額與破產搬磚懲罰機制（台股／美股雙標準）：</strong><br/>
-          • <strong>🇹🇼 台股市場標準（TWD）</strong>：股票總值＋現金餘額低於 <strong>NT$25,000</strong> 彈窗警告並禁止買股；低於 <strong>NT$2,500</strong> 強制進入工地搬磚（NT$150/次），必須累積達標 <strong>NT$25,000</strong> 才可退出！<br/>
-          • <strong>🇺🇸 美股市場標準（USD）</strong>：股票總值＋現金餘額低於 <strong>$1,000</strong> 彈窗警告並禁止買股；低於 <strong>$100</strong> 強制進入工地搬磚（US$50/次），必須累積達標 <strong>$1,000</strong> 才可退出！
+        <div><strong style="color:var(--text-primary);">4. ⚖️ 低餘額提示、強制搬磚與防刷錢上限（台股／美股雙標準）：</strong><br/>
+          • <strong>🇹🇼 台股市場標準（TWD）</strong>：股票總值＋現金餘額低於 <strong>NT$25,000</strong> 提示「金額不足，請工作賺錢」（仍可買股）；低於 <strong>NT$2,500</strong> 禁止買股並強制進入工地搬磚（NT$150/次），必須累積達標 <strong>NT$25,000</strong> 才可退出；<strong>搬磚最高賺錢上限為 NT$50,000</strong>（滿額即停並提示已達到賺錢最高標準）。<br/>
+          • <strong>🇺🇸 美股市場標準（USD）</strong>：股票總值＋現金餘額低於 <strong>$1,000</strong> 提示「金額不足，請工作賺錢」（仍可買股）；低於 <strong>$100</strong> 禁止買股並強制進入工地搬磚（US$50/次），必須累積達標 <strong>$1,000</strong> 才可退出；<strong>搬磚最高賺錢上限為 $2,000</strong>（滿額即停並提示已達到賺錢最高標準）。
         </div>
       </div>
     </div>
@@ -2466,6 +2513,17 @@
             <label style="display:block; font-size:0.72rem; color:var(--text-secondary); margin-bottom:2px;">全域股價波動倍率</label>
             <input type="number" id="adminCfgVolInput" class="input-field mono" style="padding:5px 8px; font-size:0.82rem;" step="0.1" min="0.1" max="5" value="1.0" />
           </div>
+          <div>
+            <label style="display:block; font-size:0.72rem; color:var(--text-secondary); margin-bottom:2px;">任務時間倍率 (0=依熟練度)</label>
+            <select id="adminCfgMissionRatioSelect" class="input-field mono" style="padding:5px 8px; font-size:0.82rem;">
+              <option value="0">自動（依熟練度 1:5~1:15）</option>
+              <option value="5">固定 1:5（1秒=5分・新手最充裕）</option>
+              <option value="8">固定 1:8（1秒=8分）</option>
+              <option value="10">固定 1:10（1秒=10分）</option>
+              <option value="12">固定 1:12（1秒=12分）</option>
+              <option value="15">固定 1:15（1秒=15分・高手快節奏）</option>
+            </select>
+          </div>
         </div>
         <button class="btn-admin btn-sm" style="width:100%;" onclick="adminApplySystemConfig()">✅ 立即套用核心系統參數微調</button>
       </div>
@@ -2479,7 +2537,7 @@
     /* ========================================================================
        1. VERSION PROGRESSION ENGINE (1.0.0 -> 1.0.1 ... -> 1.2.1 -> 2.0.1)
        ======================================================================== */
-    const LOCAL_APP_VERSION = '1.1.7';
+    const LOCAL_APP_VERSION = '1.1.9';
     let LOCAL_APP_CHANGELOG = [];
     try {
       const rawLogEl = document.getElementById('appChangelogJson');
@@ -2699,7 +2757,7 @@
         requireLowRiskCount: 0,
         rewardGems: 0,
         rewardCoins: 280,
-        volatilityMult: 0.9,
+        volatilityMult: 1.0,
         desc: '6 天內將 $100,000 資金增值至 $122,000（+22%），簡單關卡輕鬆賺取金幣！'
       },
       {
@@ -2712,7 +2770,7 @@
         requireLowRiskCount: 2,
         rewardGems: 0,
         rewardCoins: 750,
-        volatilityMult: 1.05,
+        volatilityMult: 1.1,
         desc: '7 天內總資產達 $182,000，且結算時持有至少 2 檔「🛡️ 低風險」企業股票！'
       },
       {
@@ -2725,7 +2783,7 @@
         requireLowRiskCount: 0,
         rewardGems: 2,
         rewardCoins: 200,
-        volatilityMult: 1.2,
+        volatilityMult: 1.25,
         desc: '8 天內總資產突破 $280,000（+40%），考驗科技與 AI 族群的波段輪動掌握！'
       },
       {
@@ -2738,7 +2796,7 @@
         requireLowRiskCount: 0,
         rewardGems: 4,
         rewardCoins: 300,
-        volatilityMult: 1.35,
+        volatilityMult: 1.38,
         desc: '高震盪洗盤環境下，9 天內逆勢突圍讓總資產達到 $350,000！'
       },
       {
@@ -2751,7 +2809,7 @@
         requireLowRiskCount: 1,
         rewardGems: 7,
         rewardCoins: 400,
-        volatilityMult: 1.45,
+        volatilityMult: 1.5,
         desc: '10 天內創造 +63% 報酬（$490,000）並保留至少 1 檔低風險股，考驗資產配置！'
       },
       {
@@ -2764,7 +2822,7 @@
         requireLowRiskCount: 0,
         rewardGems: 10,
         rewardCoins: 500,
-        volatilityMult: 1.55,
+        volatilityMult: 1.6,
         desc: '終極挑戰！12 天內將 $500,000 翻倍突破 $1,000,000，贏得最高 10 寶石與 500 金幣大賞！'
       }
     ];
@@ -2896,34 +2954,37 @@
     }
 
     /* ========================================================================
-       5. GLOBAL APPLICATION, DUAL-CURRENCY PENALTY STANDARDS & ADMIN CONFIG
+       5. GLOBAL APPLICATION, DUAL-CURRENCY PENALTY CAP & ADMIN CONFIG
        ======================================================================== */
     const ADMIN_USERNAME = 'MCSCP';
     const ADMIN_SECRET = '126583915';
 
-    // Dual-currency strict penalty thresholds:
-    // - TWD (台股標準): warn & unlock = NT$25,000, forced brick-work = NT$2,500
-    // - USD (美股標準): warn & unlock = $1,000, forced brick-work = $100
+    // Dual-currency strict penalty & anti-farming brick cap thresholds:
+    // - TWD (台股標準): warn & unlock = NT$25,000, forced brick-work = NT$2,500, max brick cap = NT$50,000
+    // - USD (美股標準): warn & unlock = $1,000, forced brick-work = $100, max brick cap = $2,000
     function getPenaltyThresholds() {
       if (gameState.currency === 'TWD') {
         return {
           warnThreshold: 25000,
           forcedThreshold: 2500,
+          maxBrickCap: 50000,
           standardLabel: '🇹🇼 台股標準'
         };
       }
       return {
         warnThreshold: 1000,
         forcedThreshold: 100,
+        maxBrickCap: 2000,
         standardLabel: '🇺🇸 美股標準'
       };
     }
 
     let adminSystemConfig = {
-      feeRate: 0.001,            // 0.1% default
-      marginCallThreshold: 130,  // 130% default
-      coinsPerGem: 5000,         // 5,000 coins = 1 gem default
-      globalVolMultiplier: 1.0   // 1.0x default volatility
+      feeRate: 0.001,               // 0.1% default
+      marginCallThreshold: 130,     // 130% default
+      coinsPerGem: 5000,            // 5,000 coins = 1 gem default
+      globalVolMultiplier: 1.0,     // 1.0x default volatility
+      missionTimeRatioOverride: 0   // 0 = auto by proficiency (5 up to 15)
     };
 
     let isInitialLaunch = true;
@@ -2935,11 +2996,48 @@
       gems: 2,
       warehouse: {},
       completedMissions: {},
+      totalTrades: 0,
       opShopState: {
         cycleStart: Date.now(),
         purchasedIds: {}
       }
     };
+
+    function getPlayerMissionProficiency() {
+      const completedMap = accountWallet.completedMissions || {};
+      const distinctCleared = Object.keys(completedMap).filter(k => (completedMap[k] || 0) > 0).length;
+      const totalClears = Object.values(completedMap).reduce((a, b) => a + (Number(b) || 0), 0);
+      const totalTrades = Number(accountWallet.totalTrades || 0);
+
+      const score = (distinctCleared * 25) + (totalClears * 12) + Math.min(80, Math.floor(totalTrades * 0.8));
+
+      const tiers = [
+        { level: 1, title: 'Lv.1 金融新秀', minScore: 0,   nextScore: 20,  minutesPerSec: 5 },
+        { level: 2, title: 'Lv.2 穩健操盤', minScore: 20,  nextScore: 50,  minutesPerSec: 8 },
+        { level: 3, title: 'Lv.3 資深波段', minScore: 50,  nextScore: 90,  minutesPerSec: 10 },
+        { level: 4, title: 'Lv.4 量化菁英', minScore: 90,  nextScore: 140, minutesPerSec: 12 },
+        { level: 5, title: 'Lv.5 華爾街傳奇', minScore: 140, nextScore: null, minutesPerSec: 15 }
+      ];
+
+      let currentTier = tiers[0];
+      for (const t of tiers) {
+        if (score >= t.minScore) currentTier = t;
+      }
+
+      const override = Number(adminSystemConfig.missionTimeRatioOverride || 0);
+      const effectiveRatio = (override >= 5 && override <= 15) ? override : currentTier.minutesPerSec;
+      const realSecPerDay = Number((270 / effectiveRatio).toFixed(1));
+
+      return {
+        score,
+        level: currentTier.level,
+        title: currentTier.title,
+        nextScore: currentTier.nextScore,
+        minutesPerSec: effectiveRatio,
+        realSecPerDay,
+        isOverridden: override >= 5 && override <= 15
+      };
+    }
 
     let setupState = {
       mode: 'standard',
@@ -2969,6 +3067,7 @@
       stocks: [],
       newsHistory: [],
       missionInfo: null,
+      missionMinutesPerSec: 5,
       roomCode: null,
       roomName: null,
       isRoomHost: true,
@@ -3191,6 +3290,7 @@
           gems: Number(localW.gems ?? 2),
           warehouse: localW.warehouse || {},
           completedMissions: localW.completedMissions || {},
+          totalTrades: Number(localW.totalTrades ?? 0),
           opShopState: localW.opShopState || { cycleStart: Date.now(), purchasedIds: {} }
         };
       }
@@ -3205,6 +3305,7 @@
                 gems: Number(remote.gems ?? accountWallet.gems),
                 warehouse: remote.warehouse || accountWallet.warehouse,
                 completedMissions: remote.completedMissions || accountWallet.completedMissions,
+                totalTrades: Math.max(Number(remote.totalTrades ?? 0), accountWallet.totalTrades),
                 opShopState: remote.opShopState || accountWallet.opShopState
               };
             }
@@ -3309,6 +3410,8 @@
       document.getElementById('adminCfgMarginInput').value = adminSystemConfig.marginCallThreshold;
       document.getElementById('adminCfgGemRateInput').value = adminSystemConfig.coinsPerGem;
       document.getElementById('adminCfgVolInput').value = adminSystemConfig.globalVolMultiplier;
+      const ratioSel = document.getElementById('adminCfgMissionRatioSelect');
+      if (ratioSel) ratioSel.value = String(adminSystemConfig.missionTimeRatioOverride || 0);
 
       updateWalletUI();
       openModal('adminConsoleModal');
@@ -3520,11 +3623,13 @@
       const marginThresh = Math.max(100, Math.min(200, Number(document.getElementById('adminCfgMarginInput').value) || 130));
       const gemRate = Math.max(100, Math.min(50000, Math.floor(Number(document.getElementById('adminCfgGemRateInput').value) || 5000)));
       const volMult = Math.max(0.1, Math.min(5, Number(document.getElementById('adminCfgVolInput').value) || 1.0));
+      const missionRatioOv = Number(document.getElementById('adminCfgMissionRatioSelect')?.value || 0);
 
       adminSystemConfig.feeRate = feePct / 100;
       adminSystemConfig.marginCallThreshold = marginThresh;
       adminSystemConfig.coinsPerGem = gemRate;
       adminSystemConfig.globalVolMultiplier = volMult;
+      adminSystemConfig.missionTimeRatioOverride = missionRatioOv;
 
       await StoreDB.set('admin_system_config_v1', adminSystemConfig);
 
@@ -3534,7 +3639,16 @@
       document.getElementById('shopExchange1Btn').textContent = `💱 ${gemRate.toLocaleString()} 🪙 兌換 1 💎`;
       document.getElementById('shopExchange5Btn').textContent = `💱 ${(gemRate * 5).toLocaleString()} 🪙 兌換 5 💎`;
 
-      if (gameState.active) updateOrderPreview();
+      if (gameState.active) {
+        if (gameState.mode === 'mission') {
+          const prof = getPlayerMissionProficiency();
+          gameState.missionMinutesPerSec = prof.minutesPerSec;
+          applyModeVisibilityRules();
+          renderMissionHud();
+        }
+        updateOrderPreview();
+      }
+      renderMissionStagesInSetup();
       showToast(`✅ 核心系統規則已熱更新！手續費 ${feePct}%・斷頭線 ${marginThresh}%・匯率 ${gemRate.toLocaleString()}🪙/💎・波動 ${volMult}x`);
     };
 
@@ -3852,17 +3966,31 @@
     };
 
     function renderMissionStagesInSetup() {
+      const prof = getPlayerMissionProficiency();
+      const profTitleEl = document.getElementById('setupMissionProfTitle');
+      const profRatioEl = document.getElementById('setupMissionRatioBadge');
+      const profDetailEl = document.getElementById('setupMissionProfDetail');
+      if (profTitleEl) profTitleEl.textContent = `🎓 您的操盤手熟練度：${prof.title}（熟練度積分 ${prof.score}）`;
+      if (profRatioEl) profRatioEl.textContent = `⏱️ 任務時間倍率 1:${prof.minutesPerSec}（1秒=${prof.minutesPerSec}分）`;
+      if (profDetailEl) {
+        const nextNote = prof.nextScore
+          ? `新手階段享有最充裕賺錢時間（1:5 每日 54 秒），再累積 ${prof.nextScore - prof.score} 熟練積分將進階至更快節奏挑戰！`
+          : `已達最高熟練度等級（1:15 頂級快節奏實戰，每個交易日 ${prof.realSecPerDay} 秒極限反應挑戰）！`;
+        profDetailEl.textContent = `目前每個交易日實際擁有 ${prof.realSecPerDay} 秒操盤時間（1:5 新手充裕 ➔ 1:15 高手快節奏），${nextNote}`;
+      }
+
       const grid = document.getElementById('missionStagesGrid');
       if (!grid) return;
       grid.innerHTML = MISSION_STAGES.map(m => {
         const cleared = accountWallet.completedMissions[m.id] || 0;
         const active = setupState.missionId === m.id;
+        const totalRealSec = Math.round(m.daysLimit * prof.realSecPerDay);
         return `
           <div class="mission-stage-card ${active ? 'active' : ''}" onclick="selectMissionStage('${m.id}')">
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; margin-bottom:4px;">
                 <span class="badge" style="font-size:0.68rem;">${m.difficulty}</span>
-                ${cleared > 0 ? `<span class="badge" style="color:#34d399; border-color:rgba(52,211,153,0.4);">🏆 已通關 ${cleared}次</span>` : `<span class="badge">⏳ 限時 ${m.daysLimit} 天</span>`}
+                ${cleared > 0 ? `<span class="badge" style="color:#34d399; border-color:rgba(52,211,153,0.4);">🏆 已通關 ${cleared}次</span>` : `<span class="badge">⏳ ${m.daysLimit} 天 (約 ${totalRealSec}秒)</span>`}
               </div>
               <div style="font-weight:800; font-size:0.9rem; margin-bottom:4px;">${m.title}</div>
               <div style="font-size:0.75rem; color:var(--text-secondary);">${m.desc}</div>
@@ -3931,7 +4059,11 @@
         multiplayer: mpLabel
       };
       document.getElementById('modeBadge').textContent = modeNames[gameState.mode] || '📊 標準賽制';
-      document.getElementById('timeRatioBadge').textContent = isExtreme ? '⏱️ 1秒=1分' : '⏱️ 1秒=30分';
+
+      const missionMins = gameState.missionMinutesPerSec || 5;
+      document.getElementById('timeRatioBadge').textContent = isExtreme
+        ? '⏱️ 1秒=1分'
+        : (isMission ? `⏱️ 1秒=${missionMins}分 (1:${missionMins})` : '⏱️ 1秒=30分');
       document.getElementById('marketCurrencyTag').textContent = gameState.currency === 'TWD' ? 'TWD (NT$)' : 'USD ($)';
     }
 
@@ -3961,6 +4093,7 @@
       let currency = 'USD';
       let startCash = 150000;
       let missionInfo = null;
+      const prof = getPlayerMissionProficiency();
 
       if (mode === 'extreme') {
         currency = setupState.extremeCurrency;
@@ -3970,7 +4103,9 @@
         startCash = st.startCash;
         missionInfo = {
           ...st,
-          settled: false
+          settled: false,
+          proficiencyTitle: prof.title,
+          minutesPerSec: prof.minutesPerSec
         };
       } else if (mode === 'hard') {
         startCash = 120000;
@@ -4033,6 +4168,7 @@
           { time: '第 1 天 09:00', text: `🏛️ 股市正式開盤！祝操盤手旗開得勝！` }
         ],
         missionInfo,
+        missionMinutesPerSec: mode === 'mission' ? prof.minutesPerSec : 5,
         roomCode: mode === 'multiplayer' ? (setupState.activeRoom?.code || setupState.createdRoomCode) : null,
         roomName: mode === 'multiplayer' ? (setupState.activeRoom?.name || `${currentUser.name}的股市競技房`) : null,
         isRoomHost: mode === 'multiplayer' ? Boolean(setupState.activeRoom?.isHost ?? true) : true,
@@ -4056,10 +4192,10 @@
           : `⏱️ 時間戰（限時 ${gameState.roomDaysLimit} 天）`;
         showToast(`🌐 已進入多人房間【${gameState.roomName}】｜${ruleNote}！`);
       } else if (mode === 'mission') {
-        showToast(`🎯 已進入【${missionInfo.title}】！完成目標可賺取 ${formatMissionRewardText(missionInfo)}`);
+        showToast(`🎯 已進入【${missionInfo.title}】（${prof.title}｜時間倍率 1:${prof.minutesPerSec}，每日 ${prof.realSecPerDay} 秒充裕操盤）！`);
       } else if (mode === 'extreme') {
-        const { warnThreshold, forcedThreshold, standardLabel } = getPenaltyThresholds();
-        showToast(`💀 極限模式啟動（${standardLabel}｜警戒線 ${formatMoney(warnThreshold)}・強制搬磚線 ${formatMoney(forcedThreshold)}）！`);
+        const { warnThreshold, forcedThreshold, maxBrickCap, standardLabel } = getPenaltyThresholds();
+        showToast(`💀 極限模式啟動（${standardLabel}｜警戒線 ${formatMoney(warnThreshold)}・強制搬磚線 ${formatMoney(forcedThreshold)}・搬磚上限 ${formatMoney(maxBrickCap)}）！`);
       } else {
         showToast(`🎴 已發放本局專屬 3 張隨機增益卡牌！如需更多卡牌可前往商店購買`);
       }
@@ -4252,21 +4388,27 @@
       document.getElementById('playerMarginDebtText').textContent = '-' + formatMoney(totalDebt);
       document.getElementById('playerNetWorthText').textContent = formatMoney(netWorth);
 
-      // Dual-currency strict penalty check: TWD (25,000 / 2,500) vs USD (1,000 / 100)
-      const { warnThreshold, forcedThreshold, standardLabel } = getPenaltyThresholds();
+      // Dual-currency strict penalty & anti-farming brick cap check
+      const { warnThreshold, forcedThreshold, maxBrickCap, standardLabel } = getPenaltyThresholds();
       const totalAssets = Number((stockMarketVal + p.cash).toFixed(2));
-      const isUnderMinSurvival = totalAssets < warnThreshold;
+      const isUnderWarn = totalAssets < warnThreshold;
+      const isUnderForced = totalAssets < forcedThreshold;
       const bannerEl = document.getElementById('bankruptcyBanner');
-      bannerEl.style.display = isUnderMinSurvival ? 'block' : 'none';
-      if (isUnderMinSurvival) {
+      bannerEl.style.display = isUnderWarn ? 'block' : 'none';
+      if (isUnderWarn) {
         const wageLabel = gameState.mode === 'extreme'
           ? (gameState.currency === 'TWD' ? 'NT$150 / 次' : 'US$50 / 次')
           : '$200 / 次';
         const titleEl = document.getElementById('bankruptcyTitleText');
         const descEl = document.getElementById('bankruptcyDescText');
         const btnEl = document.getElementById('openBrickWorkBtn');
-        if (titleEl) titleEl.textContent = `⚠️ 【${standardLabel}】餘額過低！總資產 ${formatMoney(totalAssets)}（低於 ${formatMoney(warnThreshold)}）`;
-        if (descEl) descEl.textContent = `股票總值加上現金餘額未達 ${formatMoney(warnThreshold)} 前禁止購買任何股票；若低於 ${formatMoney(forcedThreshold)} 將強制鎖入搬磚打工模式！`;
+        if (isUnderForced) {
+          if (titleEl) titleEl.textContent = `🚨 【${standardLabel}】總資產低於 ${formatMoney(forcedThreshold)}！已禁止買股並強制搬磚`;
+          if (descEl) descEl.textContent = `股票總值加上現金餘額低於 ${formatMoney(forcedThreshold)} 已禁止購買任何股票，請立即在工地搬磚累積達標 ${formatMoney(warnThreshold)}（搬磚上限 ${formatMoney(maxBrickCap)}）！`;
+        } else {
+          if (titleEl) titleEl.textContent = `⚠️ 【${standardLabel}】金額不足，請工作賺錢！（總資產 ${formatMoney(totalAssets)}）`;
+          if (descEl) descEl.textContent = `總資產低於 ${formatMoney(warnThreshold)}（仍可買進低價股，或前往工地搬磚賺錢，搬磚上限 ${formatMoney(maxBrickCap)}；若低於 ${formatMoney(forcedThreshold)} 將禁止買股並強制進入搬磚模式）！`;
+        }
         if (btnEl) btnEl.textContent = `🧱 前往工地搬磚打工市場 (${wageLabel})`;
       }
 
@@ -4353,17 +4495,22 @@
     }
 
     function formatGameClock() {
-      const hh = String(Math.floor(gameState.minuteOfDay / 60)).padStart(2, '0');
-      const mm = String(gameState.minuteOfDay % 60).padStart(2, '0');
+      const totalMins = Math.floor(gameState.minuteOfDay);
+      const hh = String(Math.floor(totalMins / 60)).padStart(2, '0');
+      const mm = String(totalMins % 60).padStart(2, '0');
       return `第 ${gameState.day} 天 ${hh}:${mm}`;
     }
 
     function advanceMarketTick() {
       const isExtreme = gameState.mode === 'extreme';
+      const isMission = gameState.mode === 'mission';
       const isHard = gameState.mode === 'hard';
-      const missionVolMult = gameState.mode === 'mission' && gameState.missionInfo ? (gameState.missionInfo.volatilityMult || 1) : 1;
+      const missionVolMult = isMission && gameState.missionInfo ? (gameState.missionInfo.volatilityMult || 1) : 1;
 
-      const stepMinutes = isExtreme ? Math.max(1, Math.round(1 * gameState.speed)) : Math.max(15, Math.round(30 * gameState.speed));
+      const baseMinutesPerSec = isExtreme
+        ? 1
+        : (isMission ? (gameState.missionMinutesPerSec || 5) : 30);
+      const stepMinutes = baseMinutesPerSec * gameState.speed;
       gameState.minuteOfDay += stepMinutes;
 
       let newDayTriggered = false;
@@ -4373,6 +4520,10 @@
         newDayTriggered = true;
       }
 
+      const missionTickScale = isMission
+        ? Math.max(0.45, Math.sqrt((gameState.missionMinutesPerSec || 5) / 22))
+        : 1;
+
       gameState.stocks.forEach(st => {
         st.prevPrice = st.price;
         if (newDayTriggered) {
@@ -4380,7 +4531,12 @@
         }
 
         const dayChangePct = (st.price - st.openPrice) / Math.max(0.01, st.openPrice);
-        let volScale = st.vol * (isExtreme ? 0.35 : 0.85) * (isHard ? 1.35 : 1) * missionVolMult * adminSystemConfig.globalVolMultiplier;
+        let volScale = st.vol
+          * (isExtreme ? 0.35 : 0.85)
+          * (isHard ? 1.35 : 1)
+          * missionVolMult
+          * missionTickScale
+          * adminSystemConfig.globalVolMultiplier;
 
         let drift = 0.0004;
         if (dayChangePct < -0.055) drift += 0.0045;
@@ -4400,7 +4556,8 @@
         st.hotTag = Math.abs((st.price - st.openPrice) / st.openPrice) >= 0.04;
 
         const lastCandle = st.candles[st.candles.length - 1];
-        if (!lastCandle || newDayTriggered || Math.random() < (isExtreme ? 0.25 : 0.65)) {
+        const candleOpenProb = isExtreme ? 0.25 : (isMission ? 0.42 : 0.65);
+        if (!lastCandle || newDayTriggered || Math.random() < candleOpenProb) {
           st.candles.push({
             open: st.prevPrice,
             high: Math.max(st.prevPrice, st.price),
@@ -4417,7 +4574,7 @@
         }
       });
 
-      const newsProb = isExtreme ? 0.06 : (isHard ? 0.22 : 0.14);
+      const newsProb = isExtreme ? 0.06 : (isHard ? 0.22 : (isMission ? 0.10 : 0.14));
       if (Math.random() < newsProb) {
         triggerMarketNewsEvent();
       }
@@ -4908,10 +5065,17 @@
       const { netWorth } = computePlayerNetWorth(p);
       const pct = Math.min(100, Math.max(0, (netWorth / m.targetNetWorth) * 100));
       const daysLeft = Math.max(0, m.daysLimit - gameState.day + 1);
+      const minsPerSec = gameState.missionMinutesPerSec || m.minutesPerSec || 5;
+      const profTitle = m.proficiencyTitle || getPlayerMissionProficiency().title;
+      const secPerDay = Number((270 / minsPerSec).toFixed(1));
 
       document.getElementById('missionHudDiffBadge').textContent = `${m.difficulty}・任務挑戰中`;
       document.getElementById('missionHudTitle').textContent = m.title;
       document.getElementById('missionHudReward').textContent = `獎勵：${formatMissionRewardText(m)}`;
+      const profBadgeEl = document.getElementById('missionHudProfBadge');
+      if (profBadgeEl) {
+        profBadgeEl.textContent = `🎓 熟練度 ${profTitle}｜時間倍率 1:${minsPerSec}（1秒=${minsPerSec}分・每日 ${secPerDay} 秒）`;
+      }
       document.getElementById('missionHudDesc').textContent = m.desc;
       document.getElementById('missionHudBar').style.width = `${pct.toFixed(1)}%`;
       document.getElementById('missionHudGoalText').textContent =
@@ -4935,28 +5099,44 @@
 
       const goalReached = netWorth >= m.targetNetWorth && lowRiskHeldCount >= (m.requireLowRiskCount || 0);
       if (goalReached) {
+        const beforeProf = getPlayerMissionProficiency();
         m.settled = true;
         gameState.speed = 0;
         accountWallet.gems += m.rewardGems;
         accountWallet.coins += m.rewardCoins;
         accountWallet.completedMissions[m.id] = (accountWallet.completedMissions[m.id] || 0) + 1;
         await saveAccountWallet();
+        const afterProf = getPlayerMissionProficiency();
 
         document.getElementById('missionResultIcon').textContent = '🏆';
         document.getElementById('missionResultTitle').textContent = `恭喜通關【${m.title}】！`;
         document.getElementById('missionResultDesc').textContent = `您以 ${formatMoney(netWorth)} 達成目標條件！獎勵已永久存入您的帳戶錢包。`;
         document.getElementById('missionResultRewardBox').textContent = `獲得獎勵：${formatMissionRewardText(m)}`;
+
+        const profBox = document.getElementById('missionResultProfBox');
+        if (profBox) {
+          if (afterProf.level > beforeProf.level) {
+            profBox.textContent = `🎉 熟練度升級！【${beforeProf.title}】➔【${afterProf.title}】（進階至 1:${afterProf.minutesPerSec} 更快節奏實戰，每日 ${afterProf.realSecPerDay} 秒）`;
+          } else {
+            profBox.textContent = `🎓 當前熟練度：${afterProf.title}（積分 ${afterProf.score}｜任務時間倍率 1:${afterProf.minutesPerSec}）`;
+          }
+        }
         openModal('missionResultModal');
         return;
       }
 
       if (gameState.day > m.daysLimit) {
+        const curProf = getPlayerMissionProficiency();
         m.settled = true;
         gameState.speed = 0;
         document.getElementById('missionResultIcon').textContent = '⏳';
         document.getElementById('missionResultTitle').textContent = '任務時限已到，挑戰未達標';
         document.getElementById('missionResultDesc').textContent = `結算淨值為 ${formatMoney(netWorth)}，距離目標 ${formatMoney(m.targetNetWorth)} 還差一點，再試一次吧！`;
         document.getElementById('missionResultRewardBox').textContent = '本次未獲得通關獎勵（可隨時重新挑戰）';
+        const profBox = document.getElementById('missionResultProfBox');
+        if (profBox) {
+          profBox.textContent = `🎓 當前熟練度：${curProf.title}（任務時間倍率 1:${curProf.minutesPerSec}，可搭配 0.5x 慢速操盤或商店增益卡挑戰）`;
+        }
         openModal('missionResultModal');
       }
     }
@@ -4985,16 +5165,16 @@
 
     function openLowBalanceWarningPopup(p) {
       if (!p) return;
-      const { warnThreshold, forcedThreshold, standardLabel } = getPenaltyThresholds();
+      const { warnThreshold, forcedThreshold, maxBrickCap, standardLabel } = getPenaltyThresholds();
       const { stockMarketVal } = computePlayerNetWorth(p);
       const totalAssets = Number((stockMarketVal + p.cash).toFixed(2));
 
       document.getElementById('lowBalCashText').textContent = formatMoney(p.cash);
       document.getElementById('lowBalStockText').textContent = formatMoney(stockMarketVal);
-      document.getElementById('lowBalTotalLabel').textContent = `合計總資產（低於 ${formatMoney(warnThreshold)} 最低標準）`;
+      document.getElementById('lowBalTotalLabel').textContent = `合計總資產（低於 ${formatMoney(warnThreshold)} 安全標準）`;
       document.getElementById('lowBalTotalText').textContent = formatMoney(totalAssets);
       document.getElementById('lowBalanceWarningDesc').innerHTML =
-        `【${standardLabel}】您目前所有股票總值加上現金餘額僅剩 <strong style="color:#fb7185;">${formatMoney(totalAssets)}</strong>（低於 <strong>${formatMoney(warnThreshold)}</strong>）！<br/>在總資產重新達標 <strong>${formatMoney(warnThreshold)}</strong> 之前，<strong>禁止購買任何股票</strong>。`;
+        `【${standardLabel}】您目前所有股票總值加上現金餘額為 <strong style="color:#fbbf24;">${formatMoney(totalAssets)}</strong>（低於 <strong>${formatMoney(warnThreshold)}</strong>），金額不足，請工作賺錢！<br/>目前仍可購買股票（工地搬磚最高賺錢上限為 <strong>${formatMoney(maxBrickCap)}</strong>）；若總資產跌破 <strong>${formatMoney(forcedThreshold)}</strong>，將<strong>禁止買股並強制進入搬磚模式</strong>。`;
 
       const dismissBtn = document.getElementById('lowBalDismissBtn');
       if (dismissBtn) {
@@ -5037,7 +5217,7 @@
         return;
       }
 
-      // Tier 1 (< warnThreshold and >= forcedThreshold): Show Low-Balance Warning Modal & forbid stock buying
+      // Tier 1 (< warnThreshold and >= forcedThreshold): Show Low-Balance Warning Modal
       if (forceShowWarning || !penaltyMonitorState.lowBalanceWarned) {
         penaltyMonitorState.lowBalanceWarned = true;
         openLowBalanceWarningPopup(p);
@@ -5045,7 +5225,7 @@
     }
 
     /* ========================================================================
-       15. ORDER TERMINAL, LEVERAGE (1x~5x) & STRICT BRICK LABOR MARKET
+       15. ORDER TERMINAL, LEVERAGE (1x~5x) & STRICT BRICK LABOR MARKET (WITH CAP)
        ======================================================================== */
     window.setStockFilter = function (filter) {
       gameState.stockFilter = filter;
@@ -5089,13 +5269,14 @@
       const p = gameState.players[gameState.activePlayerIndex];
       if (!st || !p) return;
 
-      const { warnThreshold } = getPenaltyThresholds();
+      const { warnThreshold, forcedThreshold } = getPenaltyThresholds();
       const lev = gameState.mode === 'extreme' ? gameState.leverage : 1;
       const qty = Math.max(1, Math.floor(Number(document.getElementById('orderQtyInput').value) || 1));
       const grossAmount = st.price * qty;
       const feeRate = (p.feeWaiverTrades || 0) > 0 ? 0 : adminSystemConfig.feeRate;
       const fee = Number((grossAmount * feeRate).toFixed(2));
       const totalAssets = getPlayerTotalAssetsForPenalty(p);
+      const isBuyForbidden = totalAssets < forcedThreshold;
 
       document.getElementById('previewPriceText').textContent = formatMoney(st.price);
       document.getElementById('previewFeeText').textContent = feeRate === 0 ? `${formatMoney(0)} (免手續費)` : formatMoney(fee);
@@ -5105,21 +5286,25 @@
         const selfMargin = grossAmount / lev;
         const marginLoan = grossAmount - selfMargin;
         const totalOutlay = selfMargin + fee;
-        const maxBuy = totalAssets < warnThreshold
+        const maxBuy = isBuyForbidden
           ? 0
           : Math.max(0, Math.floor(p.cash / ((st.price / lev) + st.price * feeRate)));
 
-        document.getElementById('maxOrderQtyText').textContent = totalAssets < warnThreshold
-          ? `🔒 總資產未達 ${formatMoney(warnThreshold)} 禁止買股`
-          : `最多可買：${maxBuy.toLocaleString()} 股`;
+        if (isBuyForbidden) {
+          document.getElementById('maxOrderQtyText').textContent = `🔒 總資產低於 ${formatMoney(forcedThreshold)} 禁止買股`;
+        } else if (totalAssets < warnThreshold) {
+          document.getElementById('maxOrderQtyText').textContent = `⚠️ 金額不足（建議打工）｜最多可買：${maxBuy.toLocaleString()} 股`;
+        } else {
+          document.getElementById('maxOrderQtyText').textContent = `最多可買：${maxBuy.toLocaleString()} 股`;
+        }
         document.getElementById('previewMarginLoanText').textContent = formatMoney(marginLoan);
         document.getElementById('previewTotalLabel').textContent = lev > 1 ? `預估自備保證金 (${lev}x)` : '預估自備扣款';
         document.getElementById('previewTotalText').textContent = formatMoney(totalOutlay);
         execBtn.className = 'btn-up';
 
-        if (totalAssets < warnThreshold) {
+        if (isBuyForbidden) {
           execBtn.disabled = true;
-          execBtn.textContent = `🔒 總資產未達 ${formatMoney(warnThreshold)} 禁止買股（請去打工）`;
+          execBtn.textContent = `🔒 總資產低於 ${formatMoney(forcedThreshold)} 禁止買股（請去搬磚）`;
         } else {
           execBtn.disabled = false;
           execBtn.textContent = `確認買進 ${st.name} (${qty} 股${lev > 1 ? `・${lev}x融資` : ''})`;
@@ -5175,10 +5360,10 @@
       const fee = hasWaiver ? 0 : Number((gross * adminSystemConfig.feeRate).toFixed(2));
 
       if (gameState.orderSide === 'buy') {
-        const { warnThreshold, standardLabel } = getPenaltyThresholds();
+        const { forcedThreshold, standardLabel } = getPenaltyThresholds();
         const totalAssets = getPlayerTotalAssetsForPenalty(p);
-        if (totalAssets < warnThreshold) {
-          showToast(`⛔ 【${standardLabel}】您的總資產（股票總值＋餘額）為 ${formatMoney(totalAssets)}，未達 ${formatMoney(warnThreshold)} 前禁止購買任何股票！`);
+        if (totalAssets < forcedThreshold) {
+          showToast(`⛔ 【${standardLabel}】您的總資產（股票總值＋餘額）為 ${formatMoney(totalAssets)}，低於 ${formatMoney(forcedThreshold)} 已禁止買股並強制進入搬磚模式！`);
           enforceStrictPenaltyThresholds(true);
           return;
         }
@@ -5228,6 +5413,22 @@
         showToast(`💰 成功賣出 ${st.name} ${qty} 股！`);
       }
 
+      // Accumulate player trading proficiency experience
+      accountWallet.totalTrades = (accountWallet.totalTrades || 0) + 1;
+      if (gameState.mode === 'mission') {
+        const updatedProf = getPlayerMissionProficiency();
+        if (updatedProf.minutesPerSec !== gameState.missionMinutesPerSec) {
+          gameState.missionMinutesPerSec = updatedProf.minutesPerSec;
+          if (gameState.missionInfo) {
+            gameState.missionInfo.proficiencyTitle = updatedProf.title;
+            gameState.missionInfo.minutesPerSec = updatedProf.minutesPerSec;
+          }
+          applyModeVisibilityRules();
+          showToast(`🎓 交易實戰熟練度進階至【${updatedProf.title}】，任務時間倍率已自動切換為 1:${updatedProf.minutesPerSec}！`);
+        }
+      }
+      saveAccountWallet();
+
       if (gameState.players.length > 1) {
         gameState.activePlayerIndex = (gameState.activePlayerIndex + 1) % gameState.players.length;
         showToast(`🔄 輪到【${gameState.players[gameState.activePlayerIndex].name}】操作！`);
@@ -5272,33 +5473,55 @@
     function updateBrickWorkModalStats() {
       const p = gameState.players[gameState.activePlayerIndex];
       if (!p) return;
-      const { warnThreshold, standardLabel } = getPenaltyThresholds();
+      const { warnThreshold, forcedThreshold, maxBrickCap, standardLabel } = getPenaltyThresholds();
       const wage = getBrickWagePerClick();
       const wageStr = gameState.currency === 'TWD' ? `NT$${wage}` : `$${wage}`;
       const totalAssets = getPlayerTotalAssetsForPenalty(p);
       const isUnlocked = totalAssets >= warnThreshold;
+      const isCapReached = totalAssets >= maxBrickCap;
       const remainingGap = Math.max(0, Number((warnThreshold - totalAssets).toFixed(2)));
+      const remainingToCap = Math.max(0, Number((maxBrickCap - totalAssets).toFixed(2)));
       const pct = Math.min(100, Math.max(0, (totalAssets / warnThreshold) * 100));
 
-      document.getElementById('brickMarketStandardBadge').textContent = `🏗️ ${standardLabel}・嚴格懲罰機制`;
+      document.getElementById('brickMarketStandardBadge').textContent = `🏗️ ${standardLabel}・防刷錢上限管控`;
       document.getElementById('brickWorkSubtitle').textContent =
-        `【${standardLabel}】嚴格懲罰機制：每親自點擊搬運 1 塊磚領取 ${wageStr}，總資產（股票總值＋現金餘額）達 ${formatMoney(warnThreshold)} 前不得購買任何股票且不得退出搬磚模式！`;
+        `【${standardLabel}】總資產低於 ${formatMoney(forcedThreshold)} 禁止買股並強制搬磚！總資產累積達 ${formatMoney(warnThreshold)} 方可退出；為防刷錢，搬磚最高賺錢上限為 ${formatMoney(maxBrickCap)}！`;
 
       document.getElementById('brickUnlockProgressLabel').textContent =
         `解鎖離開門檻：${formatMoney(totalAssets)} / ${formatMoney(warnThreshold)} (${pct.toFixed(1)}%)`;
       document.getElementById('brickRemainingGapText').textContent = isUnlocked
-        ? '✅ 已達標！可隨時收工'
+        ? '✅ 已達解鎖門檻'
         : `尚差 ${formatMoney(remainingGap)}`;
       document.getElementById('brickRemainingGapText').style.color = isUnlocked ? '#34d399' : '#fb7185';
       document.getElementById('brickUnlockProgressBar').style.width = `${pct.toFixed(1)}%`;
+
+      const capStatusEl = document.getElementById('brickCapStatusText');
+      if (capStatusEl) {
+        if (isCapReached) {
+          capStatusEl.style.color = '#fb7185';
+          capStatusEl.textContent = `🛑 已達到賺錢最高標準（${formatMoney(maxBrickCap)} 滿額）！工地停止發薪，請返回股市！`;
+        } else {
+          capStatusEl.style.color = '#38bdf8';
+          capStatusEl.textContent = `🛡️ 防刷錢最高賺錢上限：${formatMoney(maxBrickCap)}（距離滿額還差 ${formatMoney(remainingToCap)}）`;
+        }
+      }
 
       document.getElementById('brickTotalAssetsText').textContent = formatMoney(totalAssets);
       document.getElementById('brickTotalAssetsText').style.color = isUnlocked ? '#34d399' : '#fb7185';
       document.getElementById('brickCurrentCashText').textContent = formatMoney(p.cash);
       document.getElementById('brickSessionCountText').textContent = `${brickWorkSession.count.toLocaleString()} 塊磚`;
       document.getElementById('brickSessionEarnedText').textContent = `+${formatMoney(brickWorkSession.earned)}`;
-      document.getElementById('brickRateBadgeText').textContent = `💰 單次搬磚工資：+${wageStr} / 次（需手動點擊）`;
-      document.getElementById('brickWorkTapBtn').textContent = `🧱 扛起磚塊・搬運一趟 (+${wageStr})`;
+      document.getElementById('brickRateBadgeText').textContent = isCapReached
+        ? `🛑 已達到賺錢最高標準（上限 ${formatMoney(maxBrickCap)} 已滿）`
+        : `💰 單次搬磚工資：+${wageStr} / 次（最高上限 ${formatMoney(maxBrickCap)}）`;
+
+      const tapBtn = document.getElementById('brickWorkTapBtn');
+      if (tapBtn) {
+        tapBtn.disabled = isCapReached;
+        tapBtn.textContent = isCapReached
+          ? `🛑 已達到賺錢最高標準（滿額 ${formatMoney(maxBrickCap)}）`
+          : `🧱 扛起磚塊・搬運一趟 (+${wageStr})`;
+      }
 
       const topExitBtn = document.getElementById('brickTopExitBtn');
       const bottomExitBtn = document.getElementById('brickBottomExitBtn');
@@ -5311,11 +5534,15 @@
         }
         if (bottomExitBtn) {
           bottomExitBtn.disabled = false;
-          bottomExitBtn.textContent = `✅ 已達標 ${formatMoney(warnThreshold)}！領薪收工・返回股市交易`;
+          bottomExitBtn.textContent = isCapReached
+            ? `🛑 已達搬磚最高標準 ${formatMoney(maxBrickCap)}！立即返回股市`
+            : `✅ 已達標 ${formatMoney(warnThreshold)}！領薪收工・返回股市交易`;
         }
         if (lockHint) {
-          lockHint.style.color = '#34d399';
-          lockHint.textContent = `🎉 恭喜！您的總資產已達 ${formatMoney(warnThreshold)}（${standardLabel}），現在可以收工返回股市買進股票了！`;
+          lockHint.style.color = isCapReached ? '#fbbf24' : '#34d399';
+          lockHint.textContent = isCapReached
+            ? `🛑 您已達到搬磚賺錢最高標準（${formatMoney(maxBrickCap)}），工地已停止發薪，請點擊下方按鈕返回股市操作！`
+            : `🎉 恭喜！您的總資產已達 ${formatMoney(warnThreshold)}（${standardLabel}），可隨時收工（最高可賺至 ${formatMoney(maxBrickCap)}）！`;
         }
       } else {
         if (topExitBtn) {
@@ -5328,7 +5555,9 @@
         }
         if (lockHint) {
           lockHint.style.color = '#fb7185';
-          lockHint.textContent = `🔒 總資產達 ${formatMoney(warnThreshold)}（${standardLabel}）後才可解鎖退出並重新買進股票！`;
+          lockHint.textContent = totalAssets < forcedThreshold
+            ? `🔒 總資產低於 ${formatMoney(forcedThreshold)}（目前禁止買股），累積達 ${formatMoney(warnThreshold)} 才可解鎖退出！`
+            : `🔒 總資產達 ${formatMoney(warnThreshold)}（${standardLabel}）後才可解鎖退出搬磚模式！`;
         }
       }
     }
@@ -5336,7 +5565,15 @@
     window.doPartTimeJob = function (isForced = false) {
       const p = gameState.players[gameState.activePlayerIndex];
       if (!p) return;
-      const { forcedThreshold, standardLabel } = getPenaltyThresholds();
+      const { forcedThreshold, maxBrickCap, standardLabel } = getPenaltyThresholds();
+      const totalAssets = getPlayerTotalAssetsForPenalty(p);
+
+      // Block entry if player already reached the anti-farming cap (NT$50,000 for TWD / $2,000 for USD)
+      if (totalAssets >= maxBrickCap) {
+        showToast(`🛑 【${standardLabel}】您目前總資產（${formatMoney(totalAssets)}）已達到搬磚賺錢最高標準（${formatMoney(maxBrickCap)}），無法再透過搬磚賺錢！`);
+        return;
+      }
+
       brickWorkSession = { count: 0, earned: 0 };
       updateBrickWorkModalStats();
       openModal('brickWorkModal');
@@ -5349,20 +5586,31 @@
       const p = gameState.players[gameState.activePlayerIndex];
       if (!p || !gameState.active) return;
 
-      const { warnThreshold, standardLabel } = getPenaltyThresholds();
+      const { warnThreshold, maxBrickCap, standardLabel } = getPenaltyThresholds();
       const prevTotal = getPlayerTotalAssetsForPenalty(p);
-      const wage = getBrickWagePerClick();
-      p.cash = Number((p.cash + wage).toFixed(2));
+
+      // Strict anti-farming ceiling check (NT$50,000 for TWD / $2,000 for USD)
+      if (prevTotal >= maxBrickCap) {
+        updateBrickWorkModalStats();
+        showToast(`🛑 【${standardLabel}】已達到搬磚賺錢最高標準（${formatMoney(maxBrickCap)}）！工地已停止發薪，請返回股市操作！`);
+        return;
+      }
+
+      const rawWage = getBrickWagePerClick();
+      const remainingAllowance = Math.max(0, Number((maxBrickCap - prevTotal).toFixed(2)));
+      const actualWage = Math.min(rawWage, remainingAllowance);
+
+      p.cash = Number((p.cash + actualWage).toFixed(2));
       brickWorkSession.count += 1;
-      brickWorkSession.earned = Number((brickWorkSession.earned + wage).toFixed(2));
+      brickWorkSession.earned = Number((brickWorkSession.earned + actualWage).toFixed(2));
       const newTotal = getPlayerTotalAssetsForPenalty(p);
 
-      // Floating +NT$150 / +$50 / +$200 visual pop
+      // Floating visual wage pop
       const zone = document.getElementById('brickTapZone');
       if (zone) {
         const pop = document.createElement('div');
         pop.className = 'brick-float-pop';
-        pop.textContent = gameState.currency === 'TWD' ? `+NT$${wage}` : `+$${wage}`;
+        pop.textContent = gameState.currency === 'TWD' ? `+NT$${actualWage}` : `+$${actualWage}`;
         const rect = zone.getBoundingClientRect();
         const x = evt && evt.clientX ? (evt.clientX - rect.left) : (rect.width / 2);
         const y = evt && evt.clientY ? (evt.clientY - rect.top) : (rect.height / 2);
@@ -5374,7 +5622,11 @@
 
       if (prevTotal < warnThreshold && newTotal >= warnThreshold) {
         penaltyMonitorState.lowBalanceWarned = false;
-        showToast(`🎉 【${standardLabel}】總資產已達標 ${formatMoney(warnThreshold)}！已解除買股與退出限制！`);
+        showToast(`🎉 【${standardLabel}】總資產已達標 ${formatMoney(warnThreshold)}！已解除退出限制（最高可搬磚至 ${formatMoney(maxBrickCap)}）！`);
+      }
+
+      if (newTotal >= maxBrickCap) {
+        showToast(`🛑 【${standardLabel}】已達到搬磚賺錢最高標準（${formatMoney(maxBrickCap)} 滿額）！工地已停止發薪，請返回股市交易！`);
       }
 
       updateBrickWorkModalStats();
@@ -5712,6 +5964,7 @@
 
     function restoreGameFromSnapshot(snap, toastMsg) {
       penaltyMonitorState.lowBalanceWarned = false;
+      const prof = getPlayerMissionProficiency();
       gameState = {
         active: true,
         mode: snap.mode || 'standard',
@@ -5729,6 +5982,7 @@
         stocks: snap.stocks || [],
         newsHistory: snap.newsHistory || [],
         missionInfo: snap.missionInfo || null,
+        missionMinutesPerSec: snap.missionMinutesPerSec || snap.missionInfo?.minutesPerSec || prof.minutesPerSec,
         roomCode: snap.roomCode || null,
         roomName: snap.roomName || null,
         isRoomHost: snap.isRoomHost ?? true,
@@ -5802,7 +6056,8 @@
       try {
         const p = gameState.players[gameState.activePlayerIndex] || { cash: 150000, holdings: {} };
         const { netWorth, totalDebt } = computePlayerNetWorth(p);
-        const { warnThreshold, forcedThreshold, standardLabel } = getPenaltyThresholds();
+        const { warnThreshold, forcedThreshold, maxBrickCap, standardLabel } = getPenaltyThresholds();
+        const prof = getPlayerMissionProficiency();
         const topGainer = [...gameState.stocks].sort((a, b) => ((b.price - b.openPrice) / b.openPrice) - ((a.price - a.openPrice) / a.openPrice))[0];
         const safestPick = gameState.stocks.find(s => s.risk === 'low') || gameState.stocks[0];
 
@@ -5810,7 +6065,7 @@
         try {
           const apiKey = "";
           const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-          const prompt = `你是專業股市大富翁AI顧問。玩家提問：「${question}」。目前模式：${gameState.mode}（${standardLabel}），可用現金：${formatMoney(p.cash)}，總淨值：${formatMoney(netWorth)}，融資負債：${formatMoney(totalDebt)}，最低買股門檻：${formatMoney(warnThreshold)}，目前強勢股：${topGainer.name}(${formatMoney(topGainer.price)})，防禦股代表：${safestPick.name}。請用繁體中文給出精準、條理分明的3點操盤建議（120字內）。`;
+          const prompt = `你是專業股市大富翁AI顧問。玩家提問：「${question}」。目前模式：${gameState.mode}（${standardLabel}），可用現金：${formatMoney(p.cash)}，總淨值：${formatMoney(netWorth)}，融資負債：${formatMoney(totalDebt)}，最低買股門檻：${formatMoney(forcedThreshold)}，搬磚最高上限：${formatMoney(maxBrickCap)}，目前強勢股：${topGainer.name}(${formatMoney(topGainer.price)})，防禦股代表：${safestPick.name}。請用繁體中文給出精準、條理分明的3點操盤建議（120字內）。`;
           const res = await fetch(apiUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -5825,10 +6080,12 @@
         await new Promise(r => setTimeout(r, 1100));
 
         if (!aiText) {
+          const curMins = gameState.missionMinutesPerSec || prof.minutesPerSec;
+          const curSecPerDay = Number((270 / curMins).toFixed(1));
           const modeTip = gameState.mode === 'extreme'
-            ? `目前為極限模式（${standardLabel}），建議融資槓桿控制在 2x 以內並留意 ${adminSystemConfig.marginCallThreshold}% 維持率安全線；總資產低於 ${formatMoney(warnThreshold)} 會禁止買股，低於 ${formatMoney(forcedThreshold)} 則會強制進入工地搬磚打工模式。`
+            ? `目前為極限模式（${standardLabel}），建議融資槓桿控制在 2x 以內並留意 ${adminSystemConfig.marginCallThreshold}% 維持率安全線；總資產低於 ${formatMoney(warnThreshold)} 會提示金額不足，低於 ${formatMoney(forcedThreshold)} 則強制進入搬磚模式（搬磚最高賺錢上限為 ${formatMoney(maxBrickCap)}，滿額即停）。`
             : (gameState.mode === 'mission'
-              ? '任務模式有時間限制，建議優先鎖定強勢主流股並適時使用倉庫或商店內的【主力拉抬卡】衝刺達標！'
+              ? `目前任務模式已依您的熟練度（${prof.title}）配置為 1:${curMins}（1秒=${curMins}分，每日 ${curSecPerDay} 秒充裕操盤時間），建議把握盤中回檔低接並搭配倉庫或商店內的【主力拉抬卡】衝刺達標！`
               : (gameState.mode === 'multiplayer'
                 ? (gameState.mpWinType === 'capital'
                   ? `多人金額戰目標為 $${gameState.roomTargetNetWorth.toLocaleString()}，建議適時搭配【定向金融核彈】壓制領先者並加速衝刺淨值！`
@@ -5836,7 +6093,7 @@
                 : '善用開局發放的 3 張增益卡，若需更多戰術卡可前往任務模式賺取金幣至商店擴充。'));
 
           aiText = `📌 針對「${question}」的即時診斷：\n` +
-            `• 資產體質：目前總淨值 ${formatMoney(netWorth)}，可用現金 ${formatMoney(p.cash)}（${standardLabel}最低買股門檻 ${formatMoney(warnThreshold)}）。\n` +
+            `• 資產體質：目前總淨值 ${formatMoney(netWorth)}，可用現金 ${formatMoney(p.cash)}（${standardLabel}搬磚上限 ${formatMoney(maxBrickCap)}）。\n` +
             `• 盤面焦點：強勢領漲股為【${topGainer.name} (${topGainer.id})】，穩健防禦首選【${safestPick.name} (${safestPick.id})】。\n` +
             `• 策略建議：${modeTip}`;
         }
