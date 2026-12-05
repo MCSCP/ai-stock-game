@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="app-version" content="1.1.2" />
+  <meta name="app-version" content="1.1.7" />
   <meta name="theme-color" content="#0b1120" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="AI股市大富翁" />
-  <title>AI 股市大富翁模擬器 v1.1.2</title>
+  <title>AI 股市大富翁模擬器 v1.1.7</title>
 
   <!-- Google Fonts: Inter, Noto Sans TC, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,6 +18,56 @@
   <!-- Version Changelog Data (Strict 1.0.0 -> ... -> 1.2.1 -> 2.0.1 progression) -->
   <script id="appChangelogJson" type="application/json">
   [
+    {
+      "version": "1.1.7",
+      "date": "2026-12-06",
+      "title": "💱 校準台股（NT$25,000）與美股（$1,000）雙幣別懲罰門檻標準",
+      "highlights": [
+        "修正【台股市場（TWD）懲罰標準】：所有股票總值加上現金餘額低於 NT$25,000 時彈窗警告並禁止買股；低於 NT$2,500 時強制進入工地搬磚打工模式（NT$150/次），必須累積達標 NT$25,000 才可退出與買股",
+        "獨立【美股市場（USD）懲罰標準】：所有股票總值加上現金餘額低於 $1,000 時彈窗警告並禁止買股；低於 $100 時強制進入工地搬磚打工模式（US$50/次），必須累積達標 $1,000 才可退出與買股",
+        "優化【搬磚爬升過程視窗防護】：在工地搬磚累積資金期間，不再重複彈出低餘額警告遮擋點擊操作"
+      ]
+    },
+    {
+      "version": "1.1.6",
+      "date": "2026-12-06",
+      "title": "⚖️ 嚴格低餘額與破產懲罰機制（雙門檻監控與強制搬磚鎖定）",
+      "highlights": [
+        "新增【低餘額警戒線】：當所有股票總值加上現金餘額低於最低標準時，立即彈窗警告「餘額過低，請去打工賺錢」並全面禁止購買任何股票",
+        "新增【強制勞力派遣機制】：當所有股票總值加上現金餘額跌破強制門檻時，系統將強制把玩家送入「🧱 工地搬磚打工市場」",
+        "新增【達標前禁止退出鎖定】：進入搬磚打工模式後，在總資產累積達最低標準之前，嚴禁退出搬磚市場與購買任何股票"
+      ]
+    },
+    {
+      "version": "1.1.5",
+      "date": "2026-12-06",
+      "title": "🧱 極限模式「工地搬磚打工市場」破產懲罰機制實裝",
+      "highlights": [
+        "重構【極限模式破產懲罰機制】：取消一鍵領取巨額啟動金，改為點擊後開啟互動式「🧱 工地搬磚打工市場」",
+        "新增【按次計薪勞力累積】：玩家需親自逐次點擊搬運磚塊（台股市場每次 +NT$150、美股市場每次 +US$50），真實體驗資金歸零後的東山再起門檻",
+        "優化【手機連點防誤觸縮放】：搬磚按鈕啟用 touch-action: manipulation 與即時漂浮跳字反饋，並同步寫入 0.5 秒自動存檔"
+      ]
+    },
+    {
+      "version": "1.1.4",
+      "date": "2026-12-06",
+      "title": "👑 管理員專屬權限系統與即時遊戲體制微調主控台",
+      "highlights": [
+        "新增【👑 管理員模式自動驗證】：當登入帳號 MCSCP 且密碼驗證通過時，自動進入最高管理員模式並啟用專屬防護",
+        "新增【🛠️ 管理員主控台】：支援一鍵微調金幣／寶石／現金、任意修改個股與大盤漲跌、測試發放全系列卡牌（含 24H OP 神級卡）與重置限購冷卻",
+        "新增【⚙️ 系統核心規則即時熱修】：可於控制台直接微調交易手續費率、極限斷頭維持率門檻、寶石兌換金幣門檻、全域波動率與時間跳轉測試"
+      ]
+    },
+    {
+      "version": "1.1.3",
+      "date": "2026-12-06",
+      "title": "⏱️ 多人模式「時間戰 / 金額戰」回歸與玩家自訂規則系統",
+      "highlights": [
+        "補回【多人雙勝利賽制】：創建房間時可自由切換「⏱️ 時間戰（限時最高淨值勝）」或「💰 金額戰（率先達成目標淨值勝）」",
+        "新增【玩家全自訂數值】：支援快速預設按鈕與手動輸入自訂「初始本金」、「時間戰天數（1~365天）」與「金額戰目標淨值」",
+        "新增【多人戰局即時賽制看板與結算排行榜】：戰情室即時顯示當前賽制進度與倒數，達標或期滿自動結算並公布排名"
+      ]
+    },
     {
       "version": "1.1.2",
       "date": "2026-12-06",
@@ -309,7 +359,7 @@
     }
 
     /* ==========================================================================
-       2. GLOBAL RESET & SMOOTH SCROLLING (ANTI-STUTTER FOR MOBILE WEBAPK)
+       2. GLOBAL RESET & SMOOTH SCROLLING
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -412,6 +462,13 @@
       border-color: rgba(251, 113, 133, 0.45);
       color: #ffffff;
       box-shadow: 0 4px 14px rgba(244, 63, 94, 0.28);
+    }
+
+    .btn-admin {
+      background: linear-gradient(135deg, #9333ea, #ec4899);
+      border-color: rgba(244, 114, 182, 0.55);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(219, 39, 119, 0.36);
     }
 
     .btn-up {
@@ -518,6 +575,14 @@
       cursor: pointer;
     }
     html[data-theme="light"] .badge-version { color: #4f46e5; }
+
+    .badge-admin {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(236, 72, 153, 0.24));
+      border-color: rgba(244, 114, 182, 0.55);
+      color: #f472b6;
+      cursor: pointer;
+    }
+    html[data-theme="light"] .badge-admin { color: #be185d; }
 
     .badge-mode {
       background: rgba(16, 185, 129, 0.15);
@@ -738,7 +803,7 @@
     }
 
     /* ==========================================================================
-       7. MISSION MODE HUD BANNER
+       7. MISSION & MULTIPLAYER HUD BANNERS
        ========================================================================== */
     .mission-hud-card {
       background: linear-gradient(135deg, rgba(79, 70, 229, 0.18), rgba(14, 165, 233, 0.14));
@@ -892,7 +957,7 @@
     }
 
     /* ==========================================================================
-       10. OPPORTUNITY & FATE CARDS (ONE-TIME 3 CARDS + SHOP EXPANSION)
+       10. OPPORTUNITY & FATE CARDS
        ========================================================================== */
     .cards-grid {
       display: grid;
@@ -1049,7 +1114,6 @@
       max-width: 780px;
     }
 
-    /* Edge-to-Edge Fullscreen Launch Mode (Initial Login & Initial Mode Select ONLY) */
     .modal-backdrop.fullscreen-launch {
       padding: 0;
       background: var(--bg-app);
@@ -1072,12 +1136,12 @@
 
     .fullscreen-inner {
       width: 100%;
-      max-width: 680px;
+      max-width: 700px;
       margin: auto;
     }
 
     /* ==========================================================================
-       13. SHOP & MISSION CARDS GRID
+       13. SHOP, MULTIPLAYER BATTLE TYPE, ADMIN CONSOLE & BRICK WORK MARKET
        ========================================================================== */
     .mode-cards-grid {
       display: grid;
@@ -1100,6 +1164,43 @@
       border-color: var(--accent-indigo);
       background: rgba(99, 102, 241, 0.16);
       box-shadow: 0 6px 20px rgba(99, 102, 241, 0.22);
+    }
+
+    .battle-type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .battle-type-card {
+      background: var(--bg-surface-3);
+      border: 2px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .battle-type-card.active {
+      border-color: #a78bfa;
+      background: rgba(139, 92, 246, 0.18);
+      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.22);
+    }
+
+    .custom-param-box {
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .preset-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0;
     }
 
     .mission-stage-grid {
@@ -1143,6 +1244,77 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
+    }
+
+    .admin-section-card {
+      background: var(--bg-surface-2);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .admin-section-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #f472b6;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Interactive Brick-Moving Labor Market Styles */
+    .brick-tap-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 12px;
+      background: linear-gradient(145deg, rgba(217, 119, 6, 0.16), rgba(244, 63, 94, 0.12));
+      border: 1px dashed rgba(251, 191, 36, 0.5);
+      border-radius: 16px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+
+    .brick-tap-btn {
+      touch-action: manipulation;
+      width: 100%;
+      max-width: 320px;
+      padding: 18px 16px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #d97706, #ea580c);
+      border: 2px solid #fbbf24;
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(234, 88, 12, 0.42);
+      transition: transform 0.05s ease, filter 0.1s ease;
+    }
+
+    .brick-tap-btn:active {
+      transform: scale(0.93);
+      filter: brightness(1.12);
+    }
+
+    .brick-float-pop {
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 900;
+      font-size: 1rem;
+      color: #fbbf24;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+      animation: brickFloatUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes brickFloatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-48px) scale(1.15); }
     }
 
     /* ==========================================================================
@@ -1291,7 +1463,8 @@
       <div class="header-top-row">
         <div class="brand-group">
           <h1 class="brand-title">📈 AI 股市大富翁</h1>
-          <span id="versionBadge" class="badge badge-version" onclick="openChangelogModal()" title="點擊查看版本更新日誌">🏷️ v1.1.2</span>
+          <span id="versionBadge" class="badge badge-version" onclick="openChangelogModal()" title="點擊查看版本更新日誌">🏷️ v1.1.7</span>
+          <span id="adminModeBadge" class="badge badge-admin" style="display:none;" onclick="openAdminConsole()" title="點擊開啟最高管理員主控台">👑 管理員模式 (MCSCP)</span>
           <span id="modeBadge" class="badge badge-mode">📊 標準賽制</span>
           <span id="saveStatusBadge" class="badge badge-save">💾 準備就緒</span>
         </div>
@@ -1304,6 +1477,7 @@
             <span class="wallet-gem">💎 <span id="walletGemsText" class="mono">2</span> 寶石</span>
           </div>
           <button id="topShopBtn" class="btn-amber btn-sm" onclick="openShopModal()">🛒 商店 / 兌換</button>
+          <button id="adminConsoleBtn" class="btn-admin btn-sm" style="display:none;" onclick="openAdminConsole()">🛠️ 管理員主控台</button>
         </div>
       </div>
 
@@ -1316,6 +1490,8 @@
           <button class="btn-xs speed-btn active" data-speed="1" onclick="setGameSpeed(1)">1x</button>
           <button class="btn-xs speed-btn" data-speed="2" onclick="setGameSpeed(2)">2x</button>
           <button class="btn-xs speed-btn" data-speed="4" onclick="setGameSpeed(4)">4x</button>
+          <button id="adminSpeed10Btn" class="btn-xs speed-btn" style="display:none; border-color:#ec4899; color:#f472b6;" data-speed="10" onclick="setGameSpeed(10)">👑 10x</button>
+          <button id="adminSpeed20Btn" class="btn-xs speed-btn" style="display:none; border-color:#ec4899; color:#f472b6;" data-speed="20" onclick="setGameSpeed(20)">👑 20x</button>
         </div>
 
         <div class="toolbar-actions">
@@ -1361,10 +1537,14 @@
               <span id="mpHudRoleBadge" class="badge" style="background:rgba(167,139,250,0.22); color:#c4b5fd;">👑 房主</span>
               <strong id="mpHudRoomName" style="font-size:0.98rem; margin-left:6px;">多人競技房間</strong>
             </div>
-            <div style="display:flex; align-items:center; gap:6px;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span id="mpHudRuleBadge" class="badge" style="border-color:rgba(56,189,248,0.5); color:#38bdf8;">⏱️ 時間戰 (10天)</span>
               <span id="mpHudRoomCode" class="badge mono" style="border-color:rgba(167,139,250,0.5); color:#ddd6fe;">房號：VIP888</span>
               <button class="btn-xs" onclick="copyRoomCode(gameState.roomCode)">📋 複製</button>
             </div>
+          </div>
+          <div id="mpHudProgressText" style="font-size:0.78rem; font-weight:700; color:#e0e7ff; margin-bottom:6px;">
+            賽制進度：第 1 / 10 天
           </div>
           <div id="mpHudPlayersList" style="display:flex; flex-direction:column; gap:5px; font-size:0.8rem;"></div>
         </div>
@@ -1482,7 +1662,7 @@
 
           <!-- Extreme Mode Only: 1x ~ 5x Margin Leverage Selector -->
           <div id="leverageSection" style="display:none;">
-            <div style="font-size:0.76rem; color:#fbbf24; font-weight:700; margin-bottom:5px;">
+            <div id="extremeMarginRuleLabel" style="font-size:0.76rem; color:#fbbf24; font-weight:700; margin-bottom:5px;">
               🔥 極限融資槓桿倍率（維持率低於 130% 強制斷頭）
             </div>
             <div class="leverage-bar">
@@ -1513,7 +1693,7 @@
               <span id="previewPriceText" class="mono">$186.10</span>
             </div>
             <div class="summary-row">
-              <span style="color:var(--text-secondary);">交易手續費 (0.1%)</span>
+              <span id="previewFeeLabel" style="color:var(--text-secondary);">交易手續費 (0.1%)</span>
               <span id="previewFeeText" class="mono">$1.86</span>
             </div>
             <div class="summary-row" id="previewMarginLoanRow" style="display:none;">
@@ -1531,18 +1711,22 @@
           </button>
         </div>
 
-        <!-- Portfolio Holdings & Bankruptcy Recovery -->
+        <!-- Portfolio Holdings & Low-Balance / Bankruptcy Recovery -->
         <div class="card-panel">
           <div class="panel-header">
             <h2 class="panel-title">💼 個人庫存明細與即時損益</h2>
             <button class="btn-xs" onclick="liquidateAllHoldings()">一鍵清倉</button>
           </div>
 
-          <!-- Bankruptcy Recovery Banner -->
-          <div id="bankruptcyBanner" style="display:none; background:rgba(244,63,94,0.15); border:1px solid rgba(244,63,94,0.45); border-radius:12px; padding:12px; margin-bottom:10px; text-align:center;">
-            <div style="font-weight:800; color:#fb7185; margin-bottom:4px;">💸 資金見底！已觸發破產保護機制</div>
-            <div style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:8px;">點擊下方按鈕前往工地搬磚打工，每次賺取東山再起啟動金！</div>
-            <button class="btn-amber" style="width:100%;" onclick="doPartTimeJob()">🧱 工地搬磚打工 (+啟動資金)</button>
+          <!-- Strict Low-Balance / Bankruptcy Recovery Banner (TWD < 25,000 / USD < 1,000) -->
+          <div id="bankruptcyBanner" style="display:none; background:rgba(244,63,94,0.15); border:1px solid rgba(244,63,94,0.5); border-radius:12px; padding:12px; margin-bottom:10px; text-align:center;">
+            <div id="bankruptcyTitleText" style="font-weight:800; color:#fb7185; margin-bottom:4px;">⚠️ 餘額過低！總資產未達最低標準已禁止買股</div>
+            <div id="bankruptcyDescText" style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:8px;">
+              股票總值加上現金餘額未達最低標準前禁止購買任何股票；若低於強制門檻將鎖入工地搬磚打工模式！
+            </div>
+            <button id="openBrickWorkBtn" class="btn-amber" style="width:100%;" onclick="doPartTimeJob()">
+              🧱 前往工地搬磚打工市場
+            </button>
           </div>
 
           <div id="holdingsContainer">
@@ -1584,7 +1768,7 @@
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">
           <button id="authTabLogin" class="btn-primary" onclick="switchAuthTab('login')">🔑 會員登入</button>
-          <button id="authTabRegister" onclick="switchAuthTab('register')">📝 註冊新帳號</button>
+          <button id="authTabRegister" class="btn-primary" onclick="switchAuthTab('register')">📝 註冊新帳號</button>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
@@ -1628,6 +1812,7 @@
             </div>
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button id="setupAdminConsoleBtn" class="btn-admin btn-sm" style="display:none;" onclick="openAdminConsole()">🛠️ 管理員主控台</button>
             <button class="btn-amber btn-sm" onclick="openShopModal()">🛒 商店 (🪙<span id="setupCoinsVal">300</span> / 💎<span id="setupGemsVal">2</span>)</button>
             <button id="closeSetupBtn" class="btn-sm" style="display:none;" onclick="closeModal('setupModal')">✕ 返回對局</button>
           </div>
@@ -1669,7 +1854,7 @@
             <div style="font-weight:800; font-size:0.95rem; margin-bottom:4px; color:#a78bfa;">
               🌐 多人線上 <span id="mpCardAuthBadge" class="badge" style="font-size:0.65rem;">🔒 需登入會員</span>
             </div>
-            <div style="font-size:0.76rem; color:var(--text-secondary);">創建或加入房間與好友即時競技，每局 3 張隨機卡，支援商店增益卡牌</div>
+            <div style="font-size:0.76rem; color:var(--text-secondary);">創建或加入房間（支援時間戰／金額戰與玩家數值全自訂），每局 3 張卡</div>
           </div>
         </div>
 
@@ -1696,12 +1881,14 @@
             <button id="extTwdBtn" class="btn-rose" onclick="setExtremeCurrency('TWD')">🇹🇼 台股市場 (NT$1,000,000)</button>
             <button id="extUsdBtn" class="btn-rose" onclick="setExtremeCurrency('USD')">🇺🇸 美股市場 (US$20,000)</button>
           </div>
-          <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:6px;">
-            ⚠️ 極限模式禁用商店與卡牌，維持率低於 130% 將觸發券商強制斷頭平倉。
+          <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:6px; line-height:1.55;">
+            ⚠️ 極限模式禁用商店與卡牌，維持率低於 <span id="setupMarginThreshText">130</span>% 將觸發強制斷頭：<br/>
+            • <strong>🇹🇼 台股標準</strong>：總資產低於 <strong>NT$25,000</strong> 禁止買股，低於 <strong>NT$2,500</strong> 強制進入工地搬磚（NT$150/次）直到達標 <strong>NT$25,000</strong>！<br/>
+            • <strong>🇺🇸 美股標準</strong>：總資產低於 <strong>$1,000</strong> 禁止買股，低於 <strong>$100</strong> 強制進入工地搬磚（US$50/次）直到達標 <strong>$1,000</strong>！
           </div>
         </div>
 
-        <!-- D. Multiplayer Room Box (Guest Restriction + Create Room / Join Room) -->
+        <!-- D. Multiplayer Room Box (Guest Restriction + Time Battle / Capital Battle + Player Custom Inputs) -->
         <div id="multiplayerOptionsBox" style="display:none; background:var(--bg-surface-2); border:1px solid rgba(167,139,250,0.4); border-radius:12px; padding:12px; margin-bottom:14px;">
           <!-- Guest Blocked Notice -->
           <div id="mpGuestBlockedBox" style="display:none; text-align:center; padding:12px 8px;">
@@ -1716,33 +1903,73 @@
           <!-- Logged-in Member Create / Join Room Panel -->
           <div id="mpMemberRoomBox">
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
-              <button id="mpTabCreateBtn" class="btn-primary btn-sm" onclick="switchMpSubTab('create')">🏠 創建新房間</button>
+              <button id="mpTabCreateBtn" class="btn-primary btn-sm" onclick="switchMpSubTab('create')">🏠 創建新房間（自訂規則）</button>
               <button id="mpTabJoinBtn" class="btn-sm" onclick="switchMpSubTab('join')">🚪 加入現有房間</button>
             </div>
 
-            <!-- Sub-tab 1: Create Room -->
+            <!-- Sub-tab 1: Create Room with Time Battle / Capital Battle & Player Customization -->
             <div id="mpCreateRoomSection">
-              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; margin-bottom:8px;">
-                <div>
-                  <label style="display:block; font-size:0.75rem; color:var(--text-secondary); margin-bottom:3px;">房間名稱</label>
-                  <input type="text" id="createRoomNameInput" class="input-field" maxlength="20" placeholder="輸入房間名稱" />
+              <div style="margin-bottom:10px;">
+                <label style="display:block; font-size:0.76rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;">房間名稱</label>
+                <input type="text" id="createRoomNameInput" class="input-field" maxlength="20" placeholder="輸入房間名稱" />
+              </div>
+
+              <!-- Battle Type Selection: Time Battle vs Capital Battle -->
+              <div style="font-size:0.78rem; font-weight:800; color:#c4b5fd; margin-bottom:6px;">🏆 選擇勝利賽制（時間戰 / 金額戰）：</div>
+              <div class="battle-type-grid">
+                <div id="mpWinTypeTimeBtn" class="battle-type-card active" onclick="setMpWinType('time')">
+                  <div style="font-weight:800; font-size:0.88rem; margin-bottom:2px;">⏱️ 時間戰（限時競賽）</div>
+                  <div style="font-size:0.72rem; color:var(--text-secondary);">在玩家自訂的天數結束時，總資產淨值最高者獲勝！</div>
                 </div>
-                <div>
-                  <label style="display:block; font-size:0.75rem; color:var(--text-secondary); margin-bottom:3px;">對局天數上限</label>
-                  <select id="createRoomDaysSelect" class="input-field">
-                    <option value="5">5 天（快節奏對決）</option>
-                    <option value="10" selected>10 天（標準競技局）</option>
-                    <option value="15">15 天（長線波段局）</option>
-                  </select>
+                <div id="mpWinTypeCapitalBtn" class="battle-type-card" onclick="setMpWinType('capital')">
+                  <div style="font-weight:800; font-size:0.88rem; margin-bottom:2px;">💰 金額戰（目標競速）</div>
+                  <div style="font-size:0.72rem; color:var(--text-secondary);">率先讓總資產淨值達到玩家自訂目標金額者立即獲勝！</div>
                 </div>
-                <div>
-                  <label style="display:block; font-size:0.75rem; color:var(--text-secondary); margin-bottom:3px;">初始本金設定</label>
-                  <select id="createRoomCashSelect" class="input-field">
-                    <option value="150000" selected>$150,000（標準本金）</option>
-                    <option value="300000">$300,000（充裕資金）</option>
-                    <option value="500000">$500,000（大戶對決）</option>
-                  </select>
+              </div>
+
+              <!-- Player Custom Initial Starting Cash -->
+              <div class="custom-param-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+                  <label style="font-size:0.78rem; font-weight:800;">💵 初始本金（點選預設或下方玩家自訂金額）：</label>
+                  <span class="badge mono" style="font-size:0.7rem;">$10,000 ~ $100,000,000</span>
                 </div>
+                <div class="preset-chip-row">
+                  <button type="button" class="btn-xs" onclick="setMpCashPreset(150000)">$150,000</button>
+                  <button type="button" class="btn-xs" onclick="setMpCashPreset(300000)">$300,000</button>
+                  <button type="button" class="btn-xs" onclick="setMpCashPreset(500000)">$500,000</button>
+                  <button type="button" class="btn-xs" onclick="setMpCashPreset(1000000)">$1,000,000</button>
+                </div>
+                <input type="number" id="createRoomCustomCashInput" class="input-field mono" value="150000" min="10000" max="100000000" step="10000" placeholder="自訂初始本金（例：250000）" />
+              </div>
+
+              <!-- Panel A: Time Battle Custom Days Limit -->
+              <div id="mpTimeBattleConfigBox" class="custom-param-box" style="border-color:rgba(56,189,248,0.4);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+                  <label style="font-size:0.78rem; font-weight:800; color:#38bdf8;">⏱️ 時間戰規則｜自訂對局天數上限：</label>
+                  <span class="badge mono" style="font-size:0.7rem;">1 ~ 365 天</span>
+                </div>
+                <div class="preset-chip-row">
+                  <button type="button" class="btn-xs" onclick="setMpDaysPreset(5)">5 天（閃電戰）</button>
+                  <button type="button" class="btn-xs" onclick="setMpDaysPreset(10)">10 天（標準）</button>
+                  <button type="button" class="btn-xs" onclick="setMpDaysPreset(15)">15 天（波段）</button>
+                  <button type="button" class="btn-xs" onclick="setMpDaysPreset(30)">30 天（月賽）</button>
+                </div>
+                <input type="number" id="createRoomCustomDaysInput" class="input-field mono" value="10" min="1" max="365" step="1" placeholder="輸入自訂對局天數（例：7）" />
+              </div>
+
+              <!-- Panel B: Capital Battle Custom Target Net Worth -->
+              <div id="mpCapitalBattleConfigBox" class="custom-param-box" style="display:none; border-color:rgba(251,191,36,0.45);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+                  <label style="font-size:0.78rem; font-weight:800; color:#fbbf24;">💰 金額戰規則｜自訂勝利目標總資產：</label>
+                  <span class="badge mono" style="font-size:0.7rem;">需高於初始本金</span>
+                </div>
+                <div class="preset-chip-row">
+                  <button type="button" class="btn-xs" onclick="setMpTargetPreset(300000)">$300,000</button>
+                  <button type="button" class="btn-xs" onclick="setMpTargetPreset(500000)">$500,000</button>
+                  <button type="button" class="btn-xs" onclick="setMpTargetPreset(1000000)">$1,000,000</button>
+                  <button type="button" class="btn-xs" onclick="setMpTargetPreset(3000000)">$3,000,000</button>
+                </div>
+                <input type="number" id="createRoomCustomTargetInput" class="input-field mono" value="500000" min="20000" max="999999999" step="10000" placeholder="輸入自訂目標金額（例：800000）" />
               </div>
 
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; background:var(--bg-surface-3); padding:8px 10px; border-radius:8px; border:1px solid var(--border-color); margin-bottom:8px;">
@@ -1756,7 +1983,7 @@
               </div>
 
               <button class="btn-emerald btn-sm" style="width:100%; padding:9px;" onclick="createMultiplayerRoom()">
-                ➕ 創建房間並開啟大廳
+                ➕ 套用自訂規則並創建房間
               </button>
             </div>
 
@@ -1767,7 +1994,7 @@
                 <button class="btn-primary btn-sm" style="white-space:nowrap;" onclick="joinMultiplayerRoom()">🔍 加入房間</button>
               </div>
               <div style="font-size:0.76rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;">📡 目前線上可加入房間：</div>
-              <div id="publicRoomsListContainer" style="display:flex; flex-direction:column; gap:6px; max-height:130px; overflow-y:auto;">
+              <div id="publicRoomsListContainer" style="display:flex; flex-direction:column; gap:6px; max-height:140px; overflow-y:auto;">
                 <div style="font-size:0.76rem; color:var(--text-muted); padding:6px;">可輸入房號直接加入房間</div>
               </div>
             </div>
@@ -1791,7 +2018,7 @@
   </div>
 
   <!-- ========================================================================
-       MODAL 3: BOOST CARD SHOP & CURRENCY EXCHANGE (5,000 COINS = 1 GEM)
+       MODAL 3: BOOST CARD SHOP & CURRENCY EXCHANGE
        ======================================================================== -->
   <div id="shopModal" class="modal-backdrop">
     <div class="modal-dialog modal-lg">
@@ -1805,19 +2032,19 @@
         <button class="btn-sm" onclick="closeModal('shopModal')">✕ 關閉商店</button>
       </div>
 
-      <!-- Wallet & 5,000 Coins -> 1 Gem Exchange Box -->
+      <!-- Wallet & Coins -> 1 Gem Exchange Box -->
       <div style="background:linear-gradient(135deg, rgba(245,158,11,0.15), rgba(56,189,248,0.15)); border:1px solid rgba(251,191,36,0.4); border-radius:14px; padding:14px; margin-bottom:14px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
           <div style="display:flex; gap:14px; align-items:center; font-size:1rem; font-weight:900;">
             <span class="wallet-coin">🪙 金幣：<span id="shopCoinsDisplay" class="mono">300</span></span>
             <span class="wallet-gem">💎 寶石：<span id="shopGemsDisplay" class="mono">2</span></span>
           </div>
-          <span class="badge" style="border-color:rgba(251,191,36,0.5); color:#fbbf24;">💱 官方匯率：5,000 金幣 = 1 寶石</span>
+          <span id="shopExchangeRateBadge" class="badge" style="border-color:rgba(251,191,36,0.5); color:#fbbf24;">💱 官方匯率：5,000 金幣 = 1 寶石</span>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-          <button class="btn-amber btn-sm" onclick="exchangeCoinsToGems(1)">💱 5,000 🪙 兌換 1 💎</button>
-          <button class="btn-amber btn-sm" onclick="exchangeCoinsToGems(5)">💱 25,000 🪙 兌換 5 💎</button>
+          <button id="shopExchange1Btn" class="btn-amber btn-sm" onclick="exchangeCoinsToGems(1)">💱 5,000 🪙 兌換 1 💎</button>
+          <button id="shopExchange5Btn" class="btn-amber btn-sm" onclick="exchangeCoinsToGems(5)">💱 25,000 🪙 兌換 5 💎</button>
           <button class="btn-sm" onclick="openMissionFromShop()">🎯 前往任務模式賺取金幣與寶石</button>
         </div>
       </div>
@@ -1875,6 +2102,126 @@
           🎯 選擇其他任務關卡或模式
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 4B: MULTIPLAYER BATTLE RESULT / RANKING MODAL
+       ======================================================================== -->
+  <div id="mpResultModal" class="modal-backdrop">
+    <div class="modal-dialog" style="text-align:center;">
+      <div id="mpResultIcon" style="font-size:3rem; margin-bottom:8px;">🏆</div>
+      <h2 id="mpResultTitle" style="margin:0 0 6px 0; font-size:1.35rem; font-weight:900;">多人對局結算完成！</h2>
+      <p id="mpResultDesc" style="margin:0 0 12px 0; font-size:0.86rem; color:var(--text-secondary);"></p>
+      <div id="mpResultRankingBox" style="background:var(--bg-surface-2); border:1px solid var(--border-color); border-radius:12px; padding:12px; margin-bottom:14px; text-align:left; display:flex; flex-direction:column; gap:6px;"></div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn-primary" style="width:100%; padding:11px;" onclick="closeModal('mpResultModal'); openSetupModal(false);">
+          🎮 返回大廳開新局
+        </button>
+        <button class="btn-sm" style="width:100%; padding:9px;" onclick="closeModal('mpResultModal')">
+          📊 繼續檢視盤面
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 4C-1: LOW BALANCE WARNING MODAL (TWD < 25,000 / USD < 1,000)
+       ======================================================================== -->
+  <div id="lowBalanceWarningModal" class="modal-backdrop">
+    <div class="modal-dialog" style="text-align:center; border-color:rgba(244,63,94,0.6);">
+      <div style="font-size:2.8rem; margin-bottom:6px;">🚨</div>
+      <h2 style="margin:0 0 6px 0; font-size:1.32rem; font-weight:900; color:#fb7185;">餘額過低，請去打工賺錢！</h2>
+      <p id="lowBalanceWarningDesc" style="margin:0 0 12px 0; font-size:0.85rem; color:var(--text-secondary); line-height:1.6;">
+        您目前所有股票總值加上現金餘額已低於最低標準！<br/>
+        在總資產重新達標之前，<strong>禁止購買任何股票</strong>。
+      </p>
+      <div class="summary-box" style="text-align:left; margin-bottom:14px;">
+        <div class="summary-row">
+          <span style="color:var(--text-secondary);">目前現金餘額</span>
+          <span id="lowBalCashText" class="mono">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span style="color:var(--text-secondary);">目前持有股票總值</span>
+          <span id="lowBalStockText" class="mono">$0.00</span>
+        </div>
+        <div class="summary-row" style="border-top:1px solid var(--border-color); padding-top:4px; font-weight:800;">
+          <span id="lowBalTotalLabel">合計總資產（低於最低門檻）</span>
+          <span id="lowBalTotalText" class="mono" style="color:#fb7185;">$0.00</span>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn-amber" style="width:100%; padding:12px; font-size:0.95rem; font-weight:800;" onclick="closeModal('lowBalanceWarningModal'); doPartTimeJob(false);">
+          🧱 立即前往工地搬磚打工賺錢
+        </button>
+        <button id="lowBalDismissBtn" class="btn-sm" style="width:100%; padding:9px;" onclick="closeModal('lowBalanceWarningModal')">
+          暫時返回盤面（禁止買股）
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 4C-2: STRICT INTERACTIVE BRICK-MOVING LABOR MARKET MODAL
+       ======================================================================== -->
+  <div id="brickWorkModal" class="modal-backdrop">
+    <div class="modal-dialog" style="text-align:center;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+        <span id="brickMarketStandardBadge" class="badge" style="border-color:rgba(251,191,36,0.5); color:#fbbf24;">🏗️ 勞力派遣場・嚴格懲罰機制</span>
+        <button id="brickTopExitBtn" class="btn-xs" onclick="closeModal('brickWorkModal')">🔒 未達標禁止退出</button>
+      </div>
+
+      <h2 style="margin:0 0 4px 0; font-size:1.3rem; font-weight:900;">🧱 工地搬磚打工市場</h2>
+      <p id="brickWorkSubtitle" style="margin:0 0 10px 0; font-size:0.82rem; color:var(--text-secondary);">
+        嚴格懲罰機制：總資產（股票總值＋現金餘額）未達指定最低標準前不得購買任何股票且不得退出搬磚模式！
+      </p>
+
+      <!-- Target Threshold Progress Bar -->
+      <div style="background:var(--bg-surface-2); border:1px solid rgba(251,191,36,0.35); border-radius:12px; padding:10px; margin-bottom:10px; text-align:left;">
+        <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800;">
+          <span id="brickUnlockProgressLabel" style="color:#fbbf24;">解鎖離開門檻：0 / 1,000 (0%)</span>
+          <span id="brickRemainingGapText" class="mono" style="color:#fb7185;">尚差 $1,000.00</span>
+        </div>
+        <div class="mission-progress-track" style="margin:6px 0 0 0;">
+          <div id="brickUnlockProgressBar" class="mission-progress-fill" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="summary-box" style="text-align:left; margin-bottom:10px;">
+        <div class="summary-row">
+          <span style="color:var(--text-secondary);">當前總資產（股票總值＋現金餘額）</span>
+          <strong id="brickTotalAssetsText" class="mono" style="font-size:1.05rem; color:#34d399;">NT$0.00</strong>
+        </div>
+        <div class="summary-row">
+          <span style="color:var(--text-secondary);">其中可用現金餘額</span>
+          <strong id="brickCurrentCashText" class="mono">NT$0.00</strong>
+        </div>
+        <div class="summary-row">
+          <span style="color:var(--text-secondary);">本次進場累計搬磚次數</span>
+          <strong id="brickSessionCountText" class="mono">0 塊磚</strong>
+        </div>
+        <div class="summary-row">
+          <span style="color:var(--text-secondary);">本次打工累計薪資</span>
+          <strong id="brickSessionEarnedText" class="mono" style="color:#fbbf24;">+NT$0.00</strong>
+        </div>
+      </div>
+
+      <!-- Interactive Manual Click Brick Zone -->
+      <div id="brickTapZone" class="brick-tap-zone">
+        <div style="font-size:0.78rem; font-weight:700; color:#fbbf24; margin-bottom:8px;" id="brickRateBadgeText">
+          💰 單次搬磚工資：+NT$150 / 次（需手動點擊）
+        </div>
+        <button id="brickWorkTapBtn" type="button" class="brick-tap-btn" onclick="tapMoveBrick(event)">
+          🧱 扛起磚塊・搬運一趟 (+NT$150)
+        </button>
+        <div id="brickLockHintText" style="font-size:0.75rem; color:#fb7185; font-weight:700; margin-top:8px;">
+          🔒 總資產達標後才可解鎖退出並重新買進股票！
+        </div>
+      </div>
+
+      <button id="brickBottomExitBtn" class="btn-emerald" style="width:100%; padding:11px; font-weight:800;" disabled onclick="closeModal('brickWorkModal')">
+        🔒 總資產未達標禁止退出搬磚模式
+      </button>
     </div>
   </div>
 
@@ -1946,7 +2293,7 @@
   <div id="updatePromptModal" class="modal-backdrop">
     <div class="modal-dialog">
       <h2 style="margin:0 0 6px 0; font-size:1.2rem; font-weight:900;">🚀 發現新版本更新！</h2>
-      <div id="updateVersionDiffText" class="badge badge-version" style="margin-bottom:10px;">v1.1.2 ➔ v1.1.3</div>
+      <div id="updateVersionDiffText" class="badge badge-version" style="margin-bottom:10px;">v1.1.7 ➔ v1.1.8</div>
       <div id="updateHighlightsBox" style="background:var(--bg-surface-2); border:1px solid var(--border-color); border-radius:12px; padding:12px; font-size:0.84rem; margin-bottom:14px;"></div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <button class="btn-emerald" style="padding:11px;" onclick="applyAppUpdateNow()">⚡ 立即更新</button>
@@ -1991,22 +2338,148 @@
         <button class="btn-xs" onclick="closeModal('tutorialModal')">✕ 關閉</button>
       </div>
       <div style="font-size:0.84rem; line-height:1.65; color:var(--text-secondary); display:flex; flex-direction:column; gap:10px;">
-        <div><strong style="color:var(--text-primary);">1. 🎯 任務模式與貨幣系統：</strong>簡單任務關卡可賺取 <strong>100~1,000 🪙 金幣</strong>，高難度任務可賺取 <strong>1~10 💎 寶石 + 100~500 🪙 金幣</strong>。累積 <strong>5,000 金幣可於商店兌換 1 寶石</strong>。</div>
-        <div><strong style="color:var(--text-primary);">2. 🎴 卡牌發放規則與 24H 限量 OP 卡：</strong>一般模式每局開局僅隨機發放 <strong>1 次（3 張）</strong>卡牌；商店提供常駐功能卡（如立即增加現金、扣除對手資金）以及 <strong>每 24 小時刷新、限購 1 張的高價寶石 OP 神級卡</strong>！</div>
-        <div><strong style="color:var(--text-primary);">3. 💀 極限挑戰模式（純硬核規則）：</strong>可選台股（NT$1,000,000）或美股（US$20,000），開放 <strong>1x~5x 融資槓桿</strong>（維持率低於 130% 強制斷頭），並具備 <strong>每 0.5 秒背景自動存檔</strong>。為維持純粹交易競技，極限模式下<strong>不包含商店與卡牌選項</strong>。</div>
-        <div><strong style="color:var(--text-primary);">4. 💾 全模式存檔與讀檔：</strong>隨時點擊上方「💾 存檔」可保存當前任何模式的進度，之後按下「📂 讀檔」即可立即回復。</div>
+        <div><strong style="color:var(--text-primary);">1. 🌐 多人模式（時間戰 / 金額戰 & 玩家自訂）：</strong>會員登入後可創建或加入房間，房主可選擇<strong>「⏱️ 時間戰（限時資產競賽）」</strong>或<strong>「💰 金額戰（目標淨值競速）」</strong>，並自由輸入自訂初始本金、限制天數與目標金額！</div>
+        <div><strong style="color:var(--text-primary);">2. 🎯 任務模式與貨幣系統：</strong>簡單任務關卡可賺取 <strong>100~1,000 🪙 金幣</strong>，高難度任務可賺取 <strong>1~10 💎 寶石 + 100~500 🪙 金幣</strong>。累積 <strong>5,000 金幣可於商店兌換 1 寶石</strong>。</div>
+        <div><strong style="color:var(--text-primary);">3. 🎴 卡牌發放規則與 24H 限量 OP 卡：</strong>一般模式每局開局僅隨機發放 <strong>1 次（3 張）</strong>卡牌；商店提供常駐功能卡（如立即增加現金、扣除對手資金）以及 <strong>每 24 小時刷新、限購 1 張的高價寶石 OP 神級卡</strong>！</div>
+        <div><strong style="color:var(--text-primary);">4. ⚖️ 嚴格低餘額與破產搬磚懲罰機制（台股／美股雙標準）：</strong><br/>
+          • <strong>🇹🇼 台股市場標準（TWD）</strong>：股票總值＋現金餘額低於 <strong>NT$25,000</strong> 彈窗警告並禁止買股；低於 <strong>NT$2,500</strong> 強制進入工地搬磚（NT$150/次），必須累積達標 <strong>NT$25,000</strong> 才可退出！<br/>
+          • <strong>🇺🇸 美股市場標準（USD）</strong>：股票總值＋現金餘額低於 <strong>$1,000</strong> 彈窗警告並禁止買股；低於 <strong>$100</strong> 強制進入工地搬磚（US$50/次），必須累積達標 <strong>$1,000</strong> 才可退出！
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       MAIN GAME & APPLICATION SCRIPT (ZERO BLOCKING EXTERNAL IMPORTS)
+       MODAL 10: ADMINISTRATOR MASTER CONTROL CENTER (MCSCP EXCLUSIVE)
+       ======================================================================== -->
+  <div id="adminConsoleModal" class="modal-backdrop">
+    <div class="modal-dialog modal-lg">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0; font-size:1.25rem; font-weight:900; color:#f472b6;">🛠️ 最高管理員主控台（MCSCP 專屬權限）</h2>
+          <div style="font-size:0.78rem; color:var(--text-secondary);">
+            主導全站遊戲體制・即時測試發卡・調控個股盤面・微調核心系統參數
+          </div>
+        </div>
+        <button class="btn-sm" onclick="closeModal('adminConsoleModal')">✕ 關閉控制台</button>
+      </div>
+
+      <!-- 1. Wallet & In-Game Cash Fine-Tuning -->
+      <div class="admin-section-card">
+        <div class="admin-section-title">
+          <span>💰 1. 帳戶錢包與對局資金測試微調</span>
+          <span id="adminWalletSummaryBadge" class="badge mono">🪙 300 | 💎 2</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+          <button class="btn-xs btn-amber" onclick="adminAdjustWallet(10000, 0)">+10,000 🪙 金幣</button>
+          <button class="btn-xs btn-primary" onclick="adminAdjustWallet(0, 50)">+50 💎 寶石</button>
+          <button class="btn-xs btn-admin" onclick="adminMaxOutWallet()">👑 一鍵滿配資源 (999,999🪙 / 9,999💎)</button>
+          <button class="btn-xs" onclick="adminResetOpShopCooldown()">🔄 重置 24H OP 卡限購冷卻</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <button class="btn-xs btn-emerald" onclick="adminAdjustGameCash(100000)">+100,000 現金</button>
+          <button class="btn-xs btn-emerald" onclick="adminAdjustGameCash(1000000)">+1,000,000 現金</button>
+          <button class="btn-xs" onclick="adminClearMarginDebt()">🧹 清零融資負債</button>
+          <div style="display:flex; gap:6px; flex:1; min-width:210px;">
+            <input type="number" id="adminCustomCashInput" class="input-field mono" style="padding:5px 8px; font-size:0.82rem;" placeholder="輸入指定現金餘額" />
+            <button class="btn-xs btn-primary" style="white-space:nowrap;" onclick="adminSetExactGameCash()">設定現金</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Market & Single Stock Price Control -->
+      <div class="admin-section-card">
+        <div class="admin-section-title">
+          <span>📈 2. 股市大盤與個股價格即時調控</span>
+          <span class="badge">即時生效</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+          <select id="adminStockSelect" class="input-field" style="flex:1; min-width:190px; padding:6px 8px; font-size:0.82rem;"></select>
+          <button class="btn-xs btn-up" onclick="adminModifySelectedStock(0.10)">+10% 漲停</button>
+          <button class="btn-xs btn-down" onclick="adminModifySelectedStock(-0.10)">-10% 跌停</button>
+          <button class="btn-xs btn-up" onclick="adminModifySelectedStock(0.50)">+50% 暴漲</button>
+          <button class="btn-xs btn-down" onclick="adminModifySelectedStock(-0.50)">-50% 暴跌</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <div style="display:flex; gap:6px; flex:1; min-width:210px;">
+            <input type="number" id="adminCustomStockPriceInput" class="input-field mono" style="padding:5px 8px; font-size:0.82rem;" step="0.01" placeholder="輸入指定個股價格" />
+            <button class="btn-xs btn-primary" style="white-space:nowrap;" onclick="adminSetExactStockPrice()">修改股價</button>
+          </div>
+          <button class="btn-xs btn-up" onclick="adminModifyAllStocks(0.08)">🚀 全市場普漲 +8%</button>
+          <button class="btn-xs btn-down" onclick="adminModifyAllStocks(-0.08)">💥 全市場閃崩 -8%</button>
+        </div>
+      </div>
+
+      <!-- 3. Card Testing & Custom News Broadcaster -->
+      <div class="admin-section-card">
+        <div class="admin-section-title">
+          <span>🎴 3. 全系列卡牌測試派發 & 自訂財經新聞廣播</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+          <select id="adminCardSelect" class="input-field" style="flex:1; min-width:200px; padding:6px 8px; font-size:0.82rem;"></select>
+          <button class="btn-xs btn-primary" onclick="adminGrantCard('hand')">⚡ 直接發入本局手牌</button>
+          <button class="btn-xs" onclick="adminGrantCard('warehouse')">📦 存入卡包倉庫</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <input type="text" id="adminCustomNewsInput" class="input-field" style="flex:1; min-width:200px; padding:6px 8px; font-size:0.82rem;" placeholder="輸入自訂新聞標題（例：央行宣布重大利多政策！）" />
+          <select id="adminNewsImpactSelect" class="input-field" style="width:auto; padding:6px 8px; font-size:0.82rem;">
+            <option value="0">📢 純新聞公告</option>
+            <option value="0.05">📈 附帶全市場利多 +5%</option>
+            <option value="-0.05">📉 附帶全市場利空 -5%</option>
+          </select>
+          <button class="btn-xs btn-amber" onclick="adminPublishCustomNews()">發布新聞</button>
+        </div>
+      </div>
+
+      <!-- 4. Time Warp & Match Settlement Testing -->
+      <div class="admin-section-card">
+        <div class="admin-section-title">
+          <span>⏱️ 4. 時間跳轉與關卡／賽局快速測試</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button class="btn-xs" onclick="adminTimeJump(1)">⏩ 快進 +1 天</button>
+          <button class="btn-xs" onclick="adminTimeJump(5)">⏩ 快進 +5 天</button>
+          <button class="btn-xs btn-emerald" onclick="adminForceCompleteMission()">🏆 強制通關當前任務並領獎</button>
+          <button class="btn-xs btn-admin" onclick="adminClaimMultiplayerHost()">👑 強制接管多人房間房主</button>
+        </div>
+      </div>
+
+      <!-- 5. Core System Rules Hot-Tuning -->
+      <div class="admin-section-card" style="margin-bottom:0;">
+        <div class="admin-section-title">
+          <span>⚙️ 5. 遊戲體制核心規則即時微調（熱更新）</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-bottom:8px;">
+          <div>
+            <label style="display:block; font-size:0.72rem; color:var(--text-secondary); margin-bottom:2px;">交易手續費率 (%)</label>
+            <input type="number" id="adminCfgFeeInput" class="input-field mono" style="padding:5px 8px; font-size:0.82rem;" step="0.05" min="0" max="5" value="0.1" />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.72rem; color:var(--text-secondary); margin-bottom:2px;">極限斷頭維持率 (%)</label>
+            <input type="number" id="adminCfgMarginInput" class="input-field mono" style="padding:5px 8px; font-size:0.82rem;" step="5" min="100" max="200" value="130" />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.72rem; color:var(--text-secondary); margin-bottom:2px;">1 寶石兌換金幣門檻</label>
+            <input type="number" id="adminCfgGemRateInput" class="input-field mono" style="padding:5px 8px; font-size:0.82rem;" step="500" min="100" max="50000" value="5000" />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.72rem; color:var(--text-secondary); margin-bottom:2px;">全域股價波動倍率</label>
+            <input type="number" id="adminCfgVolInput" class="input-field mono" style="padding:5px 8px; font-size:0.82rem;" step="0.1" min="0.1" max="5" value="1.0" />
+          </div>
+        </div>
+        <button class="btn-admin btn-sm" style="width:100%;" onclick="adminApplySystemConfig()">✅ 立即套用核心系統參數微調</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN GAME & APPLICATION SCRIPT (DEBUGGED & ZERO BLOCKING IMPORTS)
        ======================================================================== -->
   <script>
     /* ========================================================================
        1. VERSION PROGRESSION ENGINE (1.0.0 -> 1.0.1 ... -> 1.2.1 -> 2.0.1)
        ======================================================================== */
-    const LOCAL_APP_VERSION = '1.1.2';
+    const LOCAL_APP_VERSION = '1.1.7';
     let LOCAL_APP_CHANGELOG = [];
     try {
       const rawLogEl = document.getElementById('appChangelogJson');
@@ -2215,7 +2688,6 @@
       { id: '9921', name: '巨大綠能', sector: '智慧移動', risk: 'low', basePrice: 212.40, vol: 0.012 }
     ];
 
-    // Mission Mode Stages (Simple: 100~1,000 Coins only; Hard: 1~10 Gems + 100~500 Coins)
     const MISSION_STAGES = [
       {
         id: 'm1',
@@ -2297,7 +2769,6 @@
       }
     ];
 
-    // Regular Functional Boost & Tactical Cards
     const CARD_CATALOG = [
       {
         id: 'pump_selected',
@@ -2323,7 +2794,7 @@
         rarity: '普通',
         currency: 'coins',
         price: 300,
-        desc: '接下來 3 筆買賣委託完全免除 0.1% 交易手續費！',
+        desc: '接下來 3 筆買賣委託完全免除交易手續費！',
         effectType: 'fee_waiver'
       },
       {
@@ -2382,7 +2853,6 @@
       }
     ];
 
-    // 24-Hour Refresh Limited OP Cards (Max 1 purchase per 24h cycle, high Gem pricing)
     const OP_REFRESH_INTERVAL_MS = 24 * 60 * 60 * 1000;
     const OP_CARD_CATALOG = [
       {
@@ -2426,11 +2896,39 @@
     }
 
     /* ========================================================================
-       5. GLOBAL APPLICATION & GAME STATE
+       5. GLOBAL APPLICATION, DUAL-CURRENCY PENALTY STANDARDS & ADMIN CONFIG
        ======================================================================== */
+    const ADMIN_USERNAME = 'MCSCP';
+    const ADMIN_SECRET = '126583915';
+
+    // Dual-currency strict penalty thresholds:
+    // - TWD (台股標準): warn & unlock = NT$25,000, forced brick-work = NT$2,500
+    // - USD (美股標準): warn & unlock = $1,000, forced brick-work = $100
+    function getPenaltyThresholds() {
+      if (gameState.currency === 'TWD') {
+        return {
+          warnThreshold: 25000,
+          forcedThreshold: 2500,
+          standardLabel: '🇹🇼 台股標準'
+        };
+      }
+      return {
+        warnThreshold: 1000,
+        forcedThreshold: 100,
+        standardLabel: '🇺🇸 美股標準'
+      };
+    }
+
+    let adminSystemConfig = {
+      feeRate: 0.001,            // 0.1% default
+      marginCallThreshold: 130,  // 130% default
+      coinsPerGem: 5000,         // 5,000 coins = 1 gem default
+      globalVolMultiplier: 1.0   // 1.0x default volatility
+    };
+
     let isInitialLaunch = true;
     let authMode = 'login';
-    let currentUser = { name: '訪客操盤手', isGuest: true };
+    let currentUser = { name: '訪客操盤手', isGuest: true, isAdmin: false };
 
     let accountWallet = {
       coins: 300,
@@ -2449,6 +2947,7 @@
       missionId: 'm1',
       extremeCurrency: 'TWD',
       mpSubTab: 'create',
+      mpWinType: 'time',
       createdRoomCode: 'RM' + Math.floor(1000 + Math.random() * 9000),
       activeRoom: null
     };
@@ -2473,8 +2972,20 @@
       roomCode: null,
       roomName: null,
       isRoomHost: true,
+      mpWinType: 'time',
       roomDaysLimit: 10,
+      roomTargetNetWorth: 500000,
+      roomSettled: false,
       roomMembers: {}
+    };
+
+    let brickWorkSession = {
+      count: 0,
+      earned: 0
+    };
+
+    let penaltyMonitorState = {
+      lowBalanceWarned: false
     };
 
     let mainTickTimer = null;
@@ -2519,7 +3030,7 @@
 
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('button');
-      if (btn && !btn.disabled) {
+      if (btn && !btn.disabled && btn.id !== 'brickWorkTapBtn') {
         btn.classList.remove('btn-clicked');
         void btn.offsetWidth;
         btn.classList.add('btn-clicked');
@@ -2527,7 +3038,7 @@
     });
 
     /* ========================================================================
-       7. MODAL MANAGEMENT (FULLSCREEN INITIAL LAUNCH VS FLOATING DIALOG)
+       7. MODAL MANAGEMENT (WITH STRICT BRICK-WORK EXIT LOCK)
        ======================================================================== */
     window.openModal = function (id) {
       const el = document.getElementById(id);
@@ -2536,6 +3047,17 @@
     };
 
     window.closeModal = function (id) {
+      if (id === 'brickWorkModal' && gameState.active) {
+        const p = gameState.players[gameState.activePlayerIndex];
+        if (p) {
+          const { warnThreshold, standardLabel } = getPenaltyThresholds();
+          const totalAssets = getPlayerTotalAssetsForPenalty(p);
+          if (totalAssets < warnThreshold) {
+            showToast(`🔒 ${standardLabel}懲罰生效中：總資產（股票總值＋餘額）未達 ${formatMoney(warnThreshold)} 前不得退出搬磚模式！`);
+            return;
+          }
+        }
+      }
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.remove('open');
@@ -2549,21 +3071,40 @@
         document.getElementById('setupModal').classList.remove('fullscreen-launch');
         document.getElementById('closeSetupBtn').style.display = gameState.active ? 'inline-flex' : 'none';
       }
-      document.getElementById('setupPlayerLabel').textContent = currentUser.name;
+      document.getElementById('setupPlayerLabel').textContent = currentUser.isAdmin
+        ? `👑 ${currentUser.name}（最高管理員模式）`
+        : currentUser.name;
       document.getElementById('setupCoinsVal').textContent = accountWallet.coins.toLocaleString();
       document.getElementById('setupGemsVal').textContent = accountWallet.gems.toLocaleString();
+      document.getElementById('setupMarginThreshText').textContent = adminSystemConfig.marginCallThreshold;
 
       const extSave = await StoreDB.get('extreme_autosave_dedicated_v2');
       document.getElementById('resumeExtremeSetupBtn').style.display = extSave ? 'inline-flex' : 'none';
 
+      updateAdminModeUI();
       renderMissionStagesInSetup();
       selectSetupMode(setupState.mode);
       openModal('setupModal');
     };
 
     /* ========================================================================
-       8. AUTHENTICATION & WALLET CLOUD/INDEXEDDB SYNC
+       8. AUTHENTICATION, ADMIN DETECTION (MCSCP) & WALLET SYNC
        ======================================================================== */
+    function updateAdminModeUI() {
+      const isAdmin = Boolean(currentUser && currentUser.isAdmin);
+      const badge = document.getElementById('adminModeBadge');
+      const headerBtn = document.getElementById('adminConsoleBtn');
+      const setupBtn = document.getElementById('setupAdminConsoleBtn');
+      const s10 = document.getElementById('adminSpeed10Btn');
+      const s20 = document.getElementById('adminSpeed20Btn');
+
+      if (badge) badge.style.display = isAdmin ? 'inline-flex' : 'none';
+      if (headerBtn) headerBtn.style.display = isAdmin ? 'inline-flex' : 'none';
+      if (setupBtn) setupBtn.style.display = isAdmin ? 'inline-flex' : 'none';
+      if (s10) s10.style.display = isAdmin ? 'inline-flex' : 'none';
+      if (s20) s20.style.display = isAdmin ? 'inline-flex' : 'none';
+    }
+
     window.switchAuthTab = function (tab) {
       authMode = tab;
       document.getElementById('authTabLogin').className = tab === 'login' ? 'btn-primary' : '';
@@ -2583,16 +3124,25 @@
         return;
       }
 
+      const isAdminAccount = (name === ADMIN_USERNAME && pass === ADMIN_SECRET);
+      if (name === ADMIN_USERNAME && !isAdminAccount) {
+        showToast('⛔ 管理員帳號密碼驗證失敗，拒絕登入！');
+        return;
+      }
+
       if (document.getElementById('rememberAccountCheck').checked) {
         await StoreDB.set('saved_auth_creds', { name, pass });
       } else {
         await StoreDB.del('saved_auth_creds');
       }
 
-      currentUser = { name, isGuest: false };
+      currentUser = { name, isGuest: false, isAdmin: isAdminAccount };
+      updateAdminModeUI();
       await loadAccountWallet();
 
-      if (authMode === 'register') {
+      if (isAdminAccount) {
+        showToast('👑 管理員驗證通過！已默認進入【MCSCP 最高管理員模式】，點擊右上角「🛠️ 管理員主控台」即可微調全站體制！');
+      } else if (authMode === 'register') {
         accountWallet.coins += 200;
         accountWallet.gems += 1;
         await saveAccountWallet();
@@ -2606,7 +3156,8 @@
     };
 
     window.enterAsGuest = async function () {
-      currentUser = { name: '訪客操盤手', isGuest: true };
+      currentUser = { name: '訪客操盤手', isGuest: true, isAdmin: false };
+      updateAdminModeUI();
       await loadAccountWallet();
       showToast('👤 已進入訪客模式（支援本地完整存讀檔與商店系統）');
       closeModal('welcomeAuthModal');
@@ -2614,6 +3165,8 @@
     };
 
     window.logoutToAuth = function () {
+      currentUser = { name: '訪客操盤手', isGuest: true, isAdmin: false };
+      updateAdminModeUI();
       closeModal('setupModal');
       if (isInitialLaunch) {
         document.getElementById('welcomeAuthModal').classList.add('fullscreen-launch');
@@ -2646,7 +3199,7 @@
           const snap = await fbMod.getDoc(fbMod.doc(fbDb, 'artifacts', appId, 'public', 'data', 'wallets', currentUser.name));
           if (snap.exists()) {
             const remote = snap.data();
-            if ((remote.coins || 0) + (remote.gems || 0) * 5000 >= accountWallet.coins + accountWallet.gems * 5000) {
+            if ((remote.coins || 0) + (remote.gems || 0) * adminSystemConfig.coinsPerGem >= accountWallet.coins + accountWallet.gems * adminSystemConfig.coinsPerGem) {
               accountWallet = {
                 coins: Number(remote.coins ?? accountWallet.coins),
                 gems: Number(remote.gems ?? accountWallet.gems),
@@ -2702,6 +3255,11 @@
       if (shopC) shopC.textContent = accountWallet.coins.toLocaleString();
       if (shopG) shopG.textContent = accountWallet.gems.toLocaleString();
 
+      const adminBadge = document.getElementById('adminWalletSummaryBadge');
+      if (adminBadge) {
+        adminBadge.textContent = `🪙 ${accountWallet.coins.toLocaleString()} | 💎 ${accountWallet.gems.toLocaleString()}`;
+      }
+
       const totalWarehouseCards = Object.values(accountWallet.warehouse).reduce((a, b) => a + b, 0);
       const wb = document.getElementById('warehouseCountBadge');
       const swb = document.getElementById('shopWarehouseTabCount');
@@ -2722,7 +3280,266 @@
     }
 
     /* ========================================================================
-       9. SETUP MODAL LOGIC, MULTIPLAYER ROOM CREATION & MISSION RENDERER
+       8B. ADMINISTRATOR MASTER CONTROL CENTER (MCSCP EXCLUSIVE FUNCTIONS)
+       ======================================================================== */
+    window.openAdminConsole = function () {
+      if (!currentUser || !currentUser.isAdmin) {
+        showToast('⛔ 權限不足：僅限管理員帳號 MCSCP 開啟主控台！');
+        return;
+      }
+
+      const stockSel = document.getElementById('adminStockSelect');
+      if (stockSel) {
+        const list = gameState.stocks.length > 0 ? gameState.stocks : BASE_STOCKS.map(s => ({ id: s.id, name: s.name, price: s.basePrice }));
+        stockSel.innerHTML = list.map(s => `<option value="${s.id}">${s.id} ${s.name} ($${Number(s.price).toFixed(2)})</option>`).join('');
+        if (gameState.selectedStockId) stockSel.value = gameState.selectedStockId;
+      }
+
+      const cardSel = document.getElementById('adminCardSelect');
+      if (cardSel) {
+        const allCards = [...CARD_CATALOG, ...OP_CARD_CATALOG];
+        cardSel.innerHTML = allCards.map(c => `<option value="${c.id}">[${c.rarity}] ${c.name}</option>`).join('');
+      }
+
+      const p = gameState.players[gameState.activePlayerIndex];
+      const cashInp = document.getElementById('adminCustomCashInput');
+      if (cashInp && p) cashInp.value = p.cash;
+
+      document.getElementById('adminCfgFeeInput').value = Number((adminSystemConfig.feeRate * 100).toFixed(3));
+      document.getElementById('adminCfgMarginInput').value = adminSystemConfig.marginCallThreshold;
+      document.getElementById('adminCfgGemRateInput').value = adminSystemConfig.coinsPerGem;
+      document.getElementById('adminCfgVolInput').value = adminSystemConfig.globalVolMultiplier;
+
+      updateWalletUI();
+      openModal('adminConsoleModal');
+    };
+
+    window.adminAdjustWallet = async function (coinsDelta, gemsDelta) {
+      if (!currentUser?.isAdmin) return;
+      accountWallet.coins = Math.max(0, accountWallet.coins + coinsDelta);
+      accountWallet.gems = Math.max(0, accountWallet.gems + gemsDelta);
+      await saveAccountWallet();
+      showToast(`👑 管理員調整錢包：${coinsDelta ? `+${coinsDelta.toLocaleString()} 🪙 ` : ''}${gemsDelta ? `+${gemsDelta} 💎` : ''}`);
+    };
+
+    window.adminMaxOutWallet = async function () {
+      if (!currentUser?.isAdmin) return;
+      accountWallet.coins = 999999;
+      accountWallet.gems = 9999;
+      await saveAccountWallet();
+      showToast('👑 管理員測試模式：已將金幣與寶石設為滿配上限（999,999 🪙 / 9,999 💎）！');
+    };
+
+    window.adminResetOpShopCooldown = async function () {
+      if (!currentUser?.isAdmin) return;
+      accountWallet.opShopState = { cycleStart: Date.now(), purchasedIds: {} };
+      await saveAccountWallet();
+      renderShopModalContent();
+      showToast('🔄 管理員指令：已立即重置 24H OP 神級卡限購冷卻！');
+    };
+
+    window.adminAdjustGameCash = function (delta) {
+      if (!currentUser?.isAdmin) return;
+      if (!gameState.active || !gameState.players[gameState.activePlayerIndex]) {
+        showToast('⚠️ 請先進入一場對局再調整現金餘額！');
+        return;
+      }
+      const p = gameState.players[gameState.activePlayerIndex];
+      p.cash = Math.max(0, Number((p.cash + delta).toFixed(2)));
+      if (gameState.mode === 'multiplayer') syncMyProgressToRoom();
+      renderAllUI(false);
+      showToast(`👑 管理員已為【${p.name}】注入 ${formatMoney(delta)} 現金！`);
+    };
+
+    window.adminSetExactGameCash = function () {
+      if (!currentUser?.isAdmin) return;
+      if (!gameState.active || !gameState.players[gameState.activePlayerIndex]) {
+        showToast('⚠️ 請先進入一場對局再設定現金！');
+        return;
+      }
+      const val = Math.max(0, Number(document.getElementById('adminCustomCashInput').value) || 0);
+      const p = gameState.players[gameState.activePlayerIndex];
+      p.cash = Number(val.toFixed(2));
+      if (gameState.mode === 'multiplayer') syncMyProgressToRoom();
+      renderAllUI(false);
+      showToast(`👑 管理員已將【${p.name}】現金設定為 ${formatMoney(val)}！`);
+    };
+
+    window.adminClearMarginDebt = function () {
+      if (!currentUser?.isAdmin || !gameState.active) return;
+      const p = gameState.players[gameState.activePlayerIndex];
+      if (!p) return;
+      Object.values(p.holdings || {}).forEach(h => {
+        if (h) h.marginDebt = 0;
+      });
+      renderAllUI(false);
+      showToast('🧹 管理員指令：已將當前帳戶所有融資負債歸零！');
+    };
+
+    window.adminModifySelectedStock = function (pctDelta) {
+      if (!currentUser?.isAdmin || !gameState.active) {
+        showToast('⚠️ 請先進入一場對局再調控股價！');
+        return;
+      }
+      const stockId = document.getElementById('adminStockSelect').value;
+      const st = gameState.stocks.find(s => s.id === stockId);
+      if (!st) return;
+      st.prevPrice = st.price;
+      st.price = Math.max(1, Number((st.price * (1 + pctDelta)).toFixed(2)));
+      st.hotTag = true;
+      renderAllUI(false);
+      openAdminConsole();
+      showToast(`📈 管理員調控：【${st.name}】價格調整 ${pctDelta > 0 ? '+' : ''}${(pctDelta * 100).toFixed(0)}% ➔ ${formatMoney(st.price)}`);
+    };
+
+    window.adminSetExactStockPrice = function () {
+      if (!currentUser?.isAdmin || !gameState.active) return;
+      const stockId = document.getElementById('adminStockSelect').value;
+      const st = gameState.stocks.find(s => s.id === stockId);
+      const newPrice = Number(document.getElementById('adminCustomStockPriceInput').value);
+      if (!st || !newPrice || newPrice <= 0) {
+        showToast('⚠️ 請輸入有效的股價數值！');
+        return;
+      }
+      st.prevPrice = st.price;
+      st.price = Number(newPrice.toFixed(2));
+      st.hotTag = true;
+      renderAllUI(false);
+      openAdminConsole();
+      showToast(`👑 管理員已將【${st.name}】股價直接設定為 ${formatMoney(st.price)}！`);
+    };
+
+    window.adminModifyAllStocks = function (pctDelta) {
+      if (!currentUser?.isAdmin || !gameState.active) {
+        showToast('⚠️ 請先進入一場對局再調控大盤！');
+        return;
+      }
+      gameState.stocks.forEach(st => {
+        st.prevPrice = st.price;
+        st.price = Math.max(1, Number((st.price * (1 + pctDelta)).toFixed(2)));
+      });
+      renderAllUI(false);
+      showToast(`🌐 管理員全市場調控：18 家企業全面 ${pctDelta > 0 ? '+' : ''}${(pctDelta * 100).toFixed(0)}%！`);
+    };
+
+    window.adminGrantCard = async function (target) {
+      if (!currentUser?.isAdmin) return;
+      const cardId = document.getElementById('adminCardSelect').value;
+      const tpl = findAnyCardTemplate(cardId);
+      if (!tpl) return;
+
+      if (target === 'hand') {
+        if (!gameState.active) {
+          showToast('⚠️ 目前不在對局中，已自動存入倉庫！');
+          accountWallet.warehouse[tpl.id] = (accountWallet.warehouse[tpl.id] || 0) + 1;
+          await saveAccountWallet();
+          return;
+        }
+        const p = gameState.players[gameState.activePlayerIndex];
+        p.cards.push({
+          uid: 'admin_card_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          ...tpl
+        });
+        document.getElementById('cardsSection').style.display = 'block';
+        renderActiveCards();
+        showToast(`👑 管理員派發：【${tpl.name}】已直接加入手牌！`);
+      } else {
+        accountWallet.warehouse[tpl.id] = (accountWallet.warehouse[tpl.id] || 0) + 1;
+        await saveAccountWallet();
+        showToast(`📦 管理員派發：【${tpl.name}】已存入卡包倉庫！`);
+      }
+    };
+
+    window.adminPublishCustomNews = function () {
+      if (!currentUser?.isAdmin || !gameState.active) {
+        showToast('⚠️ 請先進入對局再發布即時新聞！');
+        return;
+      }
+      const text = document.getElementById('adminCustomNewsInput').value.trim();
+      if (!text) {
+        showToast('⚠️ 請先輸入自訂新聞標題！');
+        return;
+      }
+      const impact = Number(document.getElementById('adminNewsImpactSelect').value) || 0;
+      if (impact !== 0) {
+        gameState.stocks.forEach(st => {
+          st.prevPrice = st.price;
+          st.price = Math.max(1, Number((st.price * (1 + impact)).toFixed(2)));
+        });
+      }
+      gameState.newsHistory.unshift({ time: formatGameClock(), text: `👑 【官方快訊】${text}` });
+      if (gameState.newsHistory.length > 12) gameState.newsHistory.pop();
+      document.getElementById('adminCustomNewsInput').value = '';
+      renderAllUI(false);
+      showToast('📢 已將自訂新聞廣播至全場快訊跑馬燈！');
+    };
+
+    window.adminTimeJump = function (days) {
+      if (!currentUser?.isAdmin || !gameState.active) {
+        showToast('⚠️ 請先進入對局再執行時間跳轉！');
+        return;
+      }
+      gameState.day += Math.max(1, Math.floor(days));
+      gameState.stocks.forEach(st => {
+        st.openPrice = st.price;
+      });
+      if (gameState.mode === 'mission') evaluateMissionStatus();
+      if (gameState.mode === 'multiplayer') syncMyProgressToRoom();
+      renderAllUI(false);
+      showToast(`⏩ 管理員時間跳轉：已推進 +${days} 天（目前第 ${gameState.day} 天）！`);
+    };
+
+    window.adminForceCompleteMission = async function () {
+      if (!currentUser?.isAdmin) return;
+      if (!gameState.active || gameState.mode !== 'mission' || !gameState.missionInfo) {
+        showToast('⚠️ 目前不在任務模式對局中！');
+        return;
+      }
+      const p = gameState.players[0];
+      p.cash = Math.max(p.cash, gameState.missionInfo.targetNetWorth + 10000);
+      gameState.missionInfo.requireLowRiskCount = 0;
+      closeModal('adminConsoleModal');
+      await evaluateMissionStatus();
+    };
+
+    window.adminClaimMultiplayerHost = function () {
+      if (!currentUser?.isAdmin) return;
+      if (!gameState.active || gameState.mode !== 'multiplayer') {
+        showToast('⚠️ 目前不在多人線上模式中！');
+        return;
+      }
+      gameState.isRoomHost = true;
+      syncMyProgressToRoom();
+      renderMultiplayerHud();
+      showToast('👑 管理員特權：已強制接管當前多人房間房主控制權！');
+    };
+
+    window.adminApplySystemConfig = async function () {
+      if (!currentUser?.isAdmin) return;
+      const feePct = Math.max(0, Math.min(5, Number(document.getElementById('adminCfgFeeInput').value) || 0));
+      const marginThresh = Math.max(100, Math.min(200, Number(document.getElementById('adminCfgMarginInput').value) || 130));
+      const gemRate = Math.max(100, Math.min(50000, Math.floor(Number(document.getElementById('adminCfgGemRateInput').value) || 5000)));
+      const volMult = Math.max(0.1, Math.min(5, Number(document.getElementById('adminCfgVolInput').value) || 1.0));
+
+      adminSystemConfig.feeRate = feePct / 100;
+      adminSystemConfig.marginCallThreshold = marginThresh;
+      adminSystemConfig.coinsPerGem = gemRate;
+      adminSystemConfig.globalVolMultiplier = volMult;
+
+      await StoreDB.set('admin_system_config_v1', adminSystemConfig);
+
+      document.getElementById('previewFeeLabel').textContent = `交易手續費 (${feePct}%)`;
+      document.getElementById('extremeMarginRuleLabel').textContent = `🔥 極限融資槓桿倍率（維持率低於 ${marginThresh}% 強制斷頭）`;
+      document.getElementById('shopExchangeRateBadge').textContent = `💱 官方匯率：${gemRate.toLocaleString()} 金幣 = 1 寶石`;
+      document.getElementById('shopExchange1Btn').textContent = `💱 ${gemRate.toLocaleString()} 🪙 兌換 1 💎`;
+      document.getElementById('shopExchange5Btn').textContent = `💱 ${(gemRate * 5).toLocaleString()} 🪙 兌換 5 💎`;
+
+      if (gameState.active) updateOrderPreview();
+      showToast(`✅ 核心系統規則已熱更新！手續費 ${feePct}%・斷頭線 ${marginThresh}%・匯率 ${gemRate.toLocaleString()}🪙/💎・波動 ${volMult}x`);
+    };
+
+    /* ========================================================================
+       9. SETUP MODAL LOGIC: MULTIPLAYER TIME/CAPITAL BATTLE & PLAYER CUSTOMIZATION
        ======================================================================== */
     window.selectSetupMode = function (mode) {
       setupState.mode = mode;
@@ -2736,7 +3553,9 @@
 
       const mpBadge = document.getElementById('mpCardAuthBadge');
       if (mpBadge) {
-        mpBadge.textContent = currentUser.isGuest ? '🔒 需登入會員' : '✅ 已解鎖房主權限';
+        mpBadge.textContent = currentUser.isGuest
+          ? '🔒 需登入會員'
+          : (currentUser.isAdmin ? '👑 管理員最高權限' : '✅ 已解鎖房主權限');
         mpBadge.style.color = currentUser.isGuest ? '#fb7185' : '#34d399';
       }
 
@@ -2757,11 +3576,12 @@
             nameInp.value = `${currentUser.name}的股市競技房`;
           }
           document.getElementById('createdRoomCodeDisplay').textContent = setupState.createdRoomCode;
+          setMpWinType(setupState.mpWinType);
           if (startBtn) {
             startBtn.disabled = false;
             startBtn.textContent = setupState.activeRoom
               ? `🚀 進入房間【${setupState.activeRoom.code}】開始對局`
-              : '➕ 自動創建房間並開始對局';
+              : '➕ 套用自訂規則創建房間並開始';
           }
           subscribePublicRooms();
         }
@@ -2771,6 +3591,37 @@
           startBtn.textContent = '🚀 立即開始對局';
         }
       }
+    };
+
+    window.setMpWinType = function (type) {
+      setupState.mpWinType = type === 'capital' ? 'capital' : 'time';
+      const timeBtn = document.getElementById('mpWinTypeTimeBtn');
+      const capBtn = document.getElementById('mpWinTypeCapitalBtn');
+      const timeBox = document.getElementById('mpTimeBattleConfigBox');
+      const capBox = document.getElementById('mpCapitalBattleConfigBox');
+      if (timeBtn) timeBtn.classList.toggle('active', setupState.mpWinType === 'time');
+      if (capBtn) capBtn.classList.toggle('active', setupState.mpWinType === 'capital');
+      if (timeBox) timeBox.style.display = setupState.mpWinType === 'time' ? 'block' : 'none';
+      if (capBox) capBox.style.display = setupState.mpWinType === 'capital' ? 'block' : 'none';
+    };
+
+    window.setMpCashPreset = function (amount) {
+      const inp = document.getElementById('createRoomCustomCashInput');
+      if (inp) inp.value = amount;
+      const targetInp = document.getElementById('createRoomCustomTargetInput');
+      if (targetInp && Number(targetInp.value) <= amount) {
+        targetInp.value = amount * 2;
+      }
+    };
+
+    window.setMpDaysPreset = function (days) {
+      const inp = document.getElementById('createRoomCustomDaysInput');
+      if (inp) inp.value = days;
+    };
+
+    window.setMpTargetPreset = function (target) {
+      const inp = document.getElementById('createRoomCustomTargetInput');
+      if (inp) inp.value = target;
     };
 
     window.switchMpSubTab = function (tab) {
@@ -2807,19 +3658,28 @@
     window.createMultiplayerRoom = async function () {
       if (currentUser.isGuest) {
         showToast('🔒 訪客帳號無法創建房間，請先登入會員！');
-        return;
+        return false;
       }
       const roomName = (document.getElementById('createRoomNameInput').value.trim()) || `${currentUser.name}的股市競技房`;
-      const daysLimit = parseInt(document.getElementById('createRoomDaysSelect').value, 10) || 10;
-      const startCash = parseInt(document.getElementById('createRoomCashSelect').value, 10) || 150000;
-      const code = setupState.createdRoomCode;
+      const winType = setupState.mpWinType;
+      const startCash = Math.max(10000, Math.min(100000000, Math.floor(Number(document.getElementById('createRoomCustomCashInput').value) || 150000)));
+      const daysLimit = Math.max(1, Math.min(365, Math.floor(Number(document.getElementById('createRoomCustomDaysInput').value) || 10)));
+      const targetNetWorth = Math.max(20000, Math.min(999999999, Math.floor(Number(document.getElementById('createRoomCustomTargetInput').value) || 500000)));
 
+      if (winType === 'capital' && targetNetWorth <= startCash) {
+        showToast(`⚠️ 金額戰的勝利目標 ($${targetNetWorth.toLocaleString()}) 必須高於初始本金 ($${startCash.toLocaleString()})！`);
+        return false;
+      }
+
+      const code = setupState.createdRoomCode;
       const roomObj = {
         code,
         name: roomName,
         hostName: currentUser.name,
         hostUid: fbUser?.uid || currentUser.name,
+        winType,
         daysLimit,
+        targetNetWorth,
         startCash,
         speed: 1,
         status: 'open',
@@ -2828,6 +3688,7 @@
           [currentUser.name]: {
             name: currentUser.name,
             isHost: true,
+            isAdmin: Boolean(currentUser.isAdmin),
             netWorth: startCash,
             updatedAt: Date.now()
           }
@@ -2842,7 +3703,11 @@
 
       setupState.activeRoom = { ...roomObj, isHost: true };
       renderLobbyPreview();
-      showToast(`🏠 房間【${roomName}】（房號：${code}）創建成功！您已成為房主`);
+      const ruleSummary = winType === 'capital'
+        ? `💰 金額戰（目標 $${targetNetWorth.toLocaleString()}）`
+        : `⏱️ 時間戰（限時 ${daysLimit} 天）`;
+      showToast(`🏠 房間【${roomName}】創建成功！賽制：${ruleSummary}・初始本金 $${startCash.toLocaleString()}`);
+      return true;
     };
 
     window.joinMultiplayerRoom = async function (overrideCode = null) {
@@ -2871,13 +3736,16 @@
           code,
           name: `線上競技房 #${code}`,
           hostName: '房間主持者',
+          winType: 'time',
           daysLimit: 10,
+          targetNetWorth: 500000,
           startCash: 150000,
           speed: 1,
           members: {
             [currentUser.name]: {
               name: currentUser.name,
-              isHost: false,
+              isHost: Boolean(currentUser.isAdmin),
+              isAdmin: Boolean(currentUser.isAdmin),
               netWorth: 150000,
               updatedAt: Date.now()
             }
@@ -2887,7 +3755,8 @@
         foundRoom.members = foundRoom.members || {};
         foundRoom.members[currentUser.name] = {
           name: currentUser.name,
-          isHost: foundRoom.hostName === currentUser.name,
+          isHost: foundRoom.hostName === currentUser.name || Boolean(currentUser.isAdmin),
+          isAdmin: Boolean(currentUser.isAdmin),
           netWorth: foundRoom.startCash || 150000,
           updatedAt: Date.now()
         };
@@ -2900,7 +3769,7 @@
 
       setupState.activeRoom = {
         ...foundRoom,
-        isHost: foundRoom.hostName === currentUser.name
+        isHost: foundRoom.hostName === currentUser.name || Boolean(currentUser.isAdmin)
       };
       renderLobbyPreview();
       showToast(`🚪 已成功加入房間【${foundRoom.name}】（房號：${code}）！`);
@@ -2914,8 +3783,11 @@
       document.getElementById('mpLobbyTitleText').textContent =
         `✅ 已進入【${r.name}】｜房號：${r.code}（${r.isHost ? '👑 您是房主' : '👤 房員身分'}）`;
       const names = Object.keys(r.members || { [currentUser.name]: true }).join('、');
+      const ruleText = r.winType === 'capital'
+        ? `💰 金額戰（目標淨值 $${Number(r.targetNetWorth || 500000).toLocaleString()}）`
+        : `⏱️ 時間戰（限時 ${r.daysLimit || 10} 天）`;
       document.getElementById('mpLobbyMembersText').textContent =
-        `賽制：${r.daysLimit} 天｜初始資金 $${Number(r.startCash).toLocaleString()}｜目前成員：${names}`;
+        `賽制：${ruleText}｜初始資金 $${Number(r.startCash).toLocaleString()}｜目前成員：${names}`;
 
       const startBtn = document.getElementById('confirmStartGameBtn');
       if (startBtn && setupState.mode === 'multiplayer') {
@@ -2947,11 +3819,14 @@
           }
           listEl.innerHTML = openRooms.map(r => {
             const count = Object.keys(r.members || {}).length;
+            const modeTag = r.winType === 'capital'
+              ? `💰 金額戰・目標$${Number(r.targetNetWorth || 500000).toLocaleString()}`
+              : `⏱️ 時間戰・${r.daysLimit || 10}天`;
             return `
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; background:var(--bg-surface-3); border-radius:8px; border:1px solid var(--border-color);">
                 <div style="min-width:0;">
                   <div style="font-weight:700; font-size:0.8rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${r.name} <span class="mono" style="color:#a78bfa;">[${r.code}]</span></div>
-                  <div style="font-size:0.72rem; color:var(--text-secondary);">房主：${r.hostName}・${count} 人在線・${r.daysLimit || 10}天</div>
+                  <div style="font-size:0.72rem; color:var(--text-secondary);">房主：${r.hostName}・${count} 人・${modeTag}・本金$${Number(r.startCash || 150000).toLocaleString()}</div>
                 </div>
                 <button class="btn-primary btn-xs" onclick="joinMultiplayerRoom('${r.code}')">加入</button>
               </div>
@@ -3044,12 +3919,16 @@
       if (missionHudCard) missionHudCard.style.display = isMission ? 'block' : 'none';
       if (multiplayerHudCard) multiplayerHudCard.style.display = isMultiplayer ? 'block' : 'none';
 
+      const mpLabel = gameState.mpWinType === 'capital'
+        ? `🌐 多人金額戰 (${gameState.roomCode || 'VIP888'})`
+        : `🌐 多人時間戰 (${gameState.roomCode || 'VIP888'})`;
+
       const modeNames = {
         standard: setupState.standardPlayers === 2 ? '👥 標準雙人輪替' : '📊 標準賽制',
         mission: '🎯 任務挑戰模式',
         hard: '🔥 困難崩盤模式',
         extreme: `💀 極限挑戰 (${gameState.currency})`,
-        multiplayer: `🌐 多人房間 (${gameState.roomCode || 'VIP888'})`
+        multiplayer: mpLabel
       };
       document.getElementById('modeBadge').textContent = modeNames[gameState.mode] || '📊 標準賽制';
       document.getElementById('timeRatioBadge').textContent = isExtreme ? '⏱️ 1秒=1分' : '⏱️ 1秒=30分';
@@ -3069,10 +3948,12 @@
       }
 
       if (mode === 'multiplayer' && !setupState.activeRoom) {
-        await createMultiplayerRoom();
+        const created = await createMultiplayerRoom();
+        if (!created) return;
       }
 
       isInitialLaunch = false;
+      penaltyMonitorState.lowBalanceWarned = false;
       document.getElementById('welcomeAuthModal').classList.remove('fullscreen-launch');
       document.getElementById('setupModal').classList.remove('fullscreen-launch');
       closeModal('setupModal');
@@ -3155,7 +4036,10 @@
         roomCode: mode === 'multiplayer' ? (setupState.activeRoom?.code || setupState.createdRoomCode) : null,
         roomName: mode === 'multiplayer' ? (setupState.activeRoom?.name || `${currentUser.name}的股市競技房`) : null,
         isRoomHost: mode === 'multiplayer' ? Boolean(setupState.activeRoom?.isHost ?? true) : true,
-        roomDaysLimit: mode === 'multiplayer' ? (setupState.activeRoom?.daysLimit || 10) : 10,
+        mpWinType: mode === 'multiplayer' ? (setupState.activeRoom?.winType || setupState.mpWinType || 'time') : 'time',
+        roomDaysLimit: mode === 'multiplayer' ? (Number(setupState.activeRoom?.daysLimit) || 10) : 10,
+        roomTargetNetWorth: mode === 'multiplayer' ? (Number(setupState.activeRoom?.targetNetWorth) || 500000) : 500000,
+        roomSettled: false,
         roomMembers: mode === 'multiplayer' ? (setupState.activeRoom?.members || {}) : {}
       };
 
@@ -3167,11 +4051,15 @@
 
       if (mode === 'multiplayer') {
         startMultiplayerRoomSync();
-        showToast(`🌐 已進入多人房間【${gameState.roomName}】（房號：${gameState.roomCode}）！`);
+        const ruleNote = gameState.mpWinType === 'capital'
+          ? `💰 金額戰（目標淨值 $${gameState.roomTargetNetWorth.toLocaleString()}）`
+          : `⏱️ 時間戰（限時 ${gameState.roomDaysLimit} 天）`;
+        showToast(`🌐 已進入多人房間【${gameState.roomName}】｜${ruleNote}！`);
       } else if (mode === 'mission') {
         showToast(`🎯 已進入【${missionInfo.title}】！完成目標可賺取 ${formatMissionRewardText(missionInfo)}`);
       } else if (mode === 'extreme') {
-        showToast(`💀 極限模式啟動（${currency}）！已開啟每 0.5 秒自動背景存檔`);
+        const { warnThreshold, forcedThreshold, standardLabel } = getPenaltyThresholds();
+        showToast(`💀 極限模式啟動（${standardLabel}｜警戒線 ${formatMoney(warnThreshold)}・強制搬磚線 ${formatMoney(forcedThreshold)}）！`);
       } else {
         showToast(`🎴 已發放本局專屬 3 張隨機增益卡牌！如需更多卡牌可前往商店購買`);
       }
@@ -3191,6 +4079,10 @@
           if (!snap.exists()) return;
           const data = snap.data();
           gameState.roomMembers = data.members || {};
+          if (data.winType) gameState.mpWinType = data.winType;
+          if (data.daysLimit) gameState.roomDaysLimit = Number(data.daysLimit);
+          if (data.targetNetWorth) gameState.roomTargetNetWorth = Number(data.targetNetWorth);
+
           const atk = data.lastAttack;
           if (atk && atk.targetName === currentUser.name && atk.id !== gameState.lastProcessedAttackId) {
             gameState.lastProcessedAttackId = atk.id;
@@ -3208,6 +4100,7 @@
             });
           }
           renderMultiplayerHud();
+          evaluateMultiplayerVictory();
         },
         () => { /* offline safe */ }
       );
@@ -3221,10 +4114,12 @@
       gameState.roomMembers[currentUser.name] = {
         name: currentUser.name,
         isHost: gameState.isRoomHost,
+        isAdmin: Boolean(currentUser.isAdmin),
         netWorth,
         updatedAt: Date.now()
       };
       renderMultiplayerHud();
+      evaluateMultiplayerVictory();
 
       if (fbDb && fbMod && fbUser) {
         try {
@@ -3247,8 +4142,9 @@
       document.getElementById('mpHudRoomName').textContent = gameState.roomName || '多人競技房間';
       document.getElementById('mpHudRoomCode').textContent = `房號：${gameState.roomCode}`;
 
-      const listEl = document.getElementById('mpHudPlayersList');
-      if (!listEl) return;
+      const ruleBadge = document.getElementById('mpHudRuleBadge');
+      const progText = document.getElementById('mpHudProgressText');
+
       const members = Object.values(gameState.roomMembers || {});
       if (members.length === 0) {
         const { netWorth } = computePlayerNetWorth(gameState.players[0]);
@@ -3256,6 +4152,25 @@
       }
       members.sort((a, b) => (b.netWorth || 0) - (a.netWorth || 0));
 
+      if (gameState.mpWinType === 'capital') {
+        const target = gameState.roomTargetNetWorth || 500000;
+        const leader = members[0];
+        const pct = Math.min(100, Math.max(0, ((leader?.netWorth || 0) / target) * 100));
+        if (ruleBadge) ruleBadge.textContent = `💰 金額戰｜目標 $${target.toLocaleString()}`;
+        if (progText) {
+          progText.textContent = `目前領先者：${leader?.name || currentUser.name} (${formatMoney(leader?.netWorth || 0)} / 目標 $${target.toLocaleString()}・${pct.toFixed(1)}%)`;
+        }
+      } else {
+        const maxDays = gameState.roomDaysLimit || 10;
+        const remainDays = Math.max(0, maxDays - gameState.day + 1);
+        if (ruleBadge) ruleBadge.textContent = `⏱️ 時間戰｜限時 ${maxDays} 天`;
+        if (progText) {
+          progText.textContent = `賽程進度：第 ${Math.min(gameState.day, maxDays)} / ${maxDays} 天（剩餘 ${remainDays} 天結算總資產）`;
+        }
+      }
+
+      const listEl = document.getElementById('mpHudPlayersList');
+      if (!listEl) return;
       listEl.innerHTML = members.map((m, idx) => `
         <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 8px; background:rgba(15,23,42,0.45); border-radius:8px;">
           <span>
@@ -3264,6 +4179,54 @@
           <span class="mono" style="font-weight:800; color:#38bdf8;">${formatMoney(m.netWorth || 0)}</span>
         </div>
       `).join('');
+    }
+
+    function evaluateMultiplayerVictory() {
+      if (gameState.mode !== 'multiplayer' || gameState.roomSettled) return;
+
+      const members = Object.values(gameState.roomMembers || {});
+      if (members.length === 0 && gameState.players[0]) {
+        const { netWorth } = computePlayerNetWorth(gameState.players[0]);
+        members.push({ name: currentUser.name, isHost: gameState.isRoomHost, netWorth });
+      }
+      members.sort((a, b) => (b.netWorth || 0) - (a.netWorth || 0));
+
+      let isFinished = false;
+      let finishReason = '';
+
+      if (gameState.mpWinType === 'capital') {
+        const target = gameState.roomTargetNetWorth || 500000;
+        const winner = members.find(m => (m.netWorth || 0) >= target);
+        if (winner) {
+          isFinished = true;
+          finishReason = `💰 【金額戰達標】恭喜玩家「${winner.name}」率先突破目標淨值 $${target.toLocaleString()}！`;
+        }
+      } else {
+        const maxDays = gameState.roomDaysLimit || 10;
+        if (gameState.day > maxDays) {
+          isFinished = true;
+          const topPlayer = members[0];
+          finishReason = `⏱️ 【時間戰期滿】${maxDays} 天賽程結束，由「${topPlayer?.name || currentUser.name}」以最高總淨值奪冠！`;
+        }
+      }
+
+      if (!isFinished) return;
+
+      gameState.roomSettled = true;
+      gameState.speed = 0;
+
+      const isMeChampion = members[0]?.name === currentUser.name;
+      document.getElementById('mpResultIcon').textContent = isMeChampion ? '👑' : '🏁';
+      document.getElementById('mpResultTitle').textContent = isMeChampion ? '恭喜奪得多人對局冠軍！' : '多人競技賽局已結束！';
+      document.getElementById('mpResultDesc').textContent = finishReason;
+      document.getElementById('mpResultRankingBox').innerHTML = members.map((m, i) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 8px; background:var(--bg-surface-3); border-radius:8px;">
+          <span><strong>第 ${i + 1} 名</strong> ${i === 0 ? '👑' : '👤'} ${m.name}</span>
+          <strong class="mono" style="color:${i === 0 ? '#fbbf24' : '#38bdf8'};">${formatMoney(m.netWorth || 0)}</strong>
+        </div>
+      `).join('');
+
+      openModal('mpResultModal');
     }
 
     function renderPlayerAndPortfolio() {
@@ -3289,10 +4252,23 @@
       document.getElementById('playerMarginDebtText').textContent = '-' + formatMoney(totalDebt);
       document.getElementById('playerNetWorthText').textContent = formatMoney(netWorth);
 
-      const hasAnyShares = Object.values(p.holdings || {}).some(h => h && h.shares > 0);
-      const minStockPrice = Math.min(...gameState.stocks.map(s => s.price));
-      const isBankrupt = !hasAnyShares && p.cash < minStockPrice;
-      document.getElementById('bankruptcyBanner').style.display = isBankrupt ? 'block' : 'none';
+      // Dual-currency strict penalty check: TWD (25,000 / 2,500) vs USD (1,000 / 100)
+      const { warnThreshold, forcedThreshold, standardLabel } = getPenaltyThresholds();
+      const totalAssets = Number((stockMarketVal + p.cash).toFixed(2));
+      const isUnderMinSurvival = totalAssets < warnThreshold;
+      const bannerEl = document.getElementById('bankruptcyBanner');
+      bannerEl.style.display = isUnderMinSurvival ? 'block' : 'none';
+      if (isUnderMinSurvival) {
+        const wageLabel = gameState.mode === 'extreme'
+          ? (gameState.currency === 'TWD' ? 'NT$150 / 次' : 'US$50 / 次')
+          : '$200 / 次';
+        const titleEl = document.getElementById('bankruptcyTitleText');
+        const descEl = document.getElementById('bankruptcyDescText');
+        const btnEl = document.getElementById('openBrickWorkBtn');
+        if (titleEl) titleEl.textContent = `⚠️ 【${standardLabel}】餘額過低！總資產 ${formatMoney(totalAssets)}（低於 ${formatMoney(warnThreshold)}）`;
+        if (descEl) descEl.textContent = `股票總值加上現金餘額未達 ${formatMoney(warnThreshold)} 前禁止購買任何股票；若低於 ${formatMoney(forcedThreshold)} 將強制鎖入搬磚打工模式！`;
+        if (btnEl) btnEl.textContent = `🧱 前往工地搬磚打工市場 (${wageLabel})`;
+      }
 
       const holdContainer = document.getElementById('holdingsContainer');
       const entries = Object.entries(p.holdings || {}).filter(([, h]) => h && h.shares > 0);
@@ -3315,6 +4291,7 @@
         const isProfit = pnl >= 0;
         const hasMargin = (h.marginDebt || 0) > 0;
         const maintRatio = hasMargin ? ((curVal / h.marginDebt) * 100).toFixed(1) : null;
+        const warnThresh = adminSystemConfig.marginCallThreshold + 15;
 
         return `
           <div class="holding-item">
@@ -3329,7 +4306,7 @@
             </div>
             <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--text-secondary);">
               <span class="mono">均價 ${formatMoney(h.avgCost)} / 現價 ${formatMoney(st.price)}</span>
-              ${hasMargin ? `<span class="mono" style="color:${Number(maintRatio) < 145 ? '#fb7185' : '#fbbf24'};">維持率 ${maintRatio}%</span>` : ''}
+              ${hasMargin ? `<span class="mono" style="color:${Number(maintRatio) < warnThresh ? '#fb7185' : '#fbbf24'};">維持率 ${maintRatio}%</span>` : ''}
             </div>
             <div style="display:flex; gap:6px; justify-content:flex-end;">
               <button class="btn-xs" onclick="selectStock('${st.id}'); setOrderSide('sell');">⚡ 快捷賣出</button>
@@ -3403,7 +4380,7 @@
         }
 
         const dayChangePct = (st.price - st.openPrice) / Math.max(0.01, st.openPrice);
-        let volScale = st.vol * (isExtreme ? 0.35 : 0.85) * (isHard ? 1.35 : 1) * missionVolMult;
+        let volScale = st.vol * (isExtreme ? 0.35 : 0.85) * (isHard ? 1.35 : 1) * missionVolMult * adminSystemConfig.globalVolMultiplier;
 
         let drift = 0.0004;
         if (dayChangePct < -0.055) drift += 0.0045;
@@ -3479,17 +4456,18 @@
     function checkExtremeMarginCalls() {
       const p = gameState.players[0];
       if (!p || !p.holdings) return;
+      const thresh = adminSystemConfig.marginCallThreshold;
       Object.entries(p.holdings).forEach(([id, h]) => {
         if (!h || h.shares <= 0 || !h.marginDebt || h.marginDebt <= 0) return;
         const st = gameState.stocks.find(s => s.id === id);
         if (!st) return;
         const curVal = st.price * h.shares;
         const maintRatio = (curVal / h.marginDebt) * 100;
-        if (maintRatio < 130) {
+        if (maintRatio < thresh) {
           const remainCash = Math.max(0, curVal - h.marginDebt);
           p.cash = Number((p.cash + remainCash).toFixed(2));
           delete p.holdings[id];
-          const warnMsg = `🚨 【斷頭平倉】${st.name} 維持率跌破 130%（${maintRatio.toFixed(1)}%），券商已強制平倉！`;
+          const warnMsg = `🚨 【斷頭平倉】${st.name} 維持率跌破 ${thresh}%（${maintRatio.toFixed(1)}%），券商已強制平倉！`;
           gameState.newsHistory.unshift({ time: formatGameClock(), text: warnMsg });
           showToast(warnMsg);
         }
@@ -3508,8 +4486,13 @@
       renderSelectedStockChartAndOrderBook();
       renderPlayerAndPortfolio();
       updateOrderPreview();
+      enforceStrictPenaltyThresholds();
 
-      if (gameState.mode !== 'extreme') {
+      if (document.getElementById('brickWorkModal')?.classList.contains('open')) {
+        updateBrickWorkModalStats();
+      }
+
+      if (gameState.mode !== 'extreme' || (gameState.players[gameState.activePlayerIndex]?.cards?.length || 0) > 0) {
         renderActiveCards();
       }
       if (gameState.mode === 'mission' && gameState.missionInfo) {
@@ -3803,7 +4786,7 @@
     }
 
     window.useTacticCard = async function (uid) {
-      if (gameState.mode === 'extreme') {
+      if (gameState.mode === 'extreme' && !currentUser?.isAdmin) {
         showToast('⚠️ 極限模式禁用任何增益卡牌！');
         return;
       }
@@ -3993,8 +4976,76 @@
       return { stockMarketVal, totalDebt, netWorth };
     }
 
+    // Total Assets = Stock Market Value + Cash Balance
+    function getPlayerTotalAssetsForPenalty(p) {
+      if (!p) return 0;
+      const { stockMarketVal } = computePlayerNetWorth(p);
+      return Number((stockMarketVal + p.cash).toFixed(2));
+    }
+
+    function openLowBalanceWarningPopup(p) {
+      if (!p) return;
+      const { warnThreshold, forcedThreshold, standardLabel } = getPenaltyThresholds();
+      const { stockMarketVal } = computePlayerNetWorth(p);
+      const totalAssets = Number((stockMarketVal + p.cash).toFixed(2));
+
+      document.getElementById('lowBalCashText').textContent = formatMoney(p.cash);
+      document.getElementById('lowBalStockText').textContent = formatMoney(stockMarketVal);
+      document.getElementById('lowBalTotalLabel').textContent = `合計總資產（低於 ${formatMoney(warnThreshold)} 最低標準）`;
+      document.getElementById('lowBalTotalText').textContent = formatMoney(totalAssets);
+      document.getElementById('lowBalanceWarningDesc').innerHTML =
+        `【${standardLabel}】您目前所有股票總值加上現金餘額僅剩 <strong style="color:#fb7185;">${formatMoney(totalAssets)}</strong>（低於 <strong>${formatMoney(warnThreshold)}</strong>）！<br/>在總資產重新達標 <strong>${formatMoney(warnThreshold)}</strong> 之前，<strong>禁止購買任何股票</strong>。`;
+
+      const dismissBtn = document.getElementById('lowBalDismissBtn');
+      if (dismissBtn) {
+        dismissBtn.style.display = totalAssets < forcedThreshold ? 'none' : 'inline-flex';
+      }
+      openModal('lowBalanceWarningModal');
+    }
+
+    function enforceStrictPenaltyThresholds(forceShowWarning = false) {
+      if (!gameState.active) return;
+      const p = gameState.players[gameState.activePlayerIndex];
+      if (!p) return;
+
+      const { warnThreshold, forcedThreshold, standardLabel } = getPenaltyThresholds();
+      const totalAssets = getPlayerTotalAssetsForPenalty(p);
+
+      // Reset warning latch once player recovers >= warnThreshold (NT$25,000 for TWD / $1,000 for USD)
+      if (totalAssets >= warnThreshold) {
+        penaltyMonitorState.lowBalanceWarned = false;
+        return;
+      }
+
+      const brickModal = document.getElementById('brickWorkModal');
+      const isBrickModalOpen = brickModal && brickModal.classList.contains('open');
+
+      // Tier 2 (< forcedThreshold: NT$2,500 for TWD / $100 for USD): Forced entry into Brick-Moving Labor Market
+      if (totalAssets < forcedThreshold) {
+        closeModal('lowBalanceWarningModal');
+        if (!isBrickModalOpen) {
+          brickWorkSession = { count: 0, earned: 0 };
+          updateBrickWorkModalStats();
+          openModal('brickWorkModal');
+          showToast(`🚨 【${standardLabel}】總資產低於 ${formatMoney(forcedThreshold)}！已強制進入工地搬磚打工模式，達標 ${formatMoney(warnThreshold)} 前不得退出！`);
+        }
+        return;
+      }
+
+      // Do not cover brickWorkModal with lowBalanceWarningModal while player is actively working bricks
+      if (isBrickModalOpen) {
+        return;
+      }
+
+      // Tier 1 (< warnThreshold and >= forcedThreshold): Show Low-Balance Warning Modal & forbid stock buying
+      if (forceShowWarning || !penaltyMonitorState.lowBalanceWarned) {
+        penaltyMonitorState.lowBalanceWarned = true;
+        openLowBalanceWarningPopup(p);
+      }
+    }
+
     /* ========================================================================
-       15. ORDER TERMINAL, LEVERAGE (1x~5x) & BANKRUPTCY PART-TIME JOB
+       15. ORDER TERMINAL, LEVERAGE (1x~5x) & STRICT BRICK LABOR MARKET
        ======================================================================== */
     window.setStockFilter = function (filter) {
       gameState.stockFilter = filter;
@@ -4038,11 +5089,13 @@
       const p = gameState.players[gameState.activePlayerIndex];
       if (!st || !p) return;
 
+      const { warnThreshold } = getPenaltyThresholds();
       const lev = gameState.mode === 'extreme' ? gameState.leverage : 1;
       const qty = Math.max(1, Math.floor(Number(document.getElementById('orderQtyInput').value) || 1));
       const grossAmount = st.price * qty;
-      const feeRate = (p.feeWaiverTrades || 0) > 0 ? 0 : 0.001;
+      const feeRate = (p.feeWaiverTrades || 0) > 0 ? 0 : adminSystemConfig.feeRate;
       const fee = Number((grossAmount * feeRate).toFixed(2));
+      const totalAssets = getPlayerTotalAssetsForPenalty(p);
 
       document.getElementById('previewPriceText').textContent = formatMoney(st.price);
       document.getElementById('previewFeeText').textContent = feeRate === 0 ? `${formatMoney(0)} (免手續費)` : formatMoney(fee);
@@ -4052,14 +5105,25 @@
         const selfMargin = grossAmount / lev;
         const marginLoan = grossAmount - selfMargin;
         const totalOutlay = selfMargin + fee;
-        const maxBuy = Math.max(0, Math.floor(p.cash / ((st.price / lev) + st.price * feeRate)));
+        const maxBuy = totalAssets < warnThreshold
+          ? 0
+          : Math.max(0, Math.floor(p.cash / ((st.price / lev) + st.price * feeRate)));
 
-        document.getElementById('maxOrderQtyText').textContent = `最多可買：${maxBuy.toLocaleString()} 股`;
+        document.getElementById('maxOrderQtyText').textContent = totalAssets < warnThreshold
+          ? `🔒 總資產未達 ${formatMoney(warnThreshold)} 禁止買股`
+          : `最多可買：${maxBuy.toLocaleString()} 股`;
         document.getElementById('previewMarginLoanText').textContent = formatMoney(marginLoan);
         document.getElementById('previewTotalLabel').textContent = lev > 1 ? `預估自備保證金 (${lev}x)` : '預估自備扣款';
         document.getElementById('previewTotalText').textContent = formatMoney(totalOutlay);
         execBtn.className = 'btn-up';
-        execBtn.textContent = `確認買進 ${st.name} (${qty} 股${lev > 1 ? `・${lev}x融資` : ''})`;
+
+        if (totalAssets < warnThreshold) {
+          execBtn.disabled = true;
+          execBtn.textContent = `🔒 總資產未達 ${formatMoney(warnThreshold)} 禁止買股（請去打工）`;
+        } else {
+          execBtn.disabled = false;
+          execBtn.textContent = `確認買進 ${st.name} (${qty} 股${lev > 1 ? `・${lev}x融資` : ''})`;
+        }
       } else {
         const held = p.holdings[st.id]?.shares || 0;
         const netReceive = Math.max(0, grossAmount - fee);
@@ -4067,6 +5131,7 @@
         document.getElementById('previewMarginLoanText').textContent = formatMoney(0);
         document.getElementById('previewTotalLabel').textContent = '預估賣出成交金額';
         document.getElementById('previewTotalText').textContent = formatMoney(netReceive);
+        execBtn.disabled = false;
         execBtn.className = 'btn-down';
         execBtn.textContent = `確認賣出 ${st.name} (${qty} 股)`;
       }
@@ -4085,7 +5150,7 @@
       if (!st || !p) return;
 
       const lev = gameState.mode === 'extreme' ? gameState.leverage : 1;
-      const feeRate = (p.feeWaiverTrades || 0) > 0 ? 0 : 0.001;
+      const feeRate = (p.feeWaiverTrades || 0) > 0 ? 0 : adminSystemConfig.feeRate;
       const inp = document.getElementById('orderQtyInput');
 
       if (gameState.orderSide === 'buy') {
@@ -4107,9 +5172,17 @@
       const lev = gameState.mode === 'extreme' ? gameState.leverage : 1;
       const gross = st.price * qty;
       const hasWaiver = (p.feeWaiverTrades || 0) > 0;
-      const fee = hasWaiver ? 0 : Number((gross * 0.001).toFixed(2));
+      const fee = hasWaiver ? 0 : Number((gross * adminSystemConfig.feeRate).toFixed(2));
 
       if (gameState.orderSide === 'buy') {
+        const { warnThreshold, standardLabel } = getPenaltyThresholds();
+        const totalAssets = getPlayerTotalAssetsForPenalty(p);
+        if (totalAssets < warnThreshold) {
+          showToast(`⛔ 【${standardLabel}】您的總資產（股票總值＋餘額）為 ${formatMoney(totalAssets)}，未達 ${formatMoney(warnThreshold)} 前禁止購買任何股票！`);
+          enforceStrictPenaltyThresholds(true);
+          return;
+        }
+
         const selfMargin = gross / lev;
         const marginLoan = gross - selfMargin;
         const totalCost = selfMargin + fee;
@@ -4178,33 +5251,146 @@
         const st = gameState.stocks.find(s => s.id === id);
         if (!st) return;
         const gross = st.price * h.shares;
-        const fee = gross * 0.001;
+        const fee = gross * adminSystemConfig.feeRate;
         const net = gross - fee - (h.marginDebt || 0);
         p.cash = Number((p.cash + net).toFixed(2));
       });
       p.holdings = {};
       if (gameState.mode === 'extreme') saveExtremeAutoBackup();
+      if (gameState.mode === 'multiplayer') syncMyProgressToRoom();
       renderAllUI(false);
       showToast('⚡ 已將所有庫存部位全數市價清倉！');
     };
 
-    window.doPartTimeJob = function () {
+    function getBrickWagePerClick() {
+      if (gameState.mode === 'extreme') {
+        return gameState.currency === 'TWD' ? 150 : 50;
+      }
+      return 200;
+    }
+
+    function updateBrickWorkModalStats() {
       const p = gameState.players[gameState.activePlayerIndex];
       if (!p) return;
-      const wage = gameState.currency === 'TWD' ? 25000 : 1200;
+      const { warnThreshold, standardLabel } = getPenaltyThresholds();
+      const wage = getBrickWagePerClick();
+      const wageStr = gameState.currency === 'TWD' ? `NT$${wage}` : `$${wage}`;
+      const totalAssets = getPlayerTotalAssetsForPenalty(p);
+      const isUnlocked = totalAssets >= warnThreshold;
+      const remainingGap = Math.max(0, Number((warnThreshold - totalAssets).toFixed(2)));
+      const pct = Math.min(100, Math.max(0, (totalAssets / warnThreshold) * 100));
+
+      document.getElementById('brickMarketStandardBadge').textContent = `🏗️ ${standardLabel}・嚴格懲罰機制`;
+      document.getElementById('brickWorkSubtitle').textContent =
+        `【${standardLabel}】嚴格懲罰機制：每親自點擊搬運 1 塊磚領取 ${wageStr}，總資產（股票總值＋現金餘額）達 ${formatMoney(warnThreshold)} 前不得購買任何股票且不得退出搬磚模式！`;
+
+      document.getElementById('brickUnlockProgressLabel').textContent =
+        `解鎖離開門檻：${formatMoney(totalAssets)} / ${formatMoney(warnThreshold)} (${pct.toFixed(1)}%)`;
+      document.getElementById('brickRemainingGapText').textContent = isUnlocked
+        ? '✅ 已達標！可隨時收工'
+        : `尚差 ${formatMoney(remainingGap)}`;
+      document.getElementById('brickRemainingGapText').style.color = isUnlocked ? '#34d399' : '#fb7185';
+      document.getElementById('brickUnlockProgressBar').style.width = `${pct.toFixed(1)}%`;
+
+      document.getElementById('brickTotalAssetsText').textContent = formatMoney(totalAssets);
+      document.getElementById('brickTotalAssetsText').style.color = isUnlocked ? '#34d399' : '#fb7185';
+      document.getElementById('brickCurrentCashText').textContent = formatMoney(p.cash);
+      document.getElementById('brickSessionCountText').textContent = `${brickWorkSession.count.toLocaleString()} 塊磚`;
+      document.getElementById('brickSessionEarnedText').textContent = `+${formatMoney(brickWorkSession.earned)}`;
+      document.getElementById('brickRateBadgeText').textContent = `💰 單次搬磚工資：+${wageStr} / 次（需手動點擊）`;
+      document.getElementById('brickWorkTapBtn').textContent = `🧱 扛起磚塊・搬運一趟 (+${wageStr})`;
+
+      const topExitBtn = document.getElementById('brickTopExitBtn');
+      const bottomExitBtn = document.getElementById('brickBottomExitBtn');
+      const lockHint = document.getElementById('brickLockHintText');
+
+      if (isUnlocked) {
+        if (topExitBtn) {
+          topExitBtn.disabled = false;
+          topExitBtn.textContent = '✕ 收工返回股市';
+        }
+        if (bottomExitBtn) {
+          bottomExitBtn.disabled = false;
+          bottomExitBtn.textContent = `✅ 已達標 ${formatMoney(warnThreshold)}！領薪收工・返回股市交易`;
+        }
+        if (lockHint) {
+          lockHint.style.color = '#34d399';
+          lockHint.textContent = `🎉 恭喜！您的總資產已達 ${formatMoney(warnThreshold)}（${standardLabel}），現在可以收工返回股市買進股票了！`;
+        }
+      } else {
+        if (topExitBtn) {
+          topExitBtn.disabled = true;
+          topExitBtn.textContent = '🔒 未達標禁止退出';
+        }
+        if (bottomExitBtn) {
+          bottomExitBtn.disabled = true;
+          bottomExitBtn.textContent = `🔒 還差 ${formatMoney(remainingGap)} 才可退出搬磚模式`;
+        }
+        if (lockHint) {
+          lockHint.style.color = '#fb7185';
+          lockHint.textContent = `🔒 總資產達 ${formatMoney(warnThreshold)}（${standardLabel}）後才可解鎖退出並重新買進股票！`;
+        }
+      }
+    }
+
+    window.doPartTimeJob = function (isForced = false) {
+      const p = gameState.players[gameState.activePlayerIndex];
+      if (!p) return;
+      const { forcedThreshold, standardLabel } = getPenaltyThresholds();
+      brickWorkSession = { count: 0, earned: 0 };
+      updateBrickWorkModalStats();
+      openModal('brickWorkModal');
+      if (isForced) {
+        showToast(`🚨 【${standardLabel}】總資產低於 ${formatMoney(forcedThreshold)}！強制進入工地搬磚打工模式！`);
+      }
+    };
+
+    window.tapMoveBrick = function (evt) {
+      const p = gameState.players[gameState.activePlayerIndex];
+      if (!p || !gameState.active) return;
+
+      const { warnThreshold, standardLabel } = getPenaltyThresholds();
+      const prevTotal = getPlayerTotalAssetsForPenalty(p);
+      const wage = getBrickWagePerClick();
       p.cash = Number((p.cash + wage).toFixed(2));
+      brickWorkSession.count += 1;
+      brickWorkSession.earned = Number((brickWorkSession.earned + wage).toFixed(2));
+      const newTotal = getPlayerTotalAssetsForPenalty(p);
+
+      // Floating +NT$150 / +$50 / +$200 visual pop
+      const zone = document.getElementById('brickTapZone');
+      if (zone) {
+        const pop = document.createElement('div');
+        pop.className = 'brick-float-pop';
+        pop.textContent = gameState.currency === 'TWD' ? `+NT$${wage}` : `+$${wage}`;
+        const rect = zone.getBoundingClientRect();
+        const x = evt && evt.clientX ? (evt.clientX - rect.left) : (rect.width / 2);
+        const y = evt && evt.clientY ? (evt.clientY - rect.top) : (rect.height / 2);
+        pop.style.left = `${Math.max(24, Math.min(rect.width - 70, x - 24))}px`;
+        pop.style.top = `${Math.max(12, y - 16)}px`;
+        zone.appendChild(pop);
+        setTimeout(() => pop.remove(), 760);
+      }
+
+      if (prevTotal < warnThreshold && newTotal >= warnThreshold) {
+        penaltyMonitorState.lowBalanceWarned = false;
+        showToast(`🎉 【${standardLabel}】總資產已達標 ${formatMoney(warnThreshold)}！已解除買股與退出限制！`);
+      }
+
+      updateBrickWorkModalStats();
+      renderPlayerAndPortfolio();
+      updateOrderPreview();
       if (gameState.mode === 'extreme') saveExtremeAutoBackup();
-      renderAllUI(false);
-      showToast(`🧱 辛苦搬磚完工！獲得東山再起資金 +${formatMoney(wage)}`);
+      if (gameState.mode === 'multiplayer') syncMyProgressToRoom();
     };
 
     /* ========================================================================
-       16. BOOST CARD SHOP, 24H OP CARDS & CURRENCY EXCHANGE (5,000 COINS = 1 GEM)
+       16. BOOST CARD SHOP, 24H OP CARDS & CURRENCY EXCHANGE
        ======================================================================== */
     let opCountdownTimer = null;
 
     window.openShopModal = async function () {
-      if (gameState.active && gameState.mode === 'extreme') {
+      if (gameState.active && gameState.mode === 'extreme' && !currentUser?.isAdmin) {
         showToast('⚠️ 極限模式禁用商店與卡牌系統，維持純硬核規則！');
         return;
       }
@@ -4217,7 +5403,7 @@
 
     window.exchangeCoinsToGems = async function (gemCount) {
       const count = Math.max(1, Math.floor(Number(gemCount) || 1));
-      const cost = count * 5000;
+      const cost = count * adminSystemConfig.coinsPerGem;
       if (accountWallet.coins < cost) {
         showToast(`⚠️ 金幣不足！兌換 ${count} 💎 寶石需要 ${cost.toLocaleString()} 🪙 金幣（目前 ${accountWallet.coins.toLocaleString()} 🪙）`);
         return;
@@ -4243,7 +5429,7 @@
         return;
       }
 
-      if (target === 'hand' && (!gameState.active || gameState.mode === 'extreme')) {
+      if (target === 'hand' && (!gameState.active || (gameState.mode === 'extreme' && !currentUser?.isAdmin))) {
         target = 'warehouse';
         showToast('ℹ️ 目前不在一般對局中，已自動為您購買並存入卡包倉庫！');
       }
@@ -4260,6 +5446,7 @@
           uid: 'card_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           ...tpl
         });
+        document.getElementById('cardsSection').style.display = 'block';
         renderActiveCards();
         showToast(`⚡ 已購入【${tpl.name}】並直接加入本局手牌！`);
       } else {
@@ -4400,7 +5587,7 @@
         return;
       }
 
-      if (target === 'hand' && (!gameState.active || gameState.mode === 'extreme')) {
+      if (target === 'hand' && (!gameState.active || (gameState.mode === 'extreme' && !currentUser?.isAdmin))) {
         target = 'warehouse';
         showToast('ℹ️ 目前不在一般對局中，已自動為您購買並存入卡包倉庫！');
       }
@@ -4414,6 +5601,7 @@
           uid: 'card_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           ...tpl
         });
+        document.getElementById('cardsSection').style.display = 'block';
         renderActiveCards();
         showToast(`👑 已限量購入【${tpl.name}】並加入本局手牌！`);
       } else {
@@ -4430,7 +5618,7 @@
         showToast('⚠️ 請先進入一場對局，才能派發倉庫卡牌至手牌！');
         return;
       }
-      if (gameState.mode === 'extreme') {
+      if (gameState.mode === 'extreme' && !currentUser?.isAdmin) {
         showToast('⚠️ 極限模式禁用卡牌選項！');
         return;
       }
@@ -4449,6 +5637,7 @@
 
       await saveAccountWallet();
       renderShopModalContent();
+      document.getElementById('cardsSection').style.display = 'block';
       renderActiveCards();
       showToast(`✨ 已從倉庫派發 1 張【${tpl.name}】至本局手牌！`);
     };
@@ -4522,6 +5711,7 @@
     };
 
     function restoreGameFromSnapshot(snap, toastMsg) {
+      penaltyMonitorState.lowBalanceWarned = false;
       gameState = {
         active: true,
         mode: snap.mode || 'standard',
@@ -4542,7 +5732,10 @@
         roomCode: snap.roomCode || null,
         roomName: snap.roomName || null,
         isRoomHost: snap.isRoomHost ?? true,
+        mpWinType: snap.mpWinType || 'time',
         roomDaysLimit: snap.roomDaysLimit || 10,
+        roomTargetNetWorth: snap.roomTargetNetWorth || 500000,
+        roomSettled: snap.roomSettled || false,
         roomMembers: snap.roomMembers || {}
       };
 
@@ -4609,6 +5802,7 @@
       try {
         const p = gameState.players[gameState.activePlayerIndex] || { cash: 150000, holdings: {} };
         const { netWorth, totalDebt } = computePlayerNetWorth(p);
+        const { warnThreshold, forcedThreshold, standardLabel } = getPenaltyThresholds();
         const topGainer = [...gameState.stocks].sort((a, b) => ((b.price - b.openPrice) / b.openPrice) - ((a.price - a.openPrice) / a.openPrice))[0];
         const safestPick = gameState.stocks.find(s => s.risk === 'low') || gameState.stocks[0];
 
@@ -4616,7 +5810,7 @@
         try {
           const apiKey = "";
           const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-          const prompt = `你是專業股市大富翁AI顧問。玩家提問：「${question}」。目前模式：${gameState.mode}，可用現金：${formatMoney(p.cash)}，總淨值：${formatMoney(netWorth)}，融資負債：${formatMoney(totalDebt)}，目前強勢股：${topGainer.name}(${formatMoney(topGainer.price)})，防禦股代表：${safestPick.name}。請用繁體中文給出精準、條理分明的3點操盤建議（120字內）。`;
+          const prompt = `你是專業股市大富翁AI顧問。玩家提問：「${question}」。目前模式：${gameState.mode}（${standardLabel}），可用現金：${formatMoney(p.cash)}，總淨值：${formatMoney(netWorth)}，融資負債：${formatMoney(totalDebt)}，最低買股門檻：${formatMoney(warnThreshold)}，目前強勢股：${topGainer.name}(${formatMoney(topGainer.price)})，防禦股代表：${safestPick.name}。請用繁體中文給出精準、條理分明的3點操盤建議（120字內）。`;
           const res = await fetch(apiUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -4632,13 +5826,17 @@
 
         if (!aiText) {
           const modeTip = gameState.mode === 'extreme'
-            ? '目前為極限模式（無商店與卡牌），建議融資槓桿控制在 2x 以內並隨時留意 130% 維持率安全線。'
+            ? `目前為極限模式（${standardLabel}），建議融資槓桿控制在 2x 以內並留意 ${adminSystemConfig.marginCallThreshold}% 維持率安全線；總資產低於 ${formatMoney(warnThreshold)} 會禁止買股，低於 ${formatMoney(forcedThreshold)} 則會強制進入工地搬磚打工模式。`
             : (gameState.mode === 'mission'
               ? '任務模式有時間限制，建議優先鎖定強勢主流股並適時使用倉庫或商店內的【主力拉抬卡】衝刺達標！'
-              : '善用開局發放的 3 張增益卡，若需更多戰術卡可前往任務模式賺取金幣至商店擴充。');
+              : (gameState.mode === 'multiplayer'
+                ? (gameState.mpWinType === 'capital'
+                  ? `多人金額戰目標為 $${gameState.roomTargetNetWorth.toLocaleString()}，建議適時搭配【定向金融核彈】壓制領先者並加速衝刺淨值！`
+                  : `多人時間戰共有 ${gameState.roomDaysLimit} 天，最後 2 天請留意保盈防回檔，確保結算時淨值居冠！`)
+                : '善用開局發放的 3 張增益卡，若需更多戰術卡可前往任務模式賺取金幣至商店擴充。'));
 
           aiText = `📌 針對「${question}」的即時診斷：\n` +
-            `• 資產體質：目前總淨值 ${formatMoney(netWorth)}，可用現金 ${formatMoney(p.cash)}。\n` +
+            `• 資產體質：目前總淨值 ${formatMoney(netWorth)}，可用現金 ${formatMoney(p.cash)}（${standardLabel}最低買股門檻 ${formatMoney(warnThreshold)}）。\n` +
             `• 盤面焦點：強勢領漲股為【${topGainer.name} (${topGainer.id})】，穩健防禦首選【${safestPick.name} (${safestPick.id})】。\n` +
             `• 策略建議：${modeTip}`;
         }
@@ -4810,7 +6008,7 @@
        22. THEME, COLOR SCHEME, SPEED, MOBILE NAV & INITIALIZATION
        ======================================================================== */
     window.setGameSpeed = function (speed) {
-      if (gameState.mode === 'multiplayer' && !gameState.isRoomHost) {
+      if (gameState.mode === 'multiplayer' && !gameState.isRoomHost && !currentUser?.isAdmin) {
         showToast('👑 多人房間的時間倍率由房主統一控制，房員無法單獨調整！');
         return;
       }
@@ -4818,7 +6016,7 @@
       document.querySelectorAll('.speed-btn').forEach(btn => {
         btn.classList.toggle('active', Number(btn.dataset.speed) === speed);
       });
-      if (gameState.mode === 'multiplayer' && gameState.isRoomHost) {
+      if (gameState.mode === 'multiplayer' && (gameState.isRoomHost || currentUser?.isAdmin)) {
         syncMyProgressToRoom();
       }
     };
@@ -4878,6 +6076,11 @@
       const ua = navigator.userAgent || '';
       if (/Line\/|FBAN|FBAV|Instagram/i.test(ua)) {
         document.getElementById('inAppBrowserBanner').style.display = 'block';
+      }
+
+      const savedAdminCfg = await StoreDB.get('admin_system_config_v1');
+      if (savedAdminCfg) {
+        adminSystemConfig = { ...adminSystemConfig, ...savedAdminCfg };
       }
 
       const savedCreds = await StoreDB.get('saved_auth_creds');
