@@ -23,6 +23,7 @@
       "date": "2026-12-06",
       "title": "❄️ v2.0.0 重大更新：專屬搬磚作業區（五指連點＋防連點器）、滾動式跑馬燈 ＆ 磨砂玻璃 UI",
       "highlights": [
+        "【☁️ GitHub Pages 雲端綁定 ＆ 連線狀態優化】：修正狀態提示錯別字，新增「⚙️ Firebase 設定」視窗，貼上專案設定即可在 GitHub Pages 啟用真實 Firestore 雲端存讀檔",
         "【🧱 專屬工地搬磚作業區（最多五指連點＋防連點器）】：還原 v1.9.9 大型工地作業區塊，支援 1~5 指零延遲多指連點與落點薪資特效；手速上限設為人手極限 16 次/秒，並內建固定頻率／定點連點器偵測",
         "【📰 滾動式字幕跑馬燈 ＆ 下拉通知選單】：頂部即時新聞改為財經台無縫循環滾動字幕，並結合外資評等、法說財報、AI供應鏈訂單與總經利率快訊引擎；點擊快訊列可展開下拉選單，嚴格保留最新 5 條維持流暢",
         "【🎯 任務模式 6 大關卡分級獎勵】：1~2關簡單關卡僅給金幣 1~500、3~4關進階關卡給金幣 300~700、5~6關困難關卡給鑽石 1~10 顆 + 500~1,000 金幣，並保留盤中獲利補貼與收盤分紅",
@@ -55,7 +56,7 @@
       "title": "🌐 多人線上競技房間 ＆ 帳號存讀檔系統",
       "highlights": [
         "【🌐 多人線上競技模式】：支援創建自訂房間與加入現有大廳房間，進行時間戰與金額戰對決",
-        "【🔐 操盤手帳號系統】：支援帳號登入、訪客快速遊玩與本地對局進度快速存讀檔"
+        "【🔐 操盤手帳號系統】：支援帳號登入、訪客快速遊玩與本地／雲端對局進度快速存讀檔"
       ]
     },
     {
@@ -625,17 +626,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid var(--border-color);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 800;
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
     .conn-status-bar.cloud-ok {
       background: rgba(16, 185, 129, 0.16);
       border-color: rgba(52, 211, 153, 0.45);
       color: #6ee7b7;
+    }
+    .conn-status-bar.online-local {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
     }
     .conn-status-bar.local-only {
       background: rgba(245, 158, 11, 0.16);
@@ -1074,7 +1081,7 @@
 
     .modal-dialog.modal-lg { max-width: 840px; }
 
-    #shopModal, #aiAdvisorModal, #tutorialModal, #changelogModal, #settlementModal, #quickTradeModal {
+    #shopModal, #aiAdvisorModal, #tutorialModal, #changelogModal, #settlementModal, #quickTradeModal, #firebaseConfigModal {
       z-index: 170;
     }
 
@@ -1549,7 +1556,10 @@
         <!-- Cloud / Local Connection Status Bar -->
         <div id="cloudConnectionStatusBox" class="conn-status-bar local-only">
           <span id="cloudConnectionStatusText">🔄 正在檢測雲端與網路連線狀態...</span>
-          <button class="btn-xs" style="flex-shrink:0;" onclick="checkCloudConnectionStatus(true)">🔄 檢測</button>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            <button class="btn-xs btn-primary" onclick="openFirebaseConfigModal()">⚙️ Firebase 設定</button>
+            <button class="btn-xs" onclick="checkCloudConnectionStatus(true)">🔄 檢測</button>
+          </div>
         </div>
 
         <div class="custom-param-box" style="padding:16px;">
@@ -1575,6 +1585,34 @@
           <span style="font-size:1.1rem;">⚠️</span>
           <span><strong>模擬遊戲警示語：</strong>內容純為虛構的遊戲，內部的金錢跟真實的沒有關聯，純屬模擬股市遊玩，切勿當作真實行情。</span>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 1B: FIREBASE CLOUD CONFIG MODAL (FOR GITHUB PAGES DEPLOYMENT)
+       ======================================================================== -->
+  <div id="firebaseConfigModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="panel-header">
+        <h3 style="margin:0; font-size:1.08rem; font-weight:900;">☁️ 綁定 Firebase 雲端存檔設定</h3>
+        <button class="btn-sm" onclick="closeModal('firebaseConfigModal')">✕ 關閉</button>
+      </div>
+      <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.55; margin-bottom:8px;">
+        上傳至 <strong>GitHub Pages</strong> 後若要啟用跨裝置雲端存讀檔，請前往 <a href="https://console.firebase.google.com/" target="_blank" rel="noopener" style="color:#60a5fa; text-decoration:underline;">Firebase Console</a> 複製您的網頁專案 <code>firebaseConfig</code>（支援直接貼上整段 JS 物件或 JSON）並儲存即可：
+      </div>
+      <textarea id="firebaseConfigTextarea" class="input-field mono" rows="7" style="font-size:0.78rem; resize:vertical; margin-bottom:10px;" placeholder='例如貼上：
+{
+  "apiKey": "AIzaSy...",
+  "authDomain": "your-app.firebaseapp.com",
+  "projectId": "your-app",
+  "storageBucket": "your-app.appspot.com",
+  "messagingSenderId": "123456789",
+  "appId": "1:123456789:web:abcdef"
+}'></textarea>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="btn-primary" onclick="saveFirebaseConfigFromUI()">💾 儲存並連線雲端</button>
+        <button class="btn-rose" onclick="clearFirebaseConfigFromUI()">🗑️ 清除並改回本機存檔</button>
       </div>
     </div>
   </div>
@@ -2157,6 +2195,8 @@
        ======================================================================== -->
   <script>
     const MAX_NEWS_ITEMS = 5;
+    const FIREBASE_CFG_STORAGE_KEY = 'ai_stock_monopoly_firebase_cfg';
+    const ACCOUNT_STORAGE_PREFIX = 'ai_stock_monopoly_acc_';
 
     const BASE_COMPANIES = [
       { id: '0050', name: '台灣五十ETF', sector: '指數ETF', risk: 'low', basePrice: 186.10, yield: 3.8, pe: 16.5 },
@@ -2397,6 +2437,7 @@
     let inMemorySaveSlot = null;
     let ticksSinceLastNews = 0;
     let lastScenarioIdx = -1;
+    let firebaseCloudHandle = null;
 
     /* ========================================================================
        SCROLLING MARQUEE NEWS TICKER & DROPDOWN ENGINE (MAX 5 ITEMS)
@@ -2581,8 +2622,90 @@
     };
 
     /* ========================================================================
-       CLOUD / LOCAL CONNECTION CHECK
+       CLOUD / LOCAL CONNECTION CHECK & GITHUB PAGES FIREBASE BINDING
        ======================================================================== */
+    function parseFlexibleFirebaseConfig(rawText) {
+      if (!rawText || typeof rawText !== 'string') return null;
+      const trimmed = rawText.trim();
+      if (!trimmed) return null;
+
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (parsed && parsed.apiKey) return parsed;
+      } catch (e) {}
+
+      const braceStart = trimmed.indexOf('{');
+      const braceEnd = trimmed.lastIndexOf('}');
+      if (braceStart !== -1 && braceEnd > braceStart) {
+        const objLiteral = trimmed.slice(braceStart, braceEnd + 1);
+        const fields = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId'];
+        const extracted = {};
+        fields.forEach(key => {
+          const rx = new RegExp(`["']?${key}["']?\\s*:\\s*["']([^"']+)["']`);
+          const m = objLiteral.match(rx);
+          if (m && m[1]) extracted[key] = m[1].trim();
+        });
+        if (extracted.apiKey) return extracted;
+      }
+      return null;
+    }
+
+    function getActiveFirebaseConfig() {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        const cfg = typeof __firebase_config === 'string' ? parseFlexibleFirebaseConfig(__firebase_config) : __firebase_config;
+        if (cfg && cfg.apiKey) return cfg;
+      }
+      if (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.apiKey) {
+        return window.FIREBASE_CONFIG;
+      }
+      try {
+        const saved = localStorage.getItem(FIREBASE_CFG_STORAGE_KEY);
+        if (saved) {
+          const cfg = parseFlexibleFirebaseConfig(saved);
+          if (cfg && cfg.apiKey) return cfg;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    window.openFirebaseConfigModal = function() {
+      const ta = document.getElementById('firebaseConfigTextarea');
+      if (ta) {
+        try {
+          const existing = localStorage.getItem(FIREBASE_CFG_STORAGE_KEY);
+          if (existing) ta.value = existing;
+        } catch (e) {}
+      }
+      openModal('firebaseConfigModal');
+    };
+
+    window.saveFirebaseConfigFromUI = async function() {
+      const ta = document.getElementById('firebaseConfigTextarea');
+      const parsed = parseFlexibleFirebaseConfig(ta?.value || '');
+      if (!parsed || !parsed.apiKey) {
+        showToast('⚠️ 無法辨識 Firebase 設定，請確認包含 apiKey 欄位！');
+        return;
+      }
+      try {
+        localStorage.setItem(FIREBASE_CFG_STORAGE_KEY, JSON.stringify(parsed, null, 2));
+      } catch (e) {}
+      closeModal('firebaseConfigModal');
+      showToast('🔄 已儲存 Firebase 設定，正在連線雲端...');
+      await checkCloudConnectionStatus(true);
+    };
+
+    window.clearFirebaseConfigFromUI = async function() {
+      try {
+        localStorage.removeItem(FIREBASE_CFG_STORAGE_KEY);
+      } catch (e) {}
+      firebaseCloudHandle = null;
+      const ta = document.getElementById('firebaseConfigTextarea');
+      if (ta) ta.value = '';
+      closeModal('firebaseConfigModal');
+      showToast('🗑️ 已清除 Firebase 設定，切換為本機存檔模式');
+      await checkCloudConnectionStatus(true);
+    };
+
     let isCheckingCloud = false;
     window.checkCloudConnectionStatus = async function(manual = false) {
       if (isCheckingCloud) return;
@@ -2592,36 +2715,43 @@
 
       isCheckingCloud = true;
       if (manual) {
-        txt.textContent = '🔄 正在重新檢測連線狀態...';
+        txt.textContent = '🔄 正在檢測雲端與網路連線狀態...';
       }
 
+      const cfg = getActiveFirebaseConfig();
       let isCloudConnected = false;
+
       try {
-        if (navigator.onLine && typeof __firebase_config !== 'undefined' && __firebase_config) {
-          const cfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
-          if (cfg && cfg.apiKey) {
-            const [{ initializeApp, getApps }, { getAuth, signInAnonymously, signInWithCustomToken }] = await Promise.race([
-              Promise.all([
-                import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
-                import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js')
-              ]),
-              new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2200))
-            ]);
-            const app = getApps().length ? getApps()[0] : initializeApp(cfg);
-            const auth = getAuth(app);
-            if (!auth.currentUser) {
-              if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                await signInWithCustomToken(auth, __initial_auth_token);
-              } else {
-                await signInAnonymously(auth);
-              }
+        if (navigator.onLine && cfg && cfg.apiKey) {
+          const [
+            { initializeApp, getApps },
+            { getAuth, signInAnonymously, signInWithCustomToken },
+            { getFirestore }
+          ] = await Promise.race([
+            Promise.all([
+              import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+              import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+              import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+            ]),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3500))
+          ]);
+          const app = getApps().length ? getApps()[0] : initializeApp(cfg);
+          const auth = getAuth(app);
+          if (!auth.currentUser) {
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+              await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+              await signInAnonymously(auth);
             }
-            if (auth.currentUser) {
-              isCloudConnected = true;
-            }
+          }
+          if (auth.currentUser) {
+            const db = getFirestore(app);
+            firebaseCloudHandle = { db, uid: auth.currentUser.uid };
+            isCloudConnected = true;
           }
         }
       } catch (e) {
+        firebaseCloudHandle = null;
         isCloudConnected = false;
       } finally {
         isCheckingCloud = false;
@@ -2629,16 +2759,46 @@
 
       if (isCloudConnected) {
         box.className = 'conn-status-bar cloud-ok';
-        txt.textContent = '🟢 Firebood已連線';
+        txt.textContent = '🟢 Firebase 雲端已連線（雲端存讀檔已就緒）';
+      } else if (navigator.onLine) {
+        box.className = 'conn-status-bar online-local';
+        txt.textContent = '🔵 本機服務已連線（已連網・點擊右側可綁定 Firebase 雲端）';
       } else {
         box.className = 'conn-status-bar local-only';
-        txt.textContent = '🟡 本機服務已連續，若要完整體驗請連線網路';
+        txt.textContent = '🟡 本機服務已連線，若要完整體驗請連線網路';
       }
     };
 
     /* ========================================================================
        AUTHENTICATION & ACCOUNT SYSTEM
        ======================================================================== */
+    function persistAccountProfile() {
+      if (!accountState.loggedIn || !accountState.username) return;
+      const key = ACCOUNT_STORAGE_PREFIX + accountState.username;
+      const data = {
+        coins: accountState.coins,
+        gems: accountState.gems,
+        proficiencyExp: accountState.proficiencyExp,
+        opCooldowns: accountState.opCooldowns
+      };
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function restoreAccountProfile(username) {
+      try {
+        const raw = localStorage.getItem(ACCOUNT_STORAGE_PREFIX + username);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.coins === 'number') accountState.coins = parsed.coins;
+          if (typeof parsed.gems === 'number') accountState.gems = parsed.gems;
+          if (typeof parsed.proficiencyExp === 'number') accountState.proficiencyExp = parsed.proficiencyExp;
+          if (parsed.opCooldowns) accountState.opCooldowns = parsed.opCooldowns;
+        }
+      } catch (e) {}
+    }
+
     window.loginAccount = function() {
       const userInp = document.getElementById('loginUsernameInput');
       const passInp = document.getElementById('loginPasswordInput');
@@ -2658,8 +2818,10 @@
         accountState.loggedIn = true;
         accountState.username = 'MCSCP';
         accountState.isAdmin = true;
+        restoreAccountProfile('MCSCP');
         accountState.coins = Math.max(accountState.coins, 99999);
         accountState.gems = Math.max(accountState.gems, 99);
+        persistAccountProfile();
         applyAccountUI();
         closeModal('loginModal');
         openSetupModal(true);
@@ -2675,6 +2837,12 @@
       accountState.loggedIn = true;
       accountState.username = username;
       accountState.isAdmin = false;
+      accountState.coins = 300;
+      accountState.gems = 2;
+      accountState.proficiencyExp = 0;
+      accountState.opCooldowns = {};
+      restoreAccountProfile(username);
+      persistAccountProfile();
       applyAccountUI();
       closeModal('loginModal');
       openSetupModal(true);
@@ -2685,6 +2853,7 @@
       accountState.loggedIn = true;
       accountState.username = '訪客操盤手';
       accountState.isAdmin = false;
+      restoreAccountProfile('訪客操盤手');
       applyAccountUI();
       closeModal('loginModal');
       openSetupModal(true);
@@ -2723,6 +2892,7 @@
       const sg = document.getElementById('shopGemsText');
       if (sc) sc.textContent = accountState.coins.toLocaleString();
       if (sg) sg.textContent = accountState.gems.toLocaleString();
+      persistAccountProfile();
     }
 
     /* ========================================================================
@@ -3221,7 +3391,7 @@
        ======================================================================== */
     const MAX_BRICK_FINGERS = 5;
     const MIN_HUMAN_TAP_INTERVAL_MS = 45;
-    const MAX_HUMAN_CPS = 16; // Human 5-finger peak burst ceiling (16 taps / sec)
+    const MAX_HUMAN_CPS = 16;
 
     let brickTapTimestamps = [];
     let brickTapCoords = [];
@@ -3423,9 +3593,6 @@
       const variance = intervals.reduce((acc, v) => acc + Math.pow(v - avgInterval, 2), 0) / intervals.length;
       const stdDev = Math.sqrt(variance);
 
-      // Robotic auto-clicker signature:
-      // 1) Fast sustained clicking (<95ms avg) with machine-precision constant interval (stdDev < 2.2ms)
-      // 2) Or 12 consecutive fast taps (<125ms avg) on the exact same pixel coordinate (0px drift)
       if ((avgInterval < 95 && stdDev < 2.2) || (avgInterval < 125 && sameCoordCount >= 11)) {
         brickTapCoords = [];
         return true;
@@ -3450,7 +3617,6 @@
         return false;
       }
 
-      // Enforce human single-tap burst interval & 16 CPS rolling ceiling
       brickTapTimestamps = brickTapTimestamps.filter(t => now - t <= 1000);
       const lastTap = brickTapTimestamps[brickTapTimestamps.length - 1] || 0;
       if (now - lastTap < MIN_HUMAN_TAP_INTERVAL_MS || brickTapTimestamps.length >= MAX_HUMAN_CPS) {
@@ -4040,7 +4206,7 @@
         renderAllUI();
         showToast('👑 已觸發低餘額強制搬磚測試！');
       } else if (act === 'resetOpCooldown') { accountState.opCooldowns = {}; renderShopItems(); showToast('👑 已重置所有 24H 限量卡冷卻'); }
-      else if (act === 'maxProficiency') { accountState.proficiencyExp = 1000; updateModeBadges(); showToast('👑 已解鎖 Lv.5 華爾街傳奇熟練度 (1:15)'); }
+      else if (act === 'maxProficiency') { accountState.proficiencyExp = 1000; updateWalletUI(); updateModeBadges(); showToast('👑 已解鎖 Lv.5 華爾街傳奇熟練度 (1:15)'); }
       else if (act === 'setTargetPrice' && targetSt) {
         const newP = Number(document.getElementById('adminSetStockPriceInput')?.value);
         if (newP > 0) {
@@ -4438,19 +4604,57 @@
       showToast(next === 'dark' ? '🌙 已切換為深色夜盤主題' : '☀️ 已切換為淺色日盤主題');
     };
 
-    window.manualSaveGame = function() {
+    window.manualSaveGame = async function() {
       if (!gameState.active) { showToast('⚠️ 尚未開始對局'); return; }
-      const payload = JSON.stringify({ accountState, gameState, adminRules });
+      const saveObj = { accountState, gameState, adminRules, savedAt: new Date().toISOString() };
+      const payload = JSON.stringify(saveObj);
       inMemorySaveSlot = payload;
-      try { localStorage.setItem('ai_stock_monopoly_save_v2', payload); } catch (e) {}
-      showToast('💾 進度已快速儲存至本地安全空間！');
+      const storageKey = `ai_stock_monopoly_save_v2_${accountState.username || 'guest'}`;
+      try {
+        localStorage.setItem(storageKey, payload);
+        localStorage.setItem('ai_stock_monopoly_save_v2', payload);
+      } catch (e) {}
+
+      if (firebaseCloudHandle && firebaseCloudHandle.db) {
+        try {
+          const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+          const safeUser = (accountState.username || 'guest').replace(/[.#$/[\]]/g, '_');
+          const ref = doc(firebaseCloudHandle.db, 'ai_stock_monopoly_saves', safeUser);
+          await setDoc(ref, { payload, updatedAt: Date.now() });
+          showToast('☁️ 進度已同步儲存至 Firebase 雲端與本機！');
+          return;
+        } catch (e) {
+          showToast('💾 雲端寫入逾時，已安全儲存至本機空間！');
+          return;
+        }
+      }
+
+      showToast('💾 進度已快速儲存至本機安全空間！');
     };
 
-    window.manualLoadGame = function() {
-      let raw = inMemorySaveSlot;
-      if (!raw) {
-        try { raw = localStorage.getItem('ai_stock_monopoly_save_v2'); } catch (e) {}
+    window.manualLoadGame = async function() {
+      let raw = null;
+
+      if (firebaseCloudHandle && firebaseCloudHandle.db) {
+        try {
+          const { doc, getDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+          const safeUser = (accountState.username || 'guest').replace(/[.#$/[\]]/g, '_');
+          const ref = doc(firebaseCloudHandle.db, 'ai_stock_monopoly_saves', safeUser);
+          const snap = await getDoc(ref);
+          if (snap.exists() && snap.data()?.payload) {
+            raw = snap.data().payload;
+          }
+        } catch (e) {}
       }
+
+      if (!raw) raw = inMemorySaveSlot;
+      if (!raw) {
+        const storageKey = `ai_stock_monopoly_save_v2_${accountState.username || 'guest'}`;
+        try {
+          raw = localStorage.getItem(storageKey) || localStorage.getItem('ai_stock_monopoly_save_v2');
+        } catch (e) {}
+      }
+
       if (!raw) { showToast('⚠️ 目前尚無已儲存的對局紀錄'); return; }
       const parsed = JSON.parse(raw);
       Object.assign(accountState, parsed.accountState);
@@ -4462,7 +4666,7 @@
       applyAccountUI();
       updateModeBadges();
       renderAllUI();
-      showToast('📂 已成功讀取先前儲存的對局進度！');
+      showToast(firebaseCloudHandle ? '☁️ 已從雲端／本機讀取先前儲存的對局進度！' : '📂 已成功讀取先前儲存的對局進度！');
     };
 
     window.openTutorialModal = function() { openModal('tutorialModal'); };
