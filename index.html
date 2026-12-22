@@ -2489,11 +2489,16 @@
       const yahooSym = isIndex
         ? (isTwd ? '^TWII' : '^GSPC')
         : (isTwd ? `${asset.id}.TW` : asset.id);
-      const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym)}?interval=1m&range=7d&includePrePost=true`;
+      // 只抓目標完整交易日，避免每檔都下載 7 天資料而增加延遲與觸發 API 限流。
+      const period1 = Math.floor(zonedDateMinuteToEpochMs(expectedTradingDate, 0, tz) / 1000);
+      const nextDate = shiftCalendarDateKey(expectedTradingDate, 1);
+      const period2 = Math.floor(zonedDateMinuteToEpochMs(nextDate, 0, tz) / 1000);
+      const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym)}?interval=1m&period1=${period1}&period2=${period2}&includePrePost=true`;
       realApiState.apiCallCount += 1;
 
-      const data = await fetchMarketJson(url, 8500, {
-        parallelProbe: true,
+      const data = await fetchMarketJson(url, 2500, {
+        sequentialRoutes: true,
+        maxRoutes: 3,
         abortSignal: session?.abortController?.signal,
         validate: d => Array.isArray(d?.chart?.result) && d.chart.result.length > 0
       });
@@ -2508,7 +2513,6 @@
       }
 
       const parsed = buildYahooMinuteQuote(result, yahooSym);
-      const todayDateKey = getZonedDateTimeParts(Date.now(), tz).dateKey;
       const barsByDate = {};
       (parsed?.bars || []).forEach(b => {
         const dKey = b.dateKey || getZonedDateTimeParts(b.timestamp, tz).dateKey;
@@ -2520,27 +2524,14 @@
         });
       });
 
-      const availablePastDates = Object.keys(barsByDate)
-        .filter(d => d < todayDateKey && barsByDate[d].length > 0)
-        .sort();
-
-      let chosenDate = expectedTradingDate;
-      if (!barsByDate[chosenDate] || barsByDate[chosenDate].length === 0) {
-        if (availablePastDates.length > 0) {
-          chosenDate = availablePastDates[availablePastDates.length - 1];
-        }
-      }
-
+      const chosenDate = expectedTradingDate;
       const chosenBars = barsByDate[chosenDate] || [];
       if (chosenBars.length === 0) {
-        return { ok: false, reason: `未取得 ${expectedTradingDate} 有效 1m OHLCV（0 筆）` };
+        const returnedDates = Object.keys(barsByDate).sort().join(', ') || '無';
+        return { ok: false, reason: `未取得目標交易日 ${expectedTradingDate} 的 1m OHLCV（API 回傳日期：${returnedDates}）` };
       }
 
-      const earlierDates = availablePastDates.filter(d => d < chosenDate);
-      const prevDayBars = earlierDates.length > 0 ? barsByDate[earlierDates[earlierDates.length - 1]] : [];
-      const prevClose = prevDayBars && prevDayBars.length > 0
-        ? prevDayBars[prevDayBars.length - 1].close
-        : (parsed.previousClose || chosenBars[0].open);
+      const prevClose = parsed.previousClose || chosenBars[0].open;
 
       const sourceLabel = `Yahoo Finance 1m（前一個完整交易日 ${chosenDate}）`;
       const payload = {
@@ -2751,7 +2742,8 @@
       renderExtremePreloadModalUI(session);
 
       const pendingAssets = session.items.filter(it => it.kind !== 'verify' && it.status !== 'ok');
-      const concurrency = 3;
+      // 限制同時連線數；每個已驗證標的會立即寫入快取，重試時只補失敗項目。
+      const concurrency = 2;
       let cursor = 0;
 
       const worker = async () => {
@@ -3187,6 +3179,19 @@
       const extSignal = opts.abortSignal;
       if (extSignal?.aborted) return null;
       const routes = buildCandidateRoutes(url);
+
+      // 大型預載採單路由逐一備援，避免每個標的同時打多個代理，令公共 API 被限流。
+      if (opts.sequentialRoutes) {
+        const maxRoutes = Math.max(1, Math.min(routes.length, Number(opts.maxRoutes) || 3));
+        const routeTimeout = Math.max(500, Number(opts.routeTimeoutMs) || effectiveTimeout);
+        for (const route of routes.slice(0, maxRoutes)) {
+          if (extSignal?.aborted) return null;
+          try {
+            return await trySingleApiRoute(route, routeTimeout, validateFn, extSignal);
+          } catch (e) {}
+        }
+        return null;
+      }
 
       if (opts.parallelProbe) {
         const fastProbeRoutes = routes.slice(0, Math.min(3, routes.length));
